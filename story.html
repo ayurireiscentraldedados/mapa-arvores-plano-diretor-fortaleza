@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Especial: As 5.773 árvores nas áreas excluídas do Plano Diretor de Fortaleza — O POVO+</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%23141413%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%2316A34A%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --paper: #F6F5F1;
+    --ink: #141413;
+    --muted: #5C5B56;
+    --subtle: #8F8D86;
+    --border: #E2E0D8;
+    --amb: #16A34A;
+    --amb-dark: #15803D;
+    --amb-soft: #F0FDF4;
+    --soc: #D94826;
+    --soc-dark: #B5391B;
+    --soc-soft: #FDF3EF;
+    --blue: #1D4ED8;
+    --blue-soft: #EFF6FF;
+    --shadow-sm: 0 2px 8px rgba(20, 20, 19, 0.14);
+    --shadow-md: 0 10px 28px rgba(20, 20, 19, 0.22);
+    --radius: 6px;
+    --font: 'Roboto Condensed', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    font-family: var(--font); background: var(--bg); color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .app { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; }
+
+  /* === 1. TOP EDITORIAL STORY BAR + CHAPTER PROGRESS === */
+  .topbar {
+    background: var(--bg); border-bottom: 1px solid var(--border);
+    display: flex; flex-direction: column; flex-shrink: 0; z-index: 900;
+  }
+  .tb-main {
+    height: 44px; padding: 0 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .tb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .logo { height: 13px; width: auto; display: block; flex-shrink: 0; }
+  .tb-sep { width: 1px; height: 16px; background: var(--border); flex-shrink: 0; }
+  .tb-title {
+    font-size: 15px; font-weight: 700; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tb-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .step-counter {
+    font-size: 12px; font-weight: 700; color: var(--muted);
+    font-variant-numeric: tabular-nums; margin-right: 2px; white-space: nowrap;
+  }
+  .nav-arrows { display: inline-flex; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .nav-btn {
+    width: 28px; height: 28px; border: none; border-right: 1px solid var(--border);
+    background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 14px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    transition: background 0.14s ease-out;
+  }
+  .nav-btn:last-child { border-right: none; }
+  .nav-btn:hover:not(:disabled) { background: var(--ink); color: #FFFFFF; }
+  .nav-btn:disabled { opacity: 0.35; cursor: default; }
+
+  .mode-toggle {
+    height: 28px; padding: 0 10px; border: 1px solid var(--ink); border-radius: 4px;
+    background: var(--bg); color: var(--ink); font-family: var(--font);
+    font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    transition: background 0.14s ease-out, color 0.14s ease-out;
+  }
+  .mode-toggle:hover { background: var(--paper); }
+  .mode-toggle.free-on { background: var(--ink); color: #FFFFFF; }
+
+  .btn-fs {
+    width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--bg); color: var(--muted); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .btn-fs:hover { border-color: var(--ink); color: var(--ink); }
+  @keyframes fsRing {
+    0% { box-shadow: 0 0 0 0 rgba(20, 20, 19, 0.35); }
+    70% { box-shadow: 0 0 0 6px rgba(20, 20, 19, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(20, 20, 19, 0); }
+  }
+  .btn-fs.fs-hint-on { border-color: var(--ink); color: var(--ink); animation: fsRing 1.6s ease-out infinite; }
+
+  /* Flourish-style Segmented Chapter Progress Bar */
+  .prog-rail {
+    display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px;
+    padding: 0 14px 6px; background: var(--bg);
+  }
+  .prog-seg {
+    height: 4px; border: none; border-radius: 2px; background: #E7E5DD;
+    cursor: pointer; padding: 0; position: relative; overflow: hidden;
+    transition: background 0.2s ease-out, transform 0.14s ease-out;
+  }
+  .prog-seg:hover { background: #C8C5BA; transform: scaleY(1.35); }
+  .prog-seg.done { background: #9E9B91; }
+  .prog-seg.active { background: var(--ink); height: 5px; }
+
+  /* === 2. MAIN STAGE (FIXED SATELLITE MAP + SCROLLING EDITORIAL COLUMN) === */
+  .stage { position: relative; flex: 1; width: 100%; min-height: 0; background: #1B2420; overflow: hidden; }
+  #map { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 100; }
+
+  /* Hand-drawn Fullscreen Hint (30s or click) */
+  @keyframes hintFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .fs-hint {
+    position: absolute; top: 8px; right: 14px; z-index: 860;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
+    cursor: pointer; user-select: none;
+    opacity: 0; transform: translateY(6px); pointer-events: none;
+    transition: opacity 0.32s ease-out, transform 0.32s ease-out;
+  }
+  .fs-hint.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .fs-hint-inner { display: flex; flex-direction: column; align-items: flex-end; animation: hintFloat 1.8s ease-in-out infinite; }
+  .fs-arrow { width: 42px; height: 30px; margin-right: 3px; margin-bottom: -2px; }
+  .fs-bubble {
+    background: var(--bg); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 6px;
+    padding: 5px 10px; font-size: 12px; font-weight: 700; box-shadow: var(--shadow-md); white-space: nowrap;
+  }
+
+  /* DESKTOP SCROLLYTELLING STREAM (Left Column Over Satellite Map) */
+  .scrolly {
+    position: absolute; top: 0; left: 0; bottom: 0; width: 392px; z-index: 600;
+    overflow-y: auto; overflow-x: hidden;
+    padding: 20px 16px 52vh 18px;
+    scroll-behavior: smooth;
+    scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.45) transparent;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease-out;
+  }
+  .stage.free-mode .scrolly {
+    transform: translateX(-410px); opacity: 0; pointer-events: none;
+  }
+
+  .step-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 16px 17px; margin-bottom: 52vh;
+    opacity: 0.46; transform: translateY(4px) scale(0.985);
+    transition: opacity 0.28s ease-out, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease-out;
+    cursor: pointer;
+  }
+  .step-card:last-child { margin-bottom: 12vh; }
+  .step-card.active {
+    opacity: 1; transform: translateY(0) scale(1);
+    border: 1.5px solid var(--ink);
+  }
+
+  .sc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+  .sc-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em;
+    padding: 2.5px 7px; border-radius: 3px;
+    background: var(--paper); color: var(--ink);
+  }
+  .sc-badge.amb { background: var(--amb-soft); color: var(--amb-dark); }
+  .sc-badge.soc { background: var(--soc-soft); color: var(--soc-dark); }
+  .sc-badge.b26 { background: var(--blue-soft); color: var(--blue); }
+  .sc-badge i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .sc-num { font-size: 11px; font-weight: 700; color: var(--subtle); font-variant-numeric: tabular-nums; }
+
+  .sc-title { font-size: 20px; font-weight: 800; line-height: 1.13; color: var(--ink); margin-bottom: 8px; }
+  .sc-text { font-size: 13.5px; line-height: 1.46; color: #2D2C29; margin-bottom: 11px; }
+  .sc-text strong { color: var(--ink); font-weight: 700; }
+
+  /* Inline Editorial Data Widgets Inside Story Cards */
+  .sc-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+  .sc-kpi {
+    background: var(--paper); border: 1px solid var(--border); border-radius: 4px;
+    padding: 7px 6px; text-align: center;
+  }
+  .sc-kpi b { display: block; font-size: 18px; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .sc-kpi.amb { background: var(--amb-soft); border-color: var(--amb); }
+  .sc-kpi.amb b { color: var(--amb-dark); }
+  .sc-kpi.soc { background: var(--soc-soft); border-color: var(--soc); }
+  .sc-kpi.soc b { color: var(--soc-dark); }
+  .sc-kpi.b26 { background: var(--blue-soft); border-color: var(--blue); }
+  .sc-kpi.b26 b { color: var(--blue); }
+  .sc-kpi span { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+
+  .sc-splitbar { margin-bottom: 10px; }
+  .sc-split-lbls { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; margin-bottom: 4px; }
+  .sc-split-track { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #ECEAE3; gap: 2px; }
+  .sc-split-a { background: var(--amb); height: 100%; }
+  .sc-split-s { background: var(--soc); height: 100%; }
+
+  .sc-minichart { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; background: var(--paper); border: 1px solid var(--border); border-radius: 4px; padding: 8px 10px; }
+  .sc-mc-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .sc-mc-row { display: grid; grid-template-columns: 108px 1fr 44px; align-items: center; gap: 7px; font-size: 12px; }
+  .sc-mc-name { font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sc-mc-bar { height: 6px; background: #E5E2D9; border-radius: 3px; overflow: hidden; }
+  .sc-mc-bar i { display: block; height: 100%; background: var(--amb); border-radius: 3px; }
+  .sc-mc-bar i.soc { background: var(--soc); }
+  .sc-mc-bar i.b26 { background: var(--blue); }
+  .sc-mc-val { font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+  .sc-zonebox {
+    background: var(--paper); border: 1px solid var(--border); border-left: 3px solid var(--ink);
+    border-radius: 3px; padding: 8px 10px; font-size: 12px; line-height: 1.4; color: var(--muted); margin-bottom: 8px;
+  }
+  .sc-zonebox.amb { border-left-color: var(--amb); }
+  .sc-zonebox.soc { border-left-color: var(--soc); }
+  .sc-zonebox strong { color: var(--ink); display: block; font-size: 12.5px; margin-bottom: 2px; }
+
+  .sc-cta {
+    width: 100%; height: 34px; border: 1px solid var(--ink); border-radius: 4px;
+    background: var(--ink); color: #FFFFFF; font-family: var(--font);
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: background 0.14s ease-out;
+  }
+  .sc-cta:hover { background: #2D2D2A; }
+  .sc-cta.secondary { background: var(--paper); color: var(--ink); border-color: var(--border); margin-top: 6px; }
+  .sc-cta.secondary:hover { border-color: var(--ink); background: var(--bg); }
+
+  .scroll-cue {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 8px; border-top: 1px solid var(--border);
+    font-size: 11.5px; font-weight: 700; color: var(--muted);
+  }
+  .cue-next {
+    background: none; border: none; font-family: var(--font); font-size: 12px; font-weight: 800;
+    color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .cue-next:hover { text-decoration: underline; }
+
+  /* === FLOATING MAP HUD (BOTTOM-RIGHT LEGEND & CONTROLS) === */
+  .hud-br {
+    position: absolute; bottom: 26px; right: 14px; z-index: 680;
+    display: flex; align-items: flex-end; gap: 8px;
+  }
+  .hud-pill {
+    background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow-sm); padding: 5px 9px;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .leg-dot.amb { background: var(--amb); }
+  .leg-dot.soc { background: var(--soc); }
+  .hud-sep { width: 1px; height: 15px; background: var(--border); }
+  .vseg { display: inline-flex; background: var(--paper); border-radius: 4px; padding: 2px; gap: 2px; }
+  .vbtn {
+    height: 23px; padding: 0 7px; border: none; border-radius: 3px;
+    background: transparent; color: var(--muted); font-family: var(--font); font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .vbtn.active { background: var(--ink); color: #FFFFFF; }
+  .zoom-box {
+    background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow-sm); display: flex; flex-direction: column; overflow: hidden;
+  }
+  .zbtn {
+    width: 30px; height: 28px; border: none; border-bottom: 1px solid var(--border);
+    background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  .zbtn:last-child { border-bottom: none; }
+  .zbtn:hover { background: var(--paper); }
+
+  /* === FREE EXPLORATION TOOLBAR + POPUP DOSSIER (Active in Free Mode) === */
+  .free-bar {
+    position: absolute; top: 14px; left: 14px; z-index: 700;
+    background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow-md); padding: 6px;
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    opacity: 0; transform: translateY(-10px); pointer-events: none;
+    transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+  }
+  .stage.free-mode .free-bar { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .fb-btn {
+    height: 28px; padding: 0 9px; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .fb-btn.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+
+  .free-dossier {
+    position: absolute; top: 14px; right: 14px; width: 304px; max-height: calc(100% - 104px); z-index: 720;
+    background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow-md); padding: 13px 14px; overflow-y: auto;
+    opacity: 0; transform: translateX(330px); pointer-events: none;
+    transition: opacity 0.25s ease-out, transform 0.28s cubic-bezier(0.22,1,0.36,1);
+  }
+  .free-dossier.open { opacity: 1; transform: translateX(0); pointer-events: auto; }
+  .fd-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  .fd-close {
+    width: 25px; height: 25px; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--paper); font-family: var(--font); font-size: 16px; cursor: pointer;
+  }
+
+  /* === X-RAY SPLIT CURTAIN === */
+  .xray {
+    position: absolute; inset: 0; pointer-events: none; z-index: 550;
+    opacity: 0; visibility: hidden; transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
+  }
+  .xray.active { opacity: 1; visibility: visible; }
+  .xray-line {
+    position: absolute; top: 0; bottom: 0; width: 2.5px; background: #FFFFFF;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5); pointer-events: auto; cursor: ew-resize; touch-action: none;
+  }
+  .xray-knob {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--ink); color: var(--ink);
+    box-shadow: var(--shadow-sm); display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; user-select: none;
+  }
+  .xray-tag {
+    position: absolute; top: 14px; padding: 4px 9px; border-radius: 4px;
+    background: var(--bg); color: var(--ink); border: 1px solid var(--border);
+    font-size: 11px; font-weight: 800; text-transform: uppercase; box-shadow: var(--shadow-sm);
+  }
+  .xray-tag.left { left: 416px; }
+  .stage.free-mode .xray-tag.left { left: 14px; top: 54px; }
+  .xray-tag.right { right: 14px; background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+  .leaflet-control-attribution {
+    font-family: var(--font) !important; font-size: 10px !important;
+    background: rgba(255,255,255,0.94) !important; color: var(--subtle) !important;
+    padding: 2px 6px !important;
+  }
+  .leaflet-control-attribution strong { color: var(--ink) !important; font-weight: 700 !important; }
+  .leaflet-tooltip.clean-tip {
+    background: var(--bg); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 4px; padding: 4px 8px; font-family: var(--font); font-size: 12px; font-weight: 700;
+    box-shadow: var(--shadow-sm);
+  }
+  .leaflet-tooltip.clean-tip::before { display: none; }
+
+  /* === MOBILE LAYOUT (< 768px): TOP 54% SATELLITE STAGE + BOTTOM STEPPED STORY DECK === */
+  @media (max-width: 767px) {
+    .tb-main { height: 42px; padding: 0 10px; }
+    .tb-title { font-size: 13.5px; }
+    .tb-sep { display: none; }
+    .logo { height: 11.5px; }
+    .step-counter { font-size: 11px; }
+    .mode-toggle { padding: 0 8px; font-size: 11px; height: 26px; }
+    .nav-btn { width: 26px; height: 26px; }
+    .btn-fs { width: 26px; height: 26px; }
+    .prog-rail { padding: 0 10px 5px; gap: 2.5px; }
+
+    /* On Mobile, map occupies the upper half cleanly, and the active chapter card docks cleanly at bottom! */
+    .scrolly {
+      top: auto; left: 0; right: 0; bottom: 0; width: 100%; height: 46%;
+      padding: 0; overflow: hidden; background: var(--bg);
+      border-top: 1.5px solid var(--ink); border-radius: 12px 12px 0 0;
+      box-shadow: 0 -6px 24px rgba(20,20,19,0.22);
+      display: flex; flex-direction: column;
+    }
+    .stage.free-mode .scrolly { transform: translateY(105%); }
+    .step-card {
+      display: none; margin: 0; border: none; border-radius: 0; box-shadow: none;
+      opacity: 1; transform: none; height: 100%; overflow-y: auto;
+      padding: 12px 14px 14px; -webkit-overflow-scrolling: touch;
+    }
+    .step-card.active { display: block; border: none; }
+    .sc-title { font-size: 17.5px; margin-bottom: 6px; }
+    .sc-text { font-size: 13px; margin-bottom: 9px; }
+    .sc-kpi b { font-size: 16px; }
+
+    .hud-br {
+      bottom: auto; top: 10px; right: 10px; flex-direction: column; align-items: flex-end; gap: 6px;
+    }
+    .hud-pill { padding: 4px 7px; gap: 6px; }
+    .leg-item { font-size: 10.5px; }
+    .xray-tag.left { left: 10px; top: 46px; }
+    .xray-tag.right { right: 48px; top: 46px; }
+    .xray-knob { top: 27%; }
+    .stage.free-mode .xray-knob { top: 50%; }
+
+    .leaflet-bottom.leaflet-right { bottom: 47.2% !important; }
+    .stage.free-mode .leaflet-bottom.leaflet-right { bottom: 0 !important; }
+
+    .free-bar { top: 10px; left: 10px; right: 48px; padding: 4px; gap: 4px; }
+    .fb-btn { height: 26px; padding: 0 7px; font-size: 11px; }
+    .free-dossier {
+      top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-height: 58%;
+      border-radius: 12px 12px 0 0; border-top: 1.5px solid var(--ink);
+      transform: translateY(105%);
+    }
+    .free-dossier.open { transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 1. TOP STORY HEADER + PROGRESS SEGMENTS -->
+  <header class="topbar">
+    <div class="tb-main">
+      <div class="tb-left">
+        <img class="logo" src="data:image/png;base64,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" alt="Central de Dados O POVO+">
+        <span class="tb-sep"></span>
+        <h1 class="tb-title">As 5.773 árvores nas áreas excluídas do Plano Diretor</h1>
+      </div>
+      <div class="tb-right">
+        <span class="step-counter" id="stepCounter">1 / 10</span>
+        <div class="nav-arrows">
+          <button class="nav-btn" id="btnPrev" aria-label="Capítulo anterior" title="Capítulo anterior">←</button>
+          <button class="nav-btn" id="btnNext" aria-label="Próximo capítulo" title="Próximo capítulo">→</button>
+        </div>
+        <button class="mode-toggle" id="btnFreeMode">Explorar mapa</button>
+        <button class="btn-fs" id="btnFs" aria-label="Tela cheia" title="Tela cheia">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="prog-rail" id="progRail"></div>
+  </header>
+
+  <!-- 2. SATELLITE STAGE + SCROLLYTELLING CARDS -->
+  <main class="stage" id="stage">
+    <div id="map"></div>
+
+    <!-- 30s Hand-Drawn Fullscreen Callout -->
+    <div class="fs-hint" id="fsHint" role="button" tabindex="0" aria-label="Use em tela cheia para melhor visualização">
+      <div class="fs-hint-inner">
+        <svg class="fs-arrow" viewBox="0 0 56 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 35 C 24 34, 38 24, 44 6" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" opacity="0.92"/>
+          <path d="M37 11 C 40 9, 43 7, 44.5 4.5 C 45.5 7.5, 47.5 10.5, 50 13" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+          <path d="M8 35 C 24 34, 38 24, 44 6" stroke="#141413" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M37 11 C 40 9, 43 7, 44.5 4.5 C 45.5 7.5, 47.5 10.5, 50 13" stroke="#141413" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="fs-bubble">Use em tela cheia para melhor visualização</div>
+      </div>
+    </div>
+
+    <!-- X-RAY BEFORE/AFTER CURTAIN -->
+    <div class="xray" id="xrayOverlay">
+      <div class="xray-tag left">Imagem de satélite</div>
+      <div class="xray-tag right">Copas identificadas</div>
+      <div class="xray-line" id="xrayLine" style="left:58%"><div class="xray-knob">↔</div></div>
+    </div>
+
+    <!-- SCROLLYTELLING CARDS CONTAINER -->
+    <div class="scrolly" id="scrolly"></div>
+
+    <!-- FREE EXPLORATION FILTER BAR (Shown when reader toggles Free Mode) -->
+    <div class="free-bar" id="freeBar">
+      <button class="fb-btn active" data-s="all">Todas (95)</button>
+      <button class="fb-btn" data-s="2025">Emendas da Câmara (2025)</button>
+      <button class="fb-btn" data-s="2026">Projeto da Prefeitura (2026)</button>
+    </div>
+
+    <!-- FREE EXPLORATION POPUP DOSSIER -->
+    <aside class="free-dossier" id="freeDossier">
+      <div class="fd-top">
+        <div>
+          <span class="sc-badge" id="fdBadge"><i></i><span id="fdBadgeTxt">Área</span></span>
+          <h3 class="sc-title" id="fdTitle" style="margin-top:4px;margin-bottom:2px;font-size:19px">—</h3>
+          <div style="font-size:11.5px;color:var(--muted)" id="fdSub">—</div>
+        </div>
+        <button class="fd-close" id="fdClose" aria-label="Fechar">×</button>
+      </div>
+      <div id="fdBody"></div>
+    </aside>
+
+    <!-- MAP LEGEND + VIZ SWITCHER + ZOOM -->
+    <div class="hud-br">
+      <div class="hud-pill">
+        <span class="leg-item"><i class="leg-dot amb"></i>Ambiental</span>
+        <span class="leg-item"><i class="leg-dot soc"></i>Social e outras</span>
+        <span class="hud-sep"></span>
+        <div class="vseg">
+          <button class="vbtn active" id="vCirc">Círculos</button>
+          <button class="vbtn" id="vOut">Contornos</button>
+        </div>
+      </div>
+      <div class="zoom-box">
+        <button class="zbtn" id="zIn" aria-label="Aproximar">+</button>
+        <button class="zbtn" id="zOut" aria-label="Afastar">−</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="dados_arvores.js"></script>
+<script src="copas_7187.js"></script>
+<script>
+const D = window.ARVORES_DADOS;
+const CROWNS = window.COPAS_7187 || [];
+const fmtN = n => Math.round(n).toLocaleString('pt-BR');
+const fmtD = (n, d=1) => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+// === 60FPS CANVAS ENGINE ===
+class CrownsCanvasLayer extends L.Layer {
+  constructor() {
+    super();
+    this._crowns = [];
+    this._polys = [];
+    this._filterFn = () => true;
+    this._polyFilterFn = () => true;
+    this._selectedIdxs = [];
+    this._selectedRings = null;
+    this._vizMode = 'circles';
+    this._xrayMode = false;
+    this._splitRatio = 0.58;
+    this._raf = 0;
+    this._animStart = 0;
+    this._spotStart = 0;
+    this._reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  onAdd(map) {
+    this._map = map;
+    this._canvas = L.DomUtil.create('canvas', 'leaflet-crowns-canvas');
+    this._canvas.style.position = 'absolute';
+    this._canvas.style.top = '0';
+    this._canvas.style.left = '0';
+    this._canvas.style.pointerEvents = 'none';
+    this._canvas.style.zIndex = '450';
+    map.getPanes().overlayPane.appendChild(this._canvas);
+    this._ctx = this._canvas.getContext('2d');
+    map.on('move zoom zoomend moveend resize viewreset', this._schedule, this);
+    map.on('moveend', () => { if (map.getZoom() >= 14) this.triggerReveal(); });
+    this._schedule();
+  }
+  onRemove(map) {
+    map.off('move zoom zoomend moveend resize viewreset', this._schedule, this);
+    if (this._raf) cancelAnimationFrame(this._raf);
+    L.DomUtil.remove(this._canvas);
+  }
+  triggerReveal() { this._animStart = performance.now(); this._schedule(); }
+  setData(crowns, polys) { this._crowns = crowns || []; this._polys = polys || []; this._schedule(); }
+  setFilter(fn, polyFn) { this._filterFn = fn; if (polyFn) this._polyFilterFn = polyFn; this.triggerReveal(); }
+  setSelectedGroup(idxs, rings) {
+    this._selectedIdxs = idxs || [];
+    this._selectedRings = rings || null;
+    this._spotStart = (idxs && idxs.length) ? performance.now() : 0;
+    this.triggerReveal();
+  }
+  setVizMode(m) { this._vizMode = m; this.triggerReveal(); }
+  setXray(on, ratio) { this._xrayMode = !!on; if (ratio !== undefined) this._splitRatio = ratio; this._schedule(); }
+  setSplitRatio(r) { this._splitRatio = Math.max(0.08, Math.min(0.92, r)); this._schedule(); }
+  _schedule() {
+    if (this._raf) return;
+    this._raf = requestAnimationFrame(() => { this._raf = 0; this._draw(); });
+  }
+  _draw() {
+    if (!this._map) return;
+    const now = performance.now();
+    let keepAnimating = false;
+    const revT = this._reducedMotion ? 1 : Math.min(1, (now - this._animStart) / 480);
+    const revEase = 1 - Math.pow(1 - revT, 3);
+    if (revT < 1) keepAnimating = true;
+
+    const spotT = this._reducedMotion ? 1 : Math.min(1, (now - this._spotStart) / 480);
+    const spotEase = 1 - Math.pow(1 - spotT, 3);
+    if (this._spotStart && spotT < 1) keepAnimating = true;
+
+    const size = this._map.getSize();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const tl = this._map.containerPointToLayerPoint([0, 0]);
+    L.DomUtil.setPosition(this._canvas, tl);
+    if (this._canvas.width !== Math.round(size.x * dpr) || this._canvas.height !== Math.round(size.y * dpr)) {
+      this._canvas.width = Math.round(size.x * dpr);
+      this._canvas.height = Math.round(size.y * dpr);
+      this._canvas.style.width = size.x + 'px';
+      this._canvas.style.height = size.y + 'px';
+    }
+    const ctx = this._ctx;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size.x, size.y);
+
+    const z = this._map.getZoom();
+    const hasSel = this._selectedIdxs && this._selectedIdxs.length > 0;
+
+    if (hasSel && this._selectedRings && !this._xrayMode && z >= 13) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, size.x, size.y);
+      for (const flat of this._selectedRings) {
+        if (flat.length < 6) continue;
+        const p0 = this._map.latLngToContainerPoint([flat[0], flat[1]]);
+        ctx.moveTo(p0.x, p0.y);
+        for (let i = 2; i < flat.length; i += 2) {
+          const pt = this._map.latLngToContainerPoint([flat[i], flat[i + 1]]);
+          ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.closePath();
+      }
+      ctx.fillStyle = `rgba(20, 20, 19, ${(0.40 * spotEase).toFixed(3)})`;
+      ctx.fill('evenodd');
+      ctx.restore();
+    }
+
+    ctx.save();
+    if (this._xrayMode) {
+      const splitX = Math.round(size.x * this._splitRatio);
+      ctx.beginPath();
+      ctx.rect(splitX, 0, size.x - splitX, size.y);
+      ctx.clip();
+    }
+
+    if (z <= 13 && !this._xrayMode) {
+      const vis = [];
+      for (let i = 0; i < this._polys.length; i++) {
+        const p = this._polys[i];
+        if (!this._polyFilterFn(p) || p.dt2 <= 0) continue;
+        vis.push(p);
+      }
+      vis.sort((a, b) => a.dt2 - b.dt2);
+      const scaleK = z <= 11 ? 0.82 : (z === 12 ? 0.98 : 1.16);
+      for (const p of vis) {
+        const pt = this._map.latLngToContainerPoint([p.lat, p.lon]);
+        if (pt.x < -36 || pt.x > size.x + 36 || pt.y < -36 || pt.y > size.y + 36) continue;
+        const r = Math.max(4.5, Math.sqrt(p.dt2) * 1.14 * scaleK) * (0.72 + 0.28 * revEase);
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = p.amb ? `rgba(22, 163, 74, ${(0.46 * revEase).toFixed(3)})` : `rgba(217, 72, 38, ${(0.46 * revEase).toFixed(3)})`;
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = `rgba(255,255,255,${revEase.toFixed(3)})`;
+        ctx.stroke();
+
+        if (p.dt2 >= 160 && r >= 13) {
+          ctx.font = '700 11px "Roboto Condensed", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText(String(p.dt2), pt.x, pt.y);
+        }
+      }
+      ctx.restore();
+      if (keepAnimating) this._schedule();
+      return;
+    }
+
+    const b = this._map.getBounds().pad(0.08);
+    const sLat = b.getSouth(), nLat = b.getNorth(), wLon = b.getWest(), eLon = b.getEast();
+    const metersPerPx = 156543.03392 * Math.cos(-3.77 * Math.PI / 180) / Math.pow(2, z);
+    const drawCircles = this._vizMode === 'circles';
+
+    for (let i = 0; i < this._crowns.length; i++) {
+      const c = this._crowns[i];
+      const cy = c[2], cx = c[3];
+      if (cy < sLat || cy > nLat || cx < wLon || cx > eLon) continue;
+      if (!this._filterFn(c)) continue;
+
+      const isSel = hasSel && this._selectedIdxs.some(si => c[0].includes(si));
+      const dim = hasSel && !isSel && !this._xrayMode;
+      const isAmb = (c[1] & 4) !== 0;
+
+      const fillCol = dim
+        ? 'rgba(255,255,255,0.08)'
+        : (isAmb ? 'rgba(74, 222, 128, 0.36)' : 'rgba(251, 146, 60, 0.38)');
+      const strokeCol = dim
+        ? 'rgba(255,255,255,0.24)'
+        : (isAmb ? '#86EFAC' : '#FDBA74');
+
+      if (drawCircles) {
+        const pt = this._map.latLngToContainerPoint([cy, cx]);
+        const rPx = Math.max(2.3, Math.min(25, (c[4] / metersPerPx) * 0.90)) * (0.68 + 0.32 * revEase);
+        ctx.globalAlpha = revEase;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, rPx, 0, Math.PI * 2);
+        ctx.fillStyle = fillCol;
+        ctx.fill();
+        ctx.lineWidth = dim ? 0.7 : (z >= 17 ? 1.6 : 1.25);
+        ctx.strokeStyle = strokeCol;
+        ctx.stroke();
+      } else {
+        const flat = c[5];
+        if (flat.length < 6) continue;
+        ctx.globalAlpha = revEase;
+        ctx.beginPath();
+        const p0 = this._map.latLngToContainerPoint([flat[0], flat[1]]);
+        ctx.moveTo(p0.x, p0.y);
+        for (let k = 2; k < flat.length; k += 2) {
+          const pt = this._map.latLngToContainerPoint([flat[k], flat[k + 1]]);
+          ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = fillCol;
+        ctx.fill();
+        ctx.lineWidth = dim ? 0.7 : (z >= 17 ? 1.6 : 1.25);
+        ctx.strokeStyle = strokeCol;
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+    if (keepAnimating) this._schedule();
+  }
+}
+
+const ZONA_DESC = {
+  'ZPA 1': 'área de preservação ambiental às margens de rios, lagoas ou riachos (ZPA 1)',
+  'ZPA 2': 'área de preservação ambiental de faixa de praia e dunas (ZPA 2)',
+  'ZPA 4': 'área de preservação ambiental de parques e áreas verdes (ZPA 4)',
+  'ZUS 1': 'zona de uso sustentável com restrição ambiental (ZUS 1)',
+  'ZUS 2': 'zona de uso urbano com controle ambiental (ZUS 2)',
+  'ZUS 4': 'zona de ocupação de baixa densidade (ZUS 4)',
+  'ZUS-4': 'zona de ocupação de baixa densidade (ZUS 4)',
+  'ZIS 1': 'área de interesse social voltada à moradia popular consolidada (ZIS 1 / ZEIS 1)',
+  'ZIS 3': 'área de interesse social reservada para moradia popular (ZIS 3 / ZEIS 3)',
+  'ZEIS 1': 'área especial de moradia popular (ZEIS 1)',
+  'ZEIS 3': 'terreno reservado para moradia popular (ZEIS 3)',
+  'ZCE 1': 'zona de centralidade com comércio, serviços e prédios mais altos (ZCE 1)',
+  'ZCE 2': 'zona de centralidade com adensamento comercial e residencial (ZCE 2)',
+  'ZOQ 1': 'zona de ocupação qualificada residencial e comercial (ZOQ 1)',
+  'ZOQ 2': 'zona de ocupação urbana regular (ZOQ 2)',
+  'ZCO 3': 'zona de centralidade da orla (ZCO 3)',
+  'ZCO 5': 'zona de centralidade da orla (ZCO 5)',
+  'ZCO 7': 'zona de centralidade da orla (ZCO 7)',
+  'ZIN 1': 'zona de interesse institucional (ZIN 1)',
+  'ZIN 2': 'zona de interesse institucional (ZIN 2)',
+  'ZCP 1': 'zona de centralidade de patrimônio histórico (ZCP 1)',
+  'ZCP 3': 'zona de centralidade de patrimônio histórico (ZCP 3)',
+  'ZOE 1': 'zona de ocupação especial (ZOE 1)',
+  'ZCM 2.2': 'zona de centralidade metropolitana (ZCM 2.2)',
+  'SPI': 'setor de proteção de imóveis de interesse cultural (SPI)',
+  'SPP': 'setor de preservação patrimonial (SPP)',
+  'SIP': 'setor de interesse patrimonial (SIP)',
+  'SZ3 - SIP': 'subzona de interesse patrimonial (SZ3 - SIP)',
+  'Indefinido/Exclusão': 'terreno retirado da faixa de proteção, sem nova classificação definida'
+};
+function explainZone(sigla) {
+  if (!sigla) return '';
+  const clean = sigla.trim().replace('ZlS-1', 'ZIS 1').replace('Zeis', 'ZEIS').replace('ZUS-4', 'ZUS 4');
+  if (ZONA_DESC[clean]) return ZONA_DESC[clean];
+  return ZONA_DESC[clean.split('/')[0].trim()] || clean;
+}
+
+// === 10 DETAILED EDITORIAL CHAPTERS ===
+const CHAPTERS = [
+  {
+    id: 1,
+    badge: 'Panorama geral',
+    badgeCls: '',
+    title: '5.773 árvores dentro de áreas que perderam proteção ou reserva social',
+    text: 'O cruzamento por satélite das <strong>95 áreas únicas</strong> excluídas ou reclassificadas nas mudanças recentes do Plano Diretor de Fortaleza identificou <strong>5.773 copas individuais de árvores</strong> e <strong>93,7 hectares de cobertura vegetal</strong> (43,8% de todo o solo alterado). As áreas alcançam <strong>44 dos 121 bairros</strong> e 11 das 12 regionais da Capital.',
+    src: 'all',
+    viz: 'circles',
+    xray: false,
+    view: { center: [-3.782, -38.525], zoom: 12 },
+    selIdxs: [],
+    widget: `
+      <div class="sc-kpis">
+        <div class="sc-kpi amb"><b>5.773</b><span>Árvores</span></div>
+        <div class="sc-kpi"><b>93,7 ha</b><span>Área verde</span></div>
+        <div class="sc-kpi"><b>44</b><span>Bairros</span></div>
+      </div>
+      <div class="sc-splitbar">
+        <div class="sc-split-lbls">
+          <span style="color:var(--amb-dark)">● Ambiental: 3.049 (52,8%)</span>
+          <span style="color:var(--soc-dark)">● Social e outras: 2.724 (47,2%)</span>
+        </div>
+        <div class="sc-split-track">
+          <div class="sc-split-a" style="width:52.8%"></div>
+          <div class="sc-split-s" style="width:47.2%"></div>
+        </div>
+      </div>`
+  },
+  {
+    id: 2,
+    badge: 'Emendas da Câmara (2025)',
+    badgeCls: '',
+    title: '95,7% das árvores mapeadas saíram nas emendas parlamentares de 2025',
+    text: 'A maior fatia da cobertura arbórea atingida vem das duas rodadas de emendas aprovadas pela Câmara Municipal em novembro de 2025. Sozinhas, essas alterações reclassificaram <strong>205,77 hectares únicos</strong> em <strong>41 bairros</strong>, somando <strong>5.526 árvores</strong>: 2.896 em zonas ambientais e 2.630 em zonas sociais e culturais.',
+    src: '2025',
+    viz: 'circles',
+    xray: false,
+    view: { center: [-3.780, -38.520], zoom: 12 },
+    selIdxs: [],
+    widget: `
+      <div class="sc-kpis">
+        <div class="sc-kpi"><b>5.526</b><span>Árvores (2025)</span></div>
+        <div class="sc-kpi"><b>90,8 ha</b><span>Área verde</span></div>
+        <div class="sc-kpi"><b>41</b><span>Bairros</span></div>
+      </div>
+      <div class="sc-minichart">
+        <div class="sc-mc-title">Bairros com mais árvores mapeadas no acumulado</div>
+        <div class="sc-mc-row"><span class="sc-mc-name">1. Lagoa Redonda</span><div class="sc-mc-bar"><i style="width:100%"></i></div><span class="sc-mc-val">1.452</span></div>
+        <div class="sc-mc-row"><span class="sc-mc-name">2. Edson Queiroz</span><div class="sc-mc-bar"><i class="soc" style="width:55.4%"></i></div><span class="sc-mc-val">805</span></div>
+        <div class="sc-mc-row"><span class="sc-mc-name">3. Cajazeiras</span><div class="sc-mc-bar"><i style="width:21.1%"></i></div><span class="sc-mc-val">307</span></div>
+        <div class="sc-mc-row"><span class="sc-mc-name">4. José de Alencar</span><div class="sc-mc-bar"><i style="width:20.5%"></i></div><span class="sc-mc-val">297</span></div>
+        <div class="sc-mc-row"><span class="sc-mc-name">5. M. Dias Branco</span><div class="sc-mc-bar"><i style="width:19.2%"></i></div><span class="sc-mc-val">279</span></div>
+      </div>`
+  },
+  {
+    id: 3,
+    badge: '1º do ranking · Ambiental',
+    badgeCls: 'amb',
+    title: 'Lagoa Redonda concentra 1 em cada 4 árvores de todo o levantamento',
+    text: 'Nenhum bairro perdeu tanta cobertura vegetal protegida quanto a <strong>Lagoa Redonda</strong> (Regional 6). São <strong>1.452 árvores</strong> distribuídas em <strong>52,35 hectares únicos</strong>, o equivalente a <strong>25,15%</strong> de todas as copas identificadas na cidade. Nos terrenos alterados do bairro, <strong>73,9% do solo</strong> é coberto por vegetação.',
+    src: '2025',
+    viz: 'circles',
+    xray: false,
+    bairroFocus: 'Lagoa Redonda',
+    widget: `
+      <div class="sc-kpis">
+        <div class="sc-kpi amb"><b>1.452</b><span>Árvores</span></div>
+        <div class="sc-kpi"><b>73,9%</b><span>Solo verde</span></div>
+        <div class="sc-kpi"><b>52,35 ha</b><span>Área única</span></div>
+      </div>
+      <div class="sc-zonebox amb">
+        <strong>ZPA 4 e ZPA 1 → ZUS 4</strong>
+        Fragmentos contínuos de proteção ambiental de parques e recursos hídricos passaram para Zona de Uso Sustentável 4, que admite ocupação de baixa densidade.
+      </div>`
+  },
+  {
+    id: 4,
+    badge: 'Contornos reais · ZPA 4',
+    badgeCls: 'amb',
+    title: 'Lotes com até 90% de mata fechada deixaram a proteção integral',
+    text: 'Ao aproximar o satélite nos maiores fragmentos da <strong>Lagoa Redonda</strong> e ativar os <strong>contornos reais das copas</strong>, vê-se um maciço contínuo de árvores adultas. Apenas três glebas vizinhas somam <strong>745 árvores</strong> (277, 240 e 228 copas), com índices de cobertura vegetal entre <strong>79,5% e 90,0%</strong> do terreno.',
+    src: '2025',
+    viz: 'outlines',
+    xray: false,
+    polyIdxs: [1, 3, 5],
+    widget: `
+      <div class="sc-kpis">
+        <div class="sc-kpi amb"><b>745</b><span>Árvores (3 lotes)</span></div>
+        <div class="sc-kpi"><b>90,0%</b><span>Pico verde</span></div>
+        <div class="sc-kpi"><b>26,29 ha</b><span>Área somada</span></div>
+      </div>
+      <div class="sc-zonebox amb">
+        <strong>O que mostra o contorno no satélite</strong>
+        Cada polígono verde contorna o topo individual de uma árvore confirmada após filtragem automática de telhados, sombras e solo exposto.
+      </div>`
+  },
+  {
+    id: 5,
+    badge: 'Maior terreno · Social',
+    badgeCls: 'soc',
+    title: 'Edson Queiroz: 565 árvores em uma única reserva de moradia popular',
+    text: 'Quase metade das árvores mapeadas (47,2%) não estava em zonas ambientais, mas em áreas sociais. O terreno individual com mais árvores em toda Fortaleza fica no <strong>Edson Queiroz</strong> (Regional 7): são <strong>565 copas</strong> em <strong>13,69 hectares</strong> que deixaram de ser reserva para habitação popular (ZIS 3 / ZEIS 3) e viraram zona urbana regular (ZOQ 2).',
+    src: '2025',
+    viz: 'circles',
+    xray: false,
+    polyIdxs: [0],
+    widget: `
+      <div class="sc-kpis">
+        <div class="sc-kpi soc"><b>565</b><span>Árvores no lote</span></div>
+        <div class="sc-kpi"><b>805</b><span>Total no bairro</span></div>
+        <div class="sc-kpi"><b>13,69 ha</b><span>Área do terreno</span></div>
+      </div>
+      <div class="sc-zonebox soc">
+        <strong>ZIS 3 / ZEIS 3 → ZOQ 2 (Art. 60, inciso XXIX)</strong>
+        O terreno deixou de ser área reservada para moradia popular e passou a ser zona de ocupação urbana regular.
+      </div>`
+  },
+  {
+    id: 6,
+    badge: 'Raio-X · Arraste a cortina',
+    badgeCls: 'amb',
+    title: 'José de Alencar: compare a foto de satélite com as 262 árvores detectadas',
+    text: 'Neste corredor de <strong>4,65 hectares</strong> em <strong>José de Alencar</strong> (60,3% coberto por vegetação), a classificação mudou de <strong>ZUS 1 para ZUS 2</strong>, flexibilizando regras de ocupação. <strong>Arraste a divisória central (↔)</strong> sobre o mapa ao lado para comparar a imagem pura de satélite com o mapeamento das 262 copas.',
+    src: '2025',
+    viz: 'outlines',
+    xray: true,
+    polyIdxs: [2],
+    widget: `
+      <div class="sc-kpis">
+        <div class="sc-kpi amb"><b>262</b><span>Árvores</span></div>
+        <div class="sc-kpi"><b>60,3%</b><span>Área verde</span></div>
+        <div class="sc-kpi"><b>4,65 ha</b><span>Área total</span></div>
+      </div>
+      <div class="sc-zonebox amb">
+        <strong>Interativo neste capítulo</strong>
+        Mova o controle <b>↔</b> no mapa para inspecionar a precisão dos contornos sobre a mata real de José de Alencar.
+      </div>`
+  },
+  {
+    id: 7,
+    badge: 'Corredores urbanos',
+    badgeCls: 'amb',
+    title: 'Do Tauape à Vila Velha: pressão sobre vazios arborizados na malha consolidada',
+    text: 'Fora do eixo sudeste, manchas verdes relevantes dentro da malha consolidada também mudaram de regra. No <strong>Tauape</strong> (Regional 2), um terreno de <strong>6,74 hectares com 214 árvores</strong> passou de ZUS 2 para <strong>ZOQ 1</strong> (ocupação residencial e comercial). Já na <strong>Vila Velha</strong> (Regional 1), foram <strong>249 árvores</strong> atingidas.',
+    src: '2025',
+    viz: 'circles',
+    xray: false,
+    polyIdxs: [7],
+    widget: `
+      <div class="sc-kpis">
+        <div class="sc-kpi amb"><b>214</b><span>Árvores (Tauape)</span></div>
+        <div class="sc-kpi"><b>2,00 ha</b><span>Mata no lote</span></div>
+        <div class="sc-kpi"><b>6,74 ha</b><span>Área total</span></div>
+      </div>
+      <div class="sc-zonebox amb">
+        <strong>ZUS 2 → ZOQ 1 (Art. 52, inciso II)</strong>
+        Deixou de exigir parâmetros de controle ambiental de Uso Sustentável 2 para seguir regras de Ocupação Qualificada 1.
+      </div>`
+  },
+  {
+    id: 8,
+    badge: 'Projeto da Prefeitura (2026)',
+    badgeCls: 'b26',
+    title: 'Em dezembro de 2026, Prefeitura envia novo projeto com 443 árvores em 10 áreas',
+    text: 'Um ano após as emendas da Câmara, o Executivo enviou o <strong>PLC nº 0035/2026</strong> propondo excluir ou reclassificar mais <strong>10 terrenos (11,89 ha)</strong> em <strong>9 bairros</strong>, sob a justificativa de corrigir trechos já ocupados ou erros materiais. O satélite mostra, porém, <strong>443 árvores</strong> nesses perímetros: <strong>247 inéditas</strong> e 196 sobrepostas a 2025.',
+    src: '2026',
+    viz: 'circles',
+    xray: false,
+    fit2026: true,
+    widget: `
+      <div class="sc-kpis">
+        <div class="sc-kpi b26"><b>443</b><span>Árvores (2026)</span></div>
+        <div class="sc-kpi"><b>247</b><span>Inéditas</span></div>
+        <div class="sc-kpi"><b>9</b><span>Bairros</span></div>
+      </div>
+      <div class="sc-minichart">
+        <div class="sc-mc-title">Bairros com mais árvores no projeto de 2026</div>
+        <div class="sc-mc-row"><span class="sc-mc-name">1. Novo Mondubim</span><div class="sc-mc-bar"><i class="soc" style="width:100%"></i></div><span class="sc-mc-val">181</span></div>
+        <div class="sc-mc-row"><span class="sc-mc-name">2. Cajazeiras</span><div class="sc-mc-bar"><i style="width:58.6%"></i></div><span class="sc-mc-val">106</span></div>
+        <div class="sc-mc-row"><span class="sc-mc-name">3. Mondubim</span><div class="sc-mc-bar"><i style="width:22.7%"></i></div><span class="sc-mc-val">41</span></div>
+        <div class="sc-mc-row"><span class="sc-mc-name">4. Pq. Santa Maria</span><div class="sc-mc-bar"><i class="soc" style="width:19.9%"></i></div><span class="sc-mc-val">36</span></div>
+      </div>`
+  },
+  {
+    id: 9,
+    badge: 'Proteção hídrica · 2026',
+    badgeCls: 'amb',
+    title: 'Cajazeiras: recuo em Zona de Preservação Ambiental 1 atinge 106 árvores inéditas',
+    text: 'Um dos pontos centrais do projeto da Prefeitura em 2026 ocorre em <strong>Cajazeiras</strong> (Regional 9), onde <strong>2,42 hectares de ZPA 1</strong> (proteção de recursos hídricos) passam para <strong>ZOQ 2</strong>. Embora parte da borda tenha construções, o interior do recorte abriga <strong>106 árvores inéditas</strong> (39,8% verde), levando o bairro a <strong>307 árvores</strong> no acumulado.',
+    src: '2026',
+    viz: 'outlines',
+    xray: false,
+    polyIdxs: [21],
+    widget: `
+      <div class="sc-kpis">
+        <div class="sc-kpi amb"><b>106</b><span>Árvores (2026)</span></div>
+        <div class="sc-kpi"><b>307</b><span>Total no bairro</span></div>
+        <div class="sc-kpi"><b>39,8%</b><span>Área verde</span></div>
+      </div>
+      <div class="sc-zonebox amb">
+        <strong>ZPA 1 → ZOQ 2 (PLC nº 0035/2026)</strong>
+        Retirada da faixa de preservação ambiental hídrica para zona de ocupação urbana regular.
+      </div>`
+  },
+  {
+    id: 10,
+    badge: 'Destaque 2026 + Mapa livre',
+    badgeCls: 'soc',
+    title: 'Novo Mondubim lidera o projeto de 2026 com 181 árvores; explore todas as áreas',
+    text: 'O terreno mais arborizado do projeto de 2026 fica no <strong>Novo Mondubim</strong> (Regional 10): <strong>181 árvores</strong> em <strong>3,59 hectares</strong> (59,5% cobertos por vegetação), reclassificado de ZCO 7 para ZOE 1 em área que já havia sofrido alteração em 2025. Agora você pode <strong>explorar livremente os 95 terrenos</strong> em toda Fortaleza.',
+    src: '2026',
+    viz: 'circles',
+    xray: false,
+    polyIdxs: [11],
+    isFinal: true,
+    widget: `
+      <div class="sc-kpis">
+        <div class="sc-kpi soc"><b>181</b><span>Árvores no lote</span></div>
+        <div class="sc-kpi"><b>59,5%</b><span>Área verde</span></div>
+        <div class="sc-kpi"><b>3,59 ha</b><span>Área total</span></div>
+      </div>`
+  }
+];
+
+// === INIT MAP ===
+const map = L.map('map', { zoomControl: false, attributionControl: false, preferCanvas: true, maxZoom: 19, minZoom: 11 })
+  .setView([-3.782, -38.525], 12);
+L.control.attribution({ prefix: false }).addTo(map);
+L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+  maxZoom: 20,
+  attribution: '<strong>Mapa: Ayuri Reis · Central de Dados O POVO+</strong> | © Google'
+}).addTo(map);
+
+const crownsLayer = new CrownsCanvasLayer().addTo(map);
+crownsLayer.setData(CROWNS, D.poligonos);
+
+const polyGroup = L.featureGroup().addTo(map);
+const polyLayers = new Map();
+
+let curStep = 0;
+let curSrc = 'all';
+let selectedIdxs = [];
+let freeMode = false;
+let xrayActive = false;
+let programmaticScroll = false;
+
+const isMobile = () => window.innerWidth < 768;
+
+function matchesPoly(p) {
+  if (curSrc === 'all') return !p.dup;
+  if (curSrc === '2025') return p.ano === 2025 && !p.dup;
+  if (curSrc === '2026') return p.ano === 2026;
+  return true;
+}
+function matchesCrown(c) {
+  const fl = c[1];
+  if (curSrc === '2025') return (fl & 1) !== 0;
+  if (curSrc === '2026') return (fl & 2) !== 0;
+  return true;
+}
+function polyStyle(p, isSel) {
+  const baseCol = p.amb ? '#16A34A' : '#D94826';
+  return {
+    color: isSel ? '#FFFFFF' : (p.amb ? '#86EFAC' : '#FDBA74'),
+    weight: isSel ? 2.6 : 1.5,
+    dashArray: isSel ? '5 4' : null,
+    fillColor: baseCol,
+    fillOpacity: isSel ? 0.04 : 0.09
+  };
+}
+
+function rebuildPolygons() {
+  polyGroup.clearLayers();
+  polyLayers.clear();
+  for (const p of D.poligonos) {
+    if (!matchesPoly(p)) continue;
+    const lyr = L.geoJSON(p.g, { style: () => polyStyle(p, selectedIdxs.includes(p.i)) });
+    lyr.on('click', (e) => {
+      L.DomEvent.stopPropagation(e);
+      if (!freeMode) setFreeMode(true);
+      openFreeDossier(p.i);
+    });
+    lyr.bindTooltip(`${p.b} · ${fmtN(p.dt2)} ${p.dt2 === 1 ? 'árvore' : 'árvores'}`, {
+      sticky: true, className: 'clean-tip', direction: 'top', offset: [0, -6]
+    });
+    lyr.addTo(polyGroup);
+    polyLayers.set(p.i, lyr);
+  }
+  crownsLayer.setFilter(c => matchesCrown(c), p => matchesPoly(p));
+}
+
+// === BUILD PROGRESS SEGMENTS & STORY CARDS ===
+const progRail = document.getElementById('progRail');
+const scrolly = document.getElementById('scrolly');
+
+CHAPTERS.forEach((ch, idx) => {
+  const seg = document.createElement('button');
+  seg.className = 'prog-seg' + (idx === 0 ? ' active' : '');
+  seg.title = `Capítulo ${idx + 1}: ${ch.title}`;
+  seg.setAttribute('aria-label', `Ir para capítulo ${idx + 1}`);
+  seg.onclick = () => goToStep(idx, true);
+  progRail.appendChild(seg);
+
+  const card = document.createElement('article');
+  card.className = 'step-card' + (idx === 0 ? ' active' : '');
+  card.dataset.idx = String(idx);
+  const nextHtml = ch.isFinal
+    ? `<button class="sc-cta" data-action="free">Explorar todo o mapa livremente</button>
+       <button class="sc-cta secondary" data-action="restart">↺ Recomeçar a história</button>`
+    : `<div class="scroll-cue">
+         <span>Role ou avance pelos capítulos</span>
+         <button class="cue-next" data-next="${idx + 1}">Próximo (${idx + 2}/10) →</button>
+       </div>`;
+
+  card.innerHTML = `
+    <div class="sc-head">
+      <span class="sc-badge ${ch.badgeCls}"><i></i>${ch.badge}</span>
+      <span class="sc-num">${idx + 1} de ${CHAPTERS.length}</span>
+    </div>
+    <h2 class="sc-title">${ch.title}</h2>
+    <p class="sc-text">${ch.text}</p>
+    ${ch.widget || ''}
+    ${nextHtml}
+  `;
+  card.onclick = (e) => {
+    if (e.target.closest('button')) return;
+    if (curStep !== idx) goToStep(idx, true);
+  };
+  scrolly.appendChild(card);
+});
+
+scrolly.querySelectorAll('[data-next]').forEach(btn => {
+  btn.onclick = (e) => { e.stopPropagation(); goToStep(Number(btn.dataset.next), true); };
+});
+scrolly.querySelectorAll('[data-action="free"]').forEach(btn => {
+  btn.onclick = (e) => { e.stopPropagation(); setFreeMode(true); };
+});
+scrolly.querySelectorAll('[data-action="restart"]').forEach(btn => {
+  btn.onclick = (e) => { e.stopPropagation(); goToStep(0, true); };
+});
+
+function getFitPadding() {
+  if (isMobile()) {
+    const h = document.getElementById('stage').clientHeight;
+    return { paddingTopLeft: [20, 20], paddingBottomRight: [20, Math.round(h * 0.48) + 16] };
+  }
+  return { paddingTopLeft: [412, 36], paddingBottomRight: [36, 60] };
+}
+
+function applyChapterScene(idx) {
+  const ch = CHAPTERS[idx];
+  if (!ch) return;
+
+  // 1. Source filter
+  if (curSrc !== ch.src) {
+    curSrc = ch.src;
+    document.querySelectorAll('#freeBar .fb-btn').forEach(b => b.classList.toggle('active', b.dataset.s === curSrc));
+    rebuildPolygons();
+  }
+
+  // 2. Viz mode (circles / outlines)
+  crownsLayer.setVizMode(ch.viz || 'circles');
+  document.getElementById('vCirc').classList.toggle('active', (ch.viz || 'circles') === 'circles');
+  document.getElementById('vOut').classList.toggle('active', ch.viz === 'outlines');
+
+  // 3. X-Ray curtain
+  xrayActive = !!ch.xray;
+  document.getElementById('xrayOverlay').classList.toggle('active', xrayActive);
+  const splitDefault = isMobile() ? 0.50 : 0.62;
+  document.getElementById('xrayLine').style.left = (splitDefault * 100) + '%';
+  crownsLayer.setXray(xrayActive, splitDefault);
+
+  // 4. Selection & Camera flight
+  const pad = getFitPadding();
+  if (ch.bairroFocus) {
+    const cands = D.poligonos.filter(p => p.b === ch.bairroFocus && matchesPoly(p));
+    selectedIdxs = cands.map(p => p.i);
+    const rings = cands.flatMap(p => p.rings);
+    polyLayers.forEach((lyr, i) => lyr.setStyle(polyStyle(D.poligonos[i], selectedIdxs.includes(i))));
+    crownsLayer.setSelectedGroup(selectedIdxs, rings);
+    if (cands.length) {
+      const bnds = L.latLngBounds(cands.flatMap(p => [p.bb[0], p.bb[1]]));
+      map.flyToBounds(bnds, { ...pad, maxZoom: 15, duration: 0.95, easeLinearity: 0.22 });
+    }
+  } else if (ch.polyIdxs && ch.polyIdxs.length) {
+    selectedIdxs = ch.polyIdxs.slice();
+    const cands = selectedIdxs.map(i => D.poligonos[i]).filter(Boolean);
+    const rings = cands.flatMap(p => p.rings);
+    polyLayers.forEach((lyr, i) => lyr.setStyle(polyStyle(D.poligonos[i], selectedIdxs.includes(i))));
+    crownsLayer.setSelectedGroup(selectedIdxs, rings);
+    if (cands.length) {
+      const bnds = L.latLngBounds(cands.flatMap(p => [p.bb[0], p.bb[1]]));
+      map.flyToBounds(bnds, { ...pad, maxZoom: 17, duration: 0.95, easeLinearity: 0.22 });
+      map.once('moveend', () => { if (map.getZoom() < 15) map.setZoom(15); });
+    }
+  } else if (ch.fit2026) {
+    selectedIdxs = [];
+    polyLayers.forEach((lyr, i) => lyr.setStyle(polyStyle(D.poligonos[i], false)));
+    crownsLayer.setSelectedGroup([], null);
+    const cands = D.poligonos.filter(p => p.ano === 2026);
+    if (cands.length) {
+      const bnds = L.latLngBounds(cands.flatMap(p => [p.bb[0], p.bb[1]])).pad(0.18);
+      map.flyToBounds(bnds, { ...pad, maxZoom: 13, duration: 0.92, easeLinearity: 0.22 });
+    }
+  } else if (ch.view) {
+    selectedIdxs = [];
+    polyLayers.forEach((lyr, i) => lyr.setStyle(polyStyle(D.poligonos[i], false)));
+    crownsLayer.setSelectedGroup([], null);
+    const zTarget = isMobile() ? Math.max(11, ch.view.zoom - 1) : ch.view.zoom;
+    const lonOffset = isMobile() ? 0 : -0.025;
+    const latOffset = isMobile() ? -0.032 : 0;
+    map.flyTo([ch.view.center[0] + latOffset, ch.view.center[1] + lonOffset], zTarget, { duration: 0.9, easeLinearity: 0.22 });
+  }
+}
+
+function updateStepUI(idx) {
+  curStep = idx;
+  document.getElementById('stepCounter').textContent = `${idx + 1} / ${CHAPTERS.length}`;
+  document.getElementById('btnPrev').disabled = idx === 0;
+  document.getElementById('btnNext').disabled = idx === CHAPTERS.length - 1;
+
+  progRail.querySelectorAll('.prog-seg').forEach((seg, i) => {
+    seg.classList.toggle('active', i === idx);
+    seg.classList.toggle('done', i < idx);
+  });
+  scrolly.querySelectorAll('.step-card').forEach((card, i) => {
+    card.classList.toggle('active', i === idx);
+    if (isMobile() && i === idx) card.scrollTop = 0;
+  });
+}
+
+function goToStep(idx, scrollCard) {
+  idx = Math.max(0, Math.min(CHAPTERS.length - 1, idx));
+  if (freeMode) setFreeMode(false, true);
+  updateStepUI(idx);
+  applyChapterScene(idx);
+
+  if (scrollCard && !isMobile()) {
+    const card = scrolly.querySelector(`.step-card[data-idx="${idx}"]`);
+    if (card) {
+      programmaticScroll = true;
+      scrolly.scrollTo({ top: Math.max(0, card.offsetTop - 24), behavior: 'smooth' });
+      clearTimeout(window._psTimer);
+      window._psTimer = setTimeout(() => { programmaticScroll = false; }, 650);
+    }
+  }
+}
+
+// Desktop Scroll Spy (activates whichever card crosses the upper-middle reading zone)
+scrolly.addEventListener('scroll', () => {
+  if (programmaticScroll || freeMode || isMobile()) return;
+  const cards = scrolly.querySelectorAll('.step-card');
+  const probeY = scrolly.scrollTop + scrolly.clientHeight * 0.34;
+  let best = 0;
+  cards.forEach((c, i) => {
+    if (c.offsetTop <= probeY) best = i;
+  });
+  if (best !== curStep) {
+    updateStepUI(best);
+    applyChapterScene(best);
+  }
+}, { passive: true });
+
+// Mobile Horizontal Swipe on Story Deck
+let touchX0 = 0, touchY0 = 0;
+scrolly.addEventListener('touchstart', e => {
+  if (!isMobile() || e.touches.length !== 1) return;
+  touchX0 = e.touches[0].clientX;
+  touchY0 = e.touches[0].clientY;
+}, { passive: true });
+scrolly.addEventListener('touchend', e => {
+  if (!isMobile() || e.changedTouches.length !== 1) return;
+  const dx = e.changedTouches[0].clientX - touchX0;
+  const dy = e.changedTouches[0].clientY - touchY0;
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (dx < 0 && curStep < CHAPTERS.length - 1) goToStep(curStep + 1, false);
+    else if (dx > 0 && curStep > 0) goToStep(curStep - 1, false);
+  }
+}, { passive: true });
+
+// Prev / Next + Keyboard arrows
+document.getElementById('btnPrev').onclick = () => goToStep(curStep - 1, true);
+document.getElementById('btnNext').onclick = () => goToStep(curStep + 1, true);
+document.addEventListener('keydown', e => {
+  if (freeMode) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goToStep(curStep + 1, true); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goToStep(curStep - 1, true); }
+});
+
+// === FREE EXPLORATION MODE ===
+function setFreeMode(on, skipFly) {
+  freeMode = on;
+  const stg = document.getElementById('stage');
+  const btn = document.getElementById('btnFreeMode');
+  stg.classList.toggle('free-mode', on);
+  btn.classList.toggle('free-on', on);
+  btn.textContent = on ? '← Voltar à história' : 'Explorar mapa';
+  document.getElementById('freeDossier').classList.remove('open');
+
+  if (on) {
+    xrayActive = false;
+    document.getElementById('xrayOverlay').classList.remove('active');
+    crownsLayer.setXray(false);
+    curSrc = 'all';
+    document.querySelectorAll('#freeBar .fb-btn').forEach(b => b.classList.toggle('active', b.dataset.s === 'all'));
+    selectedIdxs = [];
+    rebuildPolygons();
+    crownsLayer.setSelectedGroup([], null);
+    if (!skipFly) map.flyTo([-3.782, -38.515], isMobile() ? 11 : 12, { duration: 0.75 });
+  } else if (!skipFly) {
+    applyChapterScene(curStep);
+  }
+}
+document.getElementById('btnFreeMode').onclick = () => setFreeMode(!freeMode);
+
+document.querySelectorAll('#freeBar .fb-btn').forEach(btn => {
+  btn.onclick = () => {
+    curSrc = btn.dataset.s;
+    document.querySelectorAll('#freeBar .fb-btn').forEach(b => b.classList.toggle('active', b === btn));
+    document.getElementById('freeDossier').classList.remove('open');
+    selectedIdxs = [];
+    rebuildPolygons();
+    crownsLayer.setSelectedGroup([], null);
+  };
+});
+
+function openFreeDossier(idx) {
+  const p = D.poligonos[idx];
+  if (!p) return;
+  selectedIdxs = [idx];
+  polyLayers.forEach((lyr, i) => lyr.setStyle(polyStyle(D.poligonos[i], i === idx)));
+  crownsLayer.setSelectedGroup([idx], p.rings);
+
+  const pad = isMobile()
+    ? { paddingTopLeft: [20, 50], paddingBottomRight: [20, Math.round(document.getElementById('stage').clientHeight * 0.55)] }
+    : { paddingTopLeft: [40, 60], paddingBottomRight: [330, 60] };
+  map.flyToBounds(L.latLngBounds(p.bb[0], p.bb[1]), { ...pad, maxZoom: 17, duration: 0.85 });
+  map.once('moveend', () => { if (map.getZoom() < 15) map.setZoom(15); });
+
+  const cls = p.amb ? 'amb' : 'soc';
+  const badge = document.getElementById('fdBadge');
+  badge.className = 'sc-badge ' + cls;
+  document.getElementById('fdBadgeTxt').textContent = p.amb ? 'Proteção ambiental' : 'Interesse social e outras';
+  document.getElementById('fdTitle').textContent = p.b;
+  document.getElementById('fdSub').textContent = `${p.reg} · ${p.disp}`;
+
+  const antes = explainZone(p.de);
+  const depois = explainZone(p.para);
+  const frase = (p.para && p.para.includes('Indefinido'))
+    ? `O terreno deixou de ser ${antes} e foi retirado da faixa de proteção sem nova classificação definida.`
+    : `O terreno deixou de ser ${antes} e passou a ser ${depois}.`;
+
+  document.getElementById('fdBody').innerHTML = `
+    <div class="sc-kpis" style="margin-top:4px">
+      <div class="sc-kpi ${cls}"><b>${fmtN(p.dt2)}</b><span>${p.dt2 === 1 ? 'Árvore' : 'Árvores'}</span></div>
+      <div class="sc-kpi"><b>${fmtD(p.pct, 1)}%</b><span>Área verde</span></div>
+      <div class="sc-kpi"><b>${fmtD(p.ha, 2)} ha</b><span>Área total</span></div>
+    </div>
+    <div class="sc-zonebox ${cls}">
+      <strong>O que muda neste terreno</strong>
+      ${frase}<br><span style="font-size:11px">${p.aut}</span>
+    </div>
+    <button class="sc-cta" id="fdCmp">${xrayActive ? 'Fechar comparação' : 'Comparar o mapa'}</button>
+  `;
+  document.getElementById('freeDossier').classList.add('open');
+  document.getElementById('fdCmp').onclick = () => {
+    xrayActive = !xrayActive;
+    document.getElementById('xrayOverlay').classList.toggle('active', xrayActive);
+    crownsLayer.setXray(xrayActive, 0.5);
+    document.getElementById('xrayLine').style.left = '50%';
+    document.getElementById('fdCmp').textContent = xrayActive ? 'Fechar comparação' : 'Comparar o mapa';
+  };
+}
+document.getElementById('fdClose').onclick = () => {
+  document.getElementById('freeDossier').classList.remove('open');
+  selectedIdxs = [];
+  polyLayers.forEach((lyr, i) => lyr.setStyle(polyStyle(D.poligonos[i], false)));
+  crownsLayer.setSelectedGroup([], null);
+};
+map.on('click', () => {
+  if (freeMode && selectedIdxs.length) document.getElementById('fdClose').click();
+});
+
+// Viz & Zoom controls
+document.getElementById('vCirc').onclick = () => {
+  crownsLayer.setVizMode('circles');
+  document.getElementById('vCirc').classList.add('active');
+  document.getElementById('vOut').classList.remove('active');
+};
+document.getElementById('vOut').onclick = () => {
+  crownsLayer.setVizMode('outlines');
+  document.getElementById('vOut').classList.add('active');
+  document.getElementById('vCirc').classList.remove('active');
+};
+document.getElementById('zIn').onclick = () => map.zoomIn();
+document.getElementById('zOut').onclick = () => map.zoomOut();
+
+// X-Ray Curtain Drag
+const xrayLine = document.getElementById('xrayLine');
+let dragging = false;
+function moveSplit(clientX) {
+  const rect = document.getElementById('stage').getBoundingClientRect();
+  const r = Math.max(0.08, Math.min(0.92, (clientX - rect.left) / rect.width));
+  xrayLine.style.left = (r * 100) + '%';
+  crownsLayer.setSplitRatio(r);
+}
+xrayLine.addEventListener('pointerdown', e => { dragging = true; xrayLine.setPointerCapture(e.pointerId); e.stopPropagation(); });
+xrayLine.addEventListener('pointermove', e => { if (dragging) moveSplit(e.clientX); });
+xrayLine.addEventListener('pointerup', () => { dragging = false; });
+
+// Fullscreen + 30s Hand-Drawn Arrow Hint
+const fsHintEl = document.getElementById('fsHint');
+const btnFsEl = document.getElementById('btnFs');
+let fsTimer = 0;
+function openFs() {
+  if (document.fullscreenElement) { document.exitFullscreen?.(); return; }
+  const fn = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+  if (fn) {
+    try {
+      const p = fn.call(document.documentElement);
+      if (p && p.catch) p.catch(() => window.open(location.href.split('?')[0], '_blank', 'noopener'));
+    } catch (_) { window.open(location.href.split('?')[0], '_blank', 'noopener'); }
+  } else {
+    window.open(location.href.split('?')[0], '_blank', 'noopener');
+  }
+}
+function dismissFsHint() {
+  if (fsTimer) { clearTimeout(fsTimer); fsTimer = 0; }
+  fsHintEl.classList.remove('show');
+  btnFsEl.classList.remove('fs-hint-on');
+}
+btnFsEl.onclick = () => { dismissFsHint(); openFs(); };
+fsHintEl.onclick = (e) => { e.stopPropagation(); dismissFsHint(); openFs(); };
+if (!document.fullscreenElement) {
+  setTimeout(() => {
+    if (document.fullscreenElement) return;
+    fsHintEl.classList.add('show');
+    btnFsEl.classList.add('fs-hint-on');
+    fsTimer = setTimeout(dismissFsHint, 30000);
+  }, 450);
+  document.addEventListener('pointerdown', (e) => {
+    if (!fsHintEl.contains(e.target)) dismissFsHint();
+  }, { once: true });
+}
+
+// Init
+rebuildPolygons();
+applyChapterScene(0);
+</script>
+</body>
+</html>
