@@ -132,7 +132,7 @@
     position: absolute; left: 0; right: 0; bottom: 0; z-index: 1200;
     background: var(--bg); border-top: 1.5px solid var(--ink);
     border-radius: 12px 12px 0 0; box-shadow: 0 -8px 28px rgba(20,20,19,0.28);
-    transform: translateY(105%); transition: transform 0.2s ease-out;
+    transform: translateY(105%); transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     max-height: 70%; display: flex; flex-direction: column; overflow: hidden;
   }
   .sheet.open { transform: translateY(0); }
@@ -217,7 +217,7 @@
   .leaflet-control-attribution { font-family: var(--font) !important; font-size: 10px !important; background: rgba(255,255,255,0.94) !important; color: var(--subtle) !important; padding: 2px 6px !important; }
   .leaflet-control-attribution strong { color: var(--ink) !important; font-weight: 700 !important; }
   @keyframes gaugeIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  .sh-gauge-fill { transform-origin: left center; animation: gaugeIn 0.34s ease-out both; }
+  .sh-gauge-fill { transform-origin: left center; animation: gaugeIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
   .ms-btn:active, .m-exp-btn:active, .ml-btn:active, .mv-btn:active, .sh-btn:active, .mz-btn:active { transform: scale(0.97); }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -343,7 +343,7 @@ class CrownsCanvasLayer extends L.Layer {
     map.getPanes().overlayPane.appendChild(this._canvas);
     this._ctx = this._canvas.getContext('2d');
     map.on('move zoom zoomend moveend resize viewreset', this._schedule, this);
-    map.on('zoomend', () => { if (map.getZoom() >= 14) this.triggerReveal(); });
+    map.on('moveend', () => { if (map.getZoom() >= 14) this.triggerReveal(); });
     this._schedule();
   }
   onRemove(map) {
@@ -379,11 +379,11 @@ class CrownsCanvasLayer extends L.Layer {
     if (!this._map) return;
     const now = performance.now();
     let keepAnimating = false;
-    const revT = this._reducedMotion ? 1 : Math.min(1, (now - this._animStart) / 240);
+    const revT = this._reducedMotion ? 1 : Math.min(1, (now - this._animStart) / 480);
     const revEase = 1 - Math.pow(1 - revT, 3);
     if (revT < 1) keepAnimating = true;
 
-    const spotT = this._reducedMotion ? 1 : Math.min(1, (now - this._spotStart) / 240);
+    const spotT = this._reducedMotion ? 1 : Math.min(1, (now - this._spotStart) / 480);
     const spotEase = 1 - Math.pow(1 - spotT, 3);
     if (this._spotStart && spotT < 1) keepAnimating = true;
     const size = this._map.getSize();
@@ -529,7 +529,7 @@ class CrownsCanvasLayer extends L.Layer {
 
 // Smooth 60fps tabular-num counter animation (respects prefers-reduced-motion)
 const _numAnim = new WeakMap();
-function animateNumber(el, target, fmtFn, dur = 260) {
+function animateNumber(el, target, fmtFn, dur = 520) {
   if (!el) return;
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const prev = Number(el.dataset.val ?? target);
@@ -757,7 +757,7 @@ function selectBairro(bName) {
   crownsLayer.setSelectedGroup(idxs, allRings);
 
   const bnds = L.latLngBounds(cands.flatMap(p => [p.bb[0], p.bb[1]]));
-  map.flyToBounds(bnds, { padding: [24, 24], maxZoom: 16, duration: 0.7, easeLinearity: 0.25 });
+  map.flyToBounds(bnds, { padding: [24, 24], maxZoom: 16, duration: 0.92, easeLinearity: 0.22 });
 
   const off = D.bairros.find(x => x.b === bName);
   const totalArv = (off && curCat === 'all') ? (curSrc === '2025' ? off.c25 : (curSrc === '2026' ? off.c26 : off.dt2)) : cands.reduce((s, p) => s + p.dt2, 0);
@@ -802,7 +802,7 @@ function selectBairro(bName) {
   });
   document.getElementById('shAll').onclick = () => {
     closeDos();
-    map.flyTo([-3.782, -38.510], 11, { duration: 0.65, easeLinearity: 0.25 });
+    map.flyTo([-3.782, -38.510], 11, { duration: 0.85, easeLinearity: 0.22 });
   };
 }
 
@@ -813,7 +813,7 @@ function selectPoly(idx, zoomTo, openSheet) {
   polyLayers.forEach((lyr, i) => lyr.setStyle(polyStyle(D.poligonos[i], i === idx)));
   crownsLayer.setSelected(idx, p.rings);
   if (zoomTo) {
-    map.flyToBounds(L.latLngBounds(p.bb[0], p.bb[1]), { paddingTopLeft: [20, 20], paddingBottomRight: [20, 20], maxZoom: 17, duration: 0.7, easeLinearity: 0.25 });
+    map.flyToBounds(L.latLngBounds(p.bb[0], p.bb[1]), { paddingTopLeft: [20, 20], paddingBottomRight: [20, 20], maxZoom: 17, duration: 0.92, easeLinearity: 0.22 });
     map.once('moveend', () => { if (map.getZoom() < 15) map.setZoom(15); });
   }
   if (openSheet) {
