@@ -69,8 +69,8 @@
   .mz-btn:last-child { border-bottom: none; }
 
   /* X-Ray Curtain (Only when comparing a selected area) */
-  .xray { position: absolute; inset: 0; pointer-events: none; z-index: 640; display: none; }
-  .xray.active { display: block; }
+  .xray { position: absolute; inset: 0; pointer-events: none; z-index: 640; opacity: 0; visibility: hidden; transition: opacity 0.2s ease-out, visibility 0.2s ease-out; }
+  .xray.active { opacity: 1; visibility: visible; }
   .xray-line { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; box-shadow: 0 0 8px rgba(0,0,0,0.45); pointer-events: auto; touch-action: none; }
   .xray-knob {
     position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
@@ -216,6 +216,12 @@
 
   .leaflet-control-attribution { font-family: var(--font) !important; font-size: 10px !important; background: rgba(255,255,255,0.94) !important; color: var(--subtle) !important; padding: 2px 6px !important; }
   .leaflet-control-attribution strong { color: var(--ink) !important; font-weight: 700 !important; }
+  @keyframes gaugeIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .sh-gauge-fill { transform-origin: left center; animation: gaugeIn 0.34s ease-out both; }
+  .ms-btn:active, .m-exp-btn:active, .ml-btn:active, .mv-btn:active, .sh-btn:active, .mz-btn:active { transform: scale(0.97); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
 </style>
 </head>
 <body>
@@ -322,6 +328,9 @@ class CrownsCanvasLayer extends L.Layer {
     this._xrayMode = false;
     this._splitRatio = 0.50;
     this._raf = 0;
+    this._animStart = 0;
+    this._spotStart = 0;
+    this._reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   onAdd(map) {
     this._map = map;
@@ -334,6 +343,7 @@ class CrownsCanvasLayer extends L.Layer {
     map.getPanes().overlayPane.appendChild(this._canvas);
     this._ctx = this._canvas.getContext('2d');
     map.on('move zoom zoomend moveend resize viewreset', this._schedule, this);
+    map.on('zoomend', () => { if (map.getZoom() >= 14) this.triggerReveal(); });
     this._schedule();
   }
   onRemove(map) {
@@ -341,11 +351,24 @@ class CrownsCanvasLayer extends L.Layer {
     if (this._raf) cancelAnimationFrame(this._raf);
     L.DomUtil.remove(this._canvas);
   }
+  triggerReveal() { this._animStart = performance.now(); this._schedule(); }
   setData(crowns, polys) { this._crowns = crowns || []; this._polys = polys || []; this._schedule(); }
-  setFilter(fn, polyFn) { this._filterFn = fn; if (polyFn) this._polyFilterFn = polyFn; this._schedule(); }
-  setSelected(idx, rings) { this._selectedIdx = idx; this._selectedIdxs = idx >= 0 ? [idx] : []; this._selectedRings = rings || null; this._schedule(); }
-  setSelectedGroup(idxs, rings) { this._selectedIdx = idxs && idxs.length ? idxs[0] : -1; this._selectedIdxs = idxs || []; this._selectedRings = rings || null; this._schedule(); }
-  setVizMode(m) { this._vizMode = m; this._schedule(); }
+  setFilter(fn, polyFn) { this._filterFn = fn; if (polyFn) this._polyFilterFn = polyFn; this.triggerReveal(); }
+  setSelected(idx, rings) {
+    this._selectedIdx = idx;
+    this._selectedIdxs = idx >= 0 ? [idx] : [];
+    this._selectedRings = rings || null;
+    this._spotStart = idx >= 0 ? performance.now() : 0;
+    this.triggerReveal();
+  }
+  setSelectedGroup(idxs, rings) {
+    this._selectedIdx = idxs && idxs.length ? idxs[0] : -1;
+    this._selectedIdxs = idxs || [];
+    this._selectedRings = rings || null;
+    this._spotStart = (idxs && idxs.length) ? performance.now() : 0;
+    this.triggerReveal();
+  }
+  setVizMode(m) { this._vizMode = m; this.triggerReveal(); }
   setXray(on, ratio) { this._xrayMode = !!on; if (ratio !== undefined) this._splitRatio = ratio; this._schedule(); }
   setSplitRatio(r) { this._splitRatio = Math.max(0.08, Math.min(0.92, r)); this._schedule(); }
   _schedule() {
@@ -354,6 +377,15 @@ class CrownsCanvasLayer extends L.Layer {
   }
   _draw() {
     if (!this._map) return;
+    const now = performance.now();
+    let keepAnimating = false;
+    const revT = this._reducedMotion ? 1 : Math.min(1, (now - this._animStart) / 240);
+    const revEase = 1 - Math.pow(1 - revT, 3);
+    if (revT < 1) keepAnimating = true;
+
+    const spotT = this._reducedMotion ? 1 : Math.min(1, (now - this._spotStart) / 240);
+    const spotEase = 1 - Math.pow(1 - spotT, 3);
+    if (this._spotStart && spotT < 1) keepAnimating = true;
     const size = this._map.getSize();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const tl = this._map.containerPointToLayerPoint([0, 0]);
@@ -385,7 +417,7 @@ class CrownsCanvasLayer extends L.Layer {
         }
         ctx.closePath();
       }
-      ctx.fillStyle = 'rgba(20, 20, 19, 0.38)';
+      ctx.fillStyle = `rgba(20, 20, 19, ${(0.38 * spotEase).toFixed(3)})`;
       ctx.fill('evenodd');
       ctx.restore();
     }
@@ -411,13 +443,13 @@ class CrownsCanvasLayer extends L.Layer {
       for (const p of vis) {
         const pt = this._map.latLngToContainerPoint([p.lat, p.lon]);
         if (pt.x < -36 || pt.x > size.x + 36 || pt.y < -36 || pt.y > size.y + 36) continue;
-        const r = Math.max(4.5, Math.sqrt(p.dt2) * 1.14 * scaleK);
+        const r = Math.max(4.5, Math.sqrt(p.dt2) * 1.14 * scaleK) * (0.72 + 0.28 * revEase);
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
-        ctx.fillStyle = p.amb ? 'rgba(22, 163, 74, 0.44)' : 'rgba(217, 72, 38, 0.44)';
+        ctx.fillStyle = p.amb ? `rgba(22, 163, 74, ${(0.44 * revEase).toFixed(3)})` : `rgba(217, 72, 38, ${(0.44 * revEase).toFixed(3)})`;
         ctx.fill();
         ctx.lineWidth = 1.5;
-        ctx.strokeStyle = '#FFFFFF';
+        ctx.strokeStyle = `rgba(255,255,255,${revEase.toFixed(3)})`;
         ctx.stroke();
 
         if (p.dt2 >= 180 && r >= 14) {
@@ -429,6 +461,7 @@ class CrownsCanvasLayer extends L.Layer {
         }
       }
       ctx.restore();
+      if (keepAnimating) this._schedule();
       return;
     }
 
@@ -459,7 +492,8 @@ class CrownsCanvasLayer extends L.Layer {
 
       if (drawCircles) {
         const pt = this._map.latLngToContainerPoint([cy, cx]);
-        const rPx = Math.max(2.3, Math.min(25, (c[4] / metersPerPx) * 0.90));
+        const rPx = Math.max(2.3, Math.min(25, (c[4] / metersPerPx) * 0.90)) * (0.68 + 0.32 * revEase);
+        ctx.globalAlpha = revEase;
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, rPx, 0, Math.PI * 2);
         ctx.fillStyle = fillCol;
@@ -470,6 +504,7 @@ class CrownsCanvasLayer extends L.Layer {
       } else {
         const flat = c[5];
         if (flat.length < 6) continue;
+        ctx.globalAlpha = revEase;
         ctx.beginPath();
         const p0 = this._map.latLngToContainerPoint([flat[0], flat[1]]);
         ctx.moveTo(p0.x, p0.y);
@@ -486,8 +521,29 @@ class CrownsCanvasLayer extends L.Layer {
       }
     }
 
+    ctx.globalAlpha = 1;
     ctx.restore();
+    if (keepAnimating) this._schedule();
   }
+}
+
+// Smooth 60fps tabular-num counter animation (respects prefers-reduced-motion)
+const _numAnim = new WeakMap();
+function animateNumber(el, target, fmtFn, dur = 260) {
+  if (!el) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prev = Number(el.dataset.val ?? target);
+  el.dataset.val = String(target);
+  if (reduced || prev === target || isNaN(prev)) { el.textContent = fmtFn(target); return; }
+  if (_numAnim.has(el)) cancelAnimationFrame(_numAnim.get(el));
+  const t0 = performance.now();
+  function step(now) {
+    const p = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmtFn(prev + (target - prev) * e);
+    if (p < 1) _numAnim.set(el, requestAnimationFrame(step));
+  }
+  _numAnim.set(el, requestAnimationFrame(step));
 }
 
 
@@ -619,10 +675,10 @@ function updateTotals() {
     veg = ps.reduce((s, p) => s + p.veg_ha, 0);
     bai = new Set(ps.map(p => p.b)).size;
   }
-  document.getElementById('mkArv').textContent = fmtN(arv);
+  animateNumber(document.getElementById('mkArv'), arv, fmtN);
   document.getElementById('mkArvLbl').textContent = pl(arv, 'árvore', 'árvores');
-  document.getElementById('mkVeg').textContent = fmtD(veg, 1) + ' ha';
-  document.getElementById('mkBai').textContent = String(bai);
+  animateNumber(document.getElementById('mkVeg'), veg, v => fmtD(v, 1) + ' ha');
+  animateNumber(document.getElementById('mkBai'), bai, v => String(Math.round(v)));
   document.getElementById('mkBaiLbl').textContent = pl(bai, 'bairro', 'bairros');
   renderRanking();
 }
@@ -701,7 +757,7 @@ function selectBairro(bName) {
   crownsLayer.setSelectedGroup(idxs, allRings);
 
   const bnds = L.latLngBounds(cands.flatMap(p => [p.bb[0], p.bb[1]]));
-  map.fitBounds(bnds, { padding: [24, 24], maxZoom: 16, animate: true });
+  map.flyToBounds(bnds, { padding: [24, 24], maxZoom: 16, duration: 0.7, easeLinearity: 0.25 });
 
   const off = D.bairros.find(x => x.b === bName);
   const totalArv = (off && curCat === 'all') ? (curSrc === '2025' ? off.c25 : (curSrc === '2026' ? off.c26 : off.dt2)) : cands.reduce((s, p) => s + p.dt2, 0);
@@ -746,7 +802,7 @@ function selectBairro(bName) {
   });
   document.getElementById('shAll').onclick = () => {
     closeDos();
-    map.setView([-3.782, -38.510], 11);
+    map.flyTo([-3.782, -38.510], 11, { duration: 0.65, easeLinearity: 0.25 });
   };
 }
 
@@ -757,7 +813,7 @@ function selectPoly(idx, zoomTo, openSheet) {
   polyLayers.forEach((lyr, i) => lyr.setStyle(polyStyle(D.poligonos[i], i === idx)));
   crownsLayer.setSelected(idx, p.rings);
   if (zoomTo) {
-    map.fitBounds(L.latLngBounds(p.bb[0], p.bb[1]), { paddingTopLeft: [20, 20], paddingBottomRight: [20, 20], maxZoom: 17, animate: true });
+    map.flyToBounds(L.latLngBounds(p.bb[0], p.bb[1]), { paddingTopLeft: [20, 20], paddingBottomRight: [20, 20], maxZoom: 17, duration: 0.7, easeLinearity: 0.25 });
     map.once('moveend', () => { if (map.getZoom() < 15) map.setZoom(15); });
   }
   if (openSheet) {
