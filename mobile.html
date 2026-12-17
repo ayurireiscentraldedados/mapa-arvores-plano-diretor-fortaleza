@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Árvores no Plano Diretor — O POVO+</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%23141413%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%2316A34A%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --paper: #F6F5F1;
+    --ink: #141413;
+    --muted: #666560;
+    --subtle: #9A9891;
+    --border: #E2E0D8;
+    --amb: #16A34A;
+    --amb-dark: #15803D;
+    --amb-soft: #F0FDF4;
+    --soc: #D94826;
+    --soc-dark: #B5391B;
+    --soc-soft: #FDF3EF;
+    --font: 'Roboto Condensed', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    font-family: var(--font); background: var(--bg); color: var(--ink);
+  }
+  .app { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; }
+
+  /* Header (Logo + Title + Discreet Credit) */
+  .m-head {
+    padding: 7px 12px 6px; background: var(--bg); border-bottom: 1px solid var(--border); flex-shrink: 0; z-index: 800;
+  }
+  .m-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+  .m-logo { height: 12px; width: auto; display: block; }
+  .m-cred { font-size: 10px; color: var(--subtle); font-weight: 500; }
+  .m-title { font-size: 15.5px; font-weight: 800; line-height: 1.15; color: var(--ink); }
+
+  /* Clean 3-Option Legislative Source Bar (Full Portuguese, Clean 2-Line Wrap) */
+  .m-src {
+    padding: 6px 8px; background: var(--paper); border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 0.62fr 1.19fr 1.19fr; gap: 5px; flex-shrink: 0; z-index: 800;
+  }
+  .ms-btn {
+    min-height: 34px; padding: 4px 5px; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--bg); color: var(--ink); font-family: var(--font);
+    font-size: 11.5px; font-weight: 700; line-height: 1.12; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  .ms-btn.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+
+  /* Map Stage */
+  .m-stage { position: relative; flex: 1; width: 100%; min-height: 0; background: #1B2420; }
+  #map { width: 100%; height: 100%; }
+
+  /* Right-Edge Clean Zoom Buttons Only */
+  .m-zoom {
+    position: absolute; right: 10px; top: 10px; z-index: 650;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.16); display: flex; flex-direction: column; overflow: hidden;
+  }
+  .mz-btn {
+    width: 32px; height: 30px; border: none; border-bottom: 1px solid var(--border);
+    background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; font-weight: 700;
+  }
+  .mz-btn:last-child { border-bottom: none; }
+
+  /* X-Ray Curtain (Only when comparing a selected area) */
+  .xray { position: absolute; inset: 0; pointer-events: none; z-index: 640; display: none; }
+  .xray.active { display: block; }
+  .xray-line { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; box-shadow: 0 0 8px rgba(0,0,0,0.45); pointer-events: auto; touch-action: none; }
+  .xray-knob {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 32px; height: 32px; border-radius: 50%; background: var(--bg); border: 2px solid var(--ink);
+    color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;
+  }
+  .xray-tag {
+    position: absolute; top: 10px; padding: 3px 8px; border-radius: 4px;
+    background: var(--bg); color: var(--ink); border: 1px solid var(--border);
+    font-size: 10.5px; font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+  }
+  .xray-tag.left { left: 10px; }
+  .xray-tag.right { right: 50px; background: var(--ink); color: #fff; border-color: var(--ink); }
+  .xray-close {
+    position: absolute; top: 42px; left: 50%; transform: translateX(-50%);
+    pointer-events: auto; height: 28px; padding: 0 12px; border-radius: 14px;
+    background: var(--soc); color: #fff; border: 1.5px solid #fff;
+    font-family: var(--font); font-size: 12px; font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  /* PULLABLE BOTTOM BAR (Part of flex flow -> NEVER overlaps or gets clipped in iframes!) */
+  .m-dock {
+    background: var(--bg); border-top: 1px solid var(--border);
+    padding: 5px 12px 9px; flex-shrink: 0; z-index: 900;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .m-handle {
+    width: 36px; height: 4px; border-radius: 2px; background: #D5D2C9;
+    margin: 0 auto; cursor: pointer;
+  }
+  .m-dock-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .m-tot { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .m-tot strong { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-right: 2px; }
+  .m-exp-btn {
+    height: 28px; padding: 0 10px; border: 1px solid var(--ink); border-radius: 4px;
+    background: var(--ink); color: #FFFFFF; font-family: var(--font); font-size: 12px; font-weight: 700;
+  }
+  .m-dock-bot { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .m-legs { display: flex; gap: 5px; }
+  .ml-btn {
+    height: 24px; padding: 0 7px; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .ml-btn.active { border-color: var(--ink); background: var(--bg); }
+  .ml-btn.muted { opacity: 0.42; }
+  .ml-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .ml-dot.amb { background: var(--amb); }
+  .ml-dot.soc { background: var(--soc); }
+  .m-vseg { display: inline-flex; background: var(--paper); border-radius: 4px; padding: 2px; gap: 2px; }
+  .mv-btn {
+    height: 22px; padding: 0 7px; border: none; border-radius: 3px;
+    background: transparent; color: var(--muted); font-family: var(--font); font-size: 11px; font-weight: 700;
+  }
+  .mv-btn.active { background: var(--ink); color: #FFFFFF; }
+
+  /* IFRAME-SAFE ABSOLUTE SHEETS (position:absolute inside .app -> 100% readable!) */
+  .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 1200;
+    background: var(--bg); border-top: 1.5px solid var(--ink);
+    border-radius: 12px 12px 0 0; box-shadow: 0 -8px 28px rgba(20,20,19,0.28);
+    transform: translateY(105%); transition: transform 0.2s ease-out;
+    max-height: 70%; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .sheet.open { transform: translateY(0); }
+  .sh-bar { padding: 6px 0 2px; display: flex; justify-content: center; flex-shrink: 0; }
+  .sh-head {
+    padding: 6px 14px 9px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-shrink: 0;
+  }
+  .sh-cat {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 800;
+    text-transform: uppercase; padding: 2px 6px; border-radius: 3px; margin-bottom: 3px;
+  }
+  .sh-cat.amb { background: var(--amb-soft); color: var(--amb-dark); }
+  .sh-cat.soc { background: var(--soc-soft); color: var(--soc-dark); }
+  .sh-cat i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .sh-title { font-size: 18px; font-weight: 800; line-height: 1.12; color: var(--ink); }
+  .sh-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .sh-close {
+    width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 18px; line-height: 1; flex-shrink: 0;
+  }
+  .sh-body { padding: 10px 14px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; -webkit-overflow-scrolling: touch; }
+
+  .sh-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .sh-tab {
+    height: 30px; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--paper); color: var(--muted); font-family: var(--font); font-size: 12px; font-weight: 700;
+  }
+  .sh-tab.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+  .sh-search {
+    width: 100%; height: 32px; padding: 0 10px; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 13px;
+  }
+  .r-row { padding: 8px 4px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 3px; cursor: pointer; }
+  .r-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .r-name { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .r-val { font-size: 14.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .r-val.amb { color: var(--amb-dark); }
+  .r-val.soc { color: var(--soc-dark); }
+  .r-sub { font-size: 11px; color: var(--muted); }
+  .r-bar { height: 3px; background: #ECEAE3; border-radius: 2px; overflow: hidden; }
+  .r-bar i { display: block; height: 100%; }
+  .r-bar i.amb { background: var(--amb); }
+  .r-bar i.soc { background: var(--soc); }
+
+  .sh-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .sh-st { background: var(--paper); border: 1px solid var(--border); border-radius: 4px; padding: 7px 4px; text-align: center; }
+  .sh-st b { display: block; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .sh-st.hi-amb { background: var(--amb-soft); border-color: var(--amb); }
+  .sh-st.hi-amb b { color: var(--amb-dark); }
+  .sh-st.hi-soc { background: var(--soc-soft); border-color: var(--soc); }
+  .sh-st.hi-soc b { color: var(--soc-dark); }
+  .sh-st span { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .sh-gauge { display: flex; flex-direction: column; gap: 4px; }
+  .sh-gauge-lbl { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .sh-gauge-track { height: 6px; background: #ECEAE3; border-radius: 3px; overflow: hidden; }
+  .sh-gauge-fill { height: 100%; }
+  .sh-gauge-fill.amb { background: var(--amb); }
+  .sh-gauge-fill.soc { background: var(--soc); }
+  .sh-sec { font-size: 12.5px; line-height: 1.4; display: flex; flex-direction: column; gap: 2px; }
+  .sh-sec-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+  .sh-sec .origem { font-size: 11px; color: var(--muted); }
+  .sh-warn { padding: 7px 9px; background: var(--paper); border-left: 2.5px solid var(--muted); font-size: 11px; line-height: 1.35; color: var(--muted); }
+  .sh-sublist { display: flex; flex-direction: column; gap: 5px; }
+  .sh-subitem {
+    padding: 7px 9px; border: 1px solid var(--border); border-radius: 4px; background: var(--paper);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer;
+  }
+  .sh-subitem-l { min-width: 0; }
+  .sh-subitem-t { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+  .sh-subitem-s { font-size: 11px; color: var(--muted); }
+  .sh-subitem-v { font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .sh-subitem-v.amb { color: var(--amb-dark); }
+  .sh-subitem-v.soc { color: var(--soc-dark); }
+  .sh-actions { display: flex; gap: 8px; padding-top: 2px; }
+  .sh-btn {
+    flex: 1; height: 35px; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 12.5px; font-weight: 700;
+  }
+  .sh-btn.primary { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+
+  .leaflet-control-attribution { font-family: var(--font) !important; font-size: 10px !important; background: rgba(255,255,255,0.94) !important; color: var(--subtle) !important; padding: 2px 6px !important; }
+  .leaflet-control-attribution strong { color: var(--ink) !important; font-weight: 700 !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="m-head">
+    <div class="m-row">
+      <img class="m-logo" src="data:image/png;base64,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" alt="Central de Dados O POVO+">
+    </div>
+    <h1 class="m-title">Árvores identificadas nas áreas excluídas do Plano Diretor</h1>
+  </header>
+
+  <div class="m-src" id="mSrc">
+    <button class="ms-btn active" data-s="all">Todas</button>
+    <button class="ms-btn" data-s="2025">Emendas da Câmara (2025)</button>
+    <button class="ms-btn" data-s="2026">Projeto da Prefeitura (2026)</button>
+  </div>
+
+  <main class="m-stage" id="mStage">
+    <div id="map"></div>
+
+    <div class="m-zoom">
+      <button class="mz-btn" id="mzIn" aria-label="Aproximar">+</button>
+      <button class="mz-btn" id="mzOut" aria-label="Afastar">−</button>
+    </div>
+
+    <div class="xray" id="xrayOverlay">
+      <div class="xray-tag left">Imagem de satélite</div>
+      <div class="xray-tag right">Árvores identificadas</div>
+      <button class="xray-close" id="mxClose">Fechar comparação ×</button>
+      <div class="xray-line" id="xrayLine" style="left:50%"><div class="xray-knob">↔</div></div>
+    </div>
+  </main>
+
+  <!-- PULLABLE BOTTOM DOCK -->
+  <div class="m-dock">
+    <div class="m-handle" id="mHandle" title="Puxar lista de áreas"></div>
+    <div class="m-dock-top">
+      <div class="m-tot"><strong id="mkArv">5.773</strong><span id="mkArvLbl">árvores</span> · <strong id="mkVeg">93,7 ha</strong>de área verde · <strong id="mkBai">44</strong><span id="mkBaiLbl">bairros</span></div>
+      <button class="m-exp-btn" id="btnRank">Explorar ↑</button>
+    </div>
+    <div class="m-dock-bot">
+      <div class="m-legs" id="mLegs">
+        <button class="ml-btn" data-c="amb"><i class="ml-dot amb"></i>Ambiental</button>
+        <button class="ml-btn" data-c="soc"><i class="ml-dot soc"></i>Social e outras</button>
+      </div>
+      <div class="m-vseg">
+        <button class="mv-btn active" id="mpCirc">Círculos</button>
+        <button class="mv-btn" id="mpOut">Contornos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPLORER SHEET (Bairros + Terrenos) -->
+  <div class="sheet" id="rankSheet">
+    <div class="sh-bar"><div class="m-handle"></div></div>
+    <div class="sh-head">
+      <div>
+        <div class="sh-title">Explorar áreas</div>
+        <div class="sh-sub" id="rkSub">Toque em um bairro ou terreno para aproximar</div>
+      </div>
+      <button class="sh-close" id="rkClose" aria-label="Fechar">×</button>
+    </div>
+    <div class="sh-body">
+      <div class="sh-tabs">
+        <button class="sh-tab active" data-t="bairros" id="mtBai">Bairros (44)</button>
+        <button class="sh-tab" data-t="terrenos" id="mtTer">Terrenos (95)</button>
+      </div>
+      <input class="sh-search" id="rkSearch" type="search" placeholder="Buscar por bairro ou zona...">
+      <div id="rkList"></div>
+    </div>
+  </div>
+
+  <!-- TERRAIN DOSSIER SHEET (100% Readable inside any iframe!) -->
+  <div class="sheet" id="dosSheet">
+    <div class="sh-bar"><div class="m-handle"></div></div>
+    <div class="sh-head">
+      <div>
+        <span class="sh-cat" id="shCat"><i></i><span id="shCatTxt">—</span></span>
+        <div class="sh-title" id="shTitle">—</div>
+        <div class="sh-sub" id="shSub">—</div>
+      </div>
+      <button class="sh-close" id="shClose" aria-label="Fechar">×</button>
+    </div>
+    <div class="sh-body" id="shBody"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="dados_arvores.js"></script>
+<script src="copas_7187.js"></script>
+<script>
+
+class CrownsCanvasLayer extends L.Layer {
+  constructor() {
+    super();
+    this._crowns = [];
+    this._polys = [];
+    this._filterFn = () => true;
+    this._polyFilterFn = () => true;
+    this._selectedIdx = -1;
+    this._selectedIdxs = [];
+    this._selectedRings = null;
+    this._vizMode = 'circles';
+    this._xrayMode = false;
+    this._splitRatio = 0.50;
+    this._raf = 0;
+  }
+  onAdd(map) {
+    this._map = map;
+    this._canvas = L.DomUtil.create('canvas', 'leaflet-crowns-canvas');
+    this._canvas.style.position = 'absolute';
+    this._canvas.style.top = '0';
+    this._canvas.style.left = '0';
+    this._canvas.style.pointerEvents = 'none';
+    this._canvas.style.zIndex = '450';
+    map.getPanes().overlayPane.appendChild(this._canvas);
+    this._ctx = this._canvas.getContext('2d');
+    map.on('move zoom zoomend moveend resize viewreset', this._schedule, this);
+    this._schedule();
+  }
+  onRemove(map) {
+    map.off('move zoom zoomend moveend resize viewreset', this._schedule, this);
+    if (this._raf) cancelAnimationFrame(this._raf);
+    L.DomUtil.remove(this._canvas);
+  }
+  setData(crowns, polys) { this._crowns = crowns || []; this._polys = polys || []; this._schedule(); }
+  setFilter(fn, polyFn) { this._filterFn = fn; if (polyFn) this._polyFilterFn = polyFn; this._schedule(); }
+  setSelected(idx, rings) { this._selectedIdx = idx; this._selectedIdxs = idx >= 0 ? [idx] : []; this._selectedRings = rings || null; this._schedule(); }
+  setSelectedGroup(idxs, rings) { this._selectedIdx = idxs && idxs.length ? idxs[0] : -1; this._selectedIdxs = idxs || []; this._selectedRings = rings || null; this._schedule(); }
+  setVizMode(m) { this._vizMode = m; this._schedule(); }
+  setXray(on, ratio) { this._xrayMode = !!on; if (ratio !== undefined) this._splitRatio = ratio; this._schedule(); }
+  setSplitRatio(r) { this._splitRatio = Math.max(0.08, Math.min(0.92, r)); this._schedule(); }
+  _schedule() {
+    if (this._raf) return;
+    this._raf = requestAnimationFrame(() => { this._raf = 0; this._draw(); });
+  }
+  _draw() {
+    if (!this._map) return;
+    const size = this._map.getSize();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const tl = this._map.containerPointToLayerPoint([0, 0]);
+    L.DomUtil.setPosition(this._canvas, tl);
+    if (this._canvas.width !== Math.round(size.x * dpr) || this._canvas.height !== Math.round(size.y * dpr)) {
+      this._canvas.width = Math.round(size.x * dpr);
+      this._canvas.height = Math.round(size.y * dpr);
+      this._canvas.style.width = size.x + 'px';
+      this._canvas.style.height = size.y + 'px';
+    }
+    const ctx = this._ctx;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size.x, size.y);
+
+    const z = this._map.getZoom();
+
+    // Editorial Spotlight Mask outside selected terrain
+    if (this._selectedIdx >= 0 && this._selectedRings && !this._xrayMode && z >= 13) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, size.x, size.y);
+      for (const flat of this._selectedRings) {
+        if (flat.length < 6) continue;
+        const p0 = this._map.latLngToContainerPoint([flat[0], flat[1]]);
+        ctx.moveTo(p0.x, p0.y);
+        for (let i = 2; i < flat.length; i += 2) {
+          const pt = this._map.latLngToContainerPoint([flat[i], flat[i + 1]]);
+          ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.closePath();
+      }
+      ctx.fillStyle = 'rgba(20, 20, 19, 0.38)';
+      ctx.fill('evenodd');
+      ctx.restore();
+    }
+
+    ctx.save();
+    if (this._xrayMode) {
+      const splitX = Math.round(size.x * this._splitRatio);
+      ctx.beginPath();
+      ctx.rect(splitX, 0, size.x - splitX, size.y);
+      ctx.clip();
+    }
+
+    // City zoom (<= 13): Proportional rings colored by Category Legend (Ambiental = Green, Social = Terracotta)
+    if (z <= 13 && !this._xrayMode) {
+      const vis = [];
+      for (let i = 0; i < this._polys.length; i++) {
+        const p = this._polys[i];
+        if (!this._polyFilterFn(p) || p.dt2 <= 0) continue;
+        vis.push(p);
+      }
+      vis.sort((a, b) => a.dt2 - b.dt2);
+      const scaleK = z <= 11 ? 0.82 : (z === 12 ? 0.98 : 1.16);
+      for (const p of vis) {
+        const pt = this._map.latLngToContainerPoint([p.lat, p.lon]);
+        if (pt.x < -36 || pt.x > size.x + 36 || pt.y < -36 || pt.y > size.y + 36) continue;
+        const r = Math.max(4.5, Math.sqrt(p.dt2) * 1.14 * scaleK);
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = p.amb ? 'rgba(22, 163, 74, 0.44)' : 'rgba(217, 72, 38, 0.44)';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+
+        if (p.dt2 >= 180 && r >= 14) {
+          ctx.font = '700 11px "Roboto Condensed", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText(String(p.dt2), pt.x, pt.y);
+        }
+      }
+      ctx.restore();
+      return;
+    }
+
+    // Close zoom (>= 14) OR X-Ray: Trees colored by Legend Category
+    const b = this._map.getBounds().pad(0.08);
+    const sLat = b.getSouth(), nLat = b.getNorth(), wLon = b.getWest(), eLon = b.getEast();
+    const metersPerPx = 156543.03392 * Math.cos(-3.77 * Math.PI / 180) / Math.pow(2, z);
+    const drawCircles = this._vizMode === 'circles';
+    const hasSel = (this._selectedIdxs && this._selectedIdxs.length > 0);
+
+    for (let i = 0; i < this._crowns.length; i++) {
+      const c = this._crowns[i];
+      const cy = c[2], cx = c[3];
+      if (cy < sLat || cy > nLat || cx < wLon || cx > eLon) continue;
+      if (!this._filterFn(c)) continue;
+
+      const isSel = hasSel && this._selectedIdxs.some(si => c[0].includes(si));
+      const dim = hasSel && !isSel && !this._xrayMode;
+      const isAmb = (c[1] & 4) !== 0;
+
+      // High-contrast readable canopy colors matching the legend
+      const fillCol = dim
+        ? 'rgba(255,255,255,0.08)'
+        : (isAmb ? 'rgba(74, 222, 128, 0.34)' : 'rgba(251, 146, 60, 0.36)');
+      const strokeCol = dim
+        ? 'rgba(255,255,255,0.24)'
+        : (isAmb ? '#86EFAC' : '#FDBA74');
+
+      if (drawCircles) {
+        const pt = this._map.latLngToContainerPoint([cy, cx]);
+        const rPx = Math.max(2.3, Math.min(25, (c[4] / metersPerPx) * 0.90));
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, rPx, 0, Math.PI * 2);
+        ctx.fillStyle = fillCol;
+        ctx.fill();
+        ctx.lineWidth = dim ? 0.7 : (z >= 17 ? 1.6 : 1.25);
+        ctx.strokeStyle = strokeCol;
+        ctx.stroke();
+      } else {
+        const flat = c[5];
+        if (flat.length < 6) continue;
+        ctx.beginPath();
+        const p0 = this._map.latLngToContainerPoint([flat[0], flat[1]]);
+        ctx.moveTo(p0.x, p0.y);
+        for (let k = 2; k < flat.length; k += 2) {
+          const pt = this._map.latLngToContainerPoint([flat[k], flat[k + 1]]);
+          ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = fillCol;
+        ctx.fill();
+        ctx.lineWidth = dim ? 0.7 : (z >= 17 ? 1.6 : 1.25);
+        ctx.strokeStyle = strokeCol;
+        ctx.stroke();
+      }
+    }
+
+    ctx.restore();
+  }
+}
+
+
+const ZONA_DESC = {
+  'ZPA 1': 'área de preservação ambiental às margens de rios, lagoas ou riachos (ZPA 1)',
+  'ZPA 2': 'área de preservação ambiental de faixa de praia e dunas (ZPA 2)',
+  'ZPA 4': 'área de preservação ambiental de parques e áreas verdes (ZPA 4)',
+  'ZUS 1': 'zona de uso sustentável com restrição ambiental (ZUS 1)',
+  'ZUS 2': 'zona de uso urbano com controle ambiental (ZUS 2)',
+  'ZUS 4': 'zona de ocupação de baixa densidade (ZUS 4)',
+  'ZUS-4': 'zona de ocupação de baixa densidade (ZUS 4)',
+  'ZIS 1': 'área de interesse social voltada à moradia popular consolidada (ZIS 1 / ZEIS 1)',
+  'ZIS 3': 'área de interesse social reservada para moradia popular (ZIS 3 / ZEIS 3)',
+  'ZEIS 1': 'área especial de moradia popular (ZEIS 1)',
+  'ZEIS 3': 'terreno reservado para moradia popular (ZEIS 3)',
+  'ZCE 1': 'zona de centralidade com comércio, serviços e prédios mais altos (ZCE 1)',
+  'ZCE 2': 'zona de centralidade com adensamento comercial e residencial (ZCE 2)',
+  'ZOQ 1': 'zona de ocupação qualificada residencial e comercial (ZOQ 1)',
+  'ZOQ 2': 'zona de ocupação urbana regular (ZOQ 2)',
+  'ZCO 3': 'zona de centralidade da orla (ZCO 3)',
+  'ZCO 5': 'zona de centralidade da orla (ZCO 5)',
+  'ZCO 7': 'zona de centralidade da orla (ZCO 7)',
+  'ZIN 1': 'zona de interesse institucional (ZIN 1)',
+  'ZIN 2': 'zona de interesse institucional (ZIN 2)',
+  'ZCP 1': 'zona de centralidade de patrimônio histórico (ZCP 1)',
+  'ZCP 3': 'zona de centralidade de patrimônio histórico (ZCP 3)',
+  'ZOE 1': 'zona de ocupação especial (ZOE 1)',
+  'ZCM 2.2': 'zona de centralidade metropolitana (ZCM 2.2)',
+  'SPI': 'setor de proteção de imóveis de interesse cultural (SPI)',
+  'SPP': 'setor de preservação patrimonial (SPP)',
+  'SIP': 'setor de interesse patrimonial (SIP)',
+  'SZ3 - SIP': 'subzona de interesse patrimonial (SZ3 - SIP)',
+  'Indefinido/Exclusão': 'terreno retirado da faixa de proteção, sem nova classificação definida no texto'
+};
+function explainZone(sigla) {
+  if (!sigla) return '';
+  const clean = sigla.trim().replace('ZlS-1', 'ZIS 1').replace('Zeis', 'ZEIS').replace('ZUS-4', 'ZUS 4');
+  if (ZONA_DESC[clean]) return ZONA_DESC[clean];
+  const first = clean.split('/')[0].trim();
+  return ZONA_DESC[first] || clean;
+}
+function fmtSigla(s) {
+  return (s || '').replace('ZlS-1', 'ZIS 1').replace('Zeis', 'ZEIS').replace('ZUS-4', 'ZUS 4').replace('Indefinido/Exclusão', 'Sem nova zona');
+}
+function fraseMudanca(p) {
+  const antes = explainZone(p.de);
+  const depois = explainZone(p.para);
+  if (p.para && p.para.includes('Indefinido')) {
+    return `O terreno deixou de ser ${antes} e foi retirado da faixa de proteção sem nova classificação definida.`;
+  }
+  return `O terreno deixou de ser ${antes} e passou a ser ${depois}.`;
+}
+function pl(n, sing, plur) { return n === 1 ? sing : plur; }
+
+
+const D = window.ARVORES_DADOS;
+const CROWNS = window.COPAS_7187 || [];
+const fmtN = n => Math.round(n).toLocaleString('pt-BR');
+const fmtD = (n, d=1) => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+const map = L.map('map', { zoomControl: false, attributionControl: false, preferCanvas: true, maxZoom: 19, minZoom: 11 })
+  .setView([-3.782, -38.510], 11);
+L.control.attribution({ prefix: false }).addTo(map);
+L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '<strong>Mapa: Ayuri Reis · O POVO+</strong> | © Google' }).addTo(map);
+
+const crownsLayer = new CrownsCanvasLayer().addTo(map);
+crownsLayer.setData(CROWNS, D.poligonos);
+
+const polyGroup = L.featureGroup().addTo(map);
+const polyLayers = new Map();
+
+let curSrc = 'all';
+let curCat = 'all';
+let curTab = 'bairros';
+let selectedIdx = -1;
+let xrayActive = false;
+
+function matchesPoly(p) {
+  if (curSrc === 'all' && curCat === 'all' && p.dup) return false;
+  if (curSrc === '2025' && (p.ano !== 2025 || (curCat === 'all' && p.dup))) return false;
+  if (curSrc === '2026' && p.ano !== 2026) return false;
+  if (curCat === 'amb' && !p.amb) return false;
+  if (curCat === 'soc' && p.amb) return false;
+  return true;
+}
+function matchesCrown(c) {
+  const fl = c[1];
+  if (curSrc === '2025' && (fl & 1) === 0) return false;
+  if (curSrc === '2026' && (fl & 2) === 0) return false;
+  if (curCat === 'amb' && (fl & 4) === 0) return false;
+  if (curCat === 'soc' && (fl & 8) === 0) return false;
+  return true;
+}
+function polyStyle(p, isSel) {
+  const baseCol = p.amb ? '#16A34A' : '#D94826';
+  return {
+    color: isSel ? '#FFFFFF' : (p.amb ? '#86EFAC' : '#FDBA74'),
+    weight: isSel ? 2.4 : 1.4,
+    dashArray: isSel ? '5 4' : null,
+    fillColor: baseCol,
+    fillOpacity: isSel ? 0.04 : 0.09
+  };
+}
+
+function rebuildPolygons() {
+  polyGroup.clearLayers();
+  polyLayers.clear();
+  for (const p of D.poligonos) {
+    if (!matchesPoly(p)) continue;
+    const lyr = L.geoJSON(p.g, { style: () => polyStyle(p, p.i === selectedIdx) });
+    lyr.on('click', (e) => { L.DomEvent.stopPropagation(e); selectPoly(p.i, true, true); });
+    lyr.addTo(polyGroup);
+    polyLayers.set(p.i, lyr);
+  }
+  crownsLayer.setFilter(c => matchesCrown(c), p => matchesPoly(p));
+}
+
+function updateTotals() {
+  const T = D.totais;
+  let arv, veg, bai;
+  if (curSrc === 'all' && curCat === 'all') { arv = T.all.arv; veg = T.all.veg; bai = T.all.bai; }
+  else if (curSrc === '2025' && curCat === 'all') { arv = T['2025'].arv; veg = T['2025'].veg; bai = T['2025'].bai; }
+  else if (curSrc === '2026' && curCat === 'all') { arv = T['2026'].arv; veg = T['2026'].veg; bai = T['2026'].bai; }
+  else if (curSrc === 'all' && curCat === 'amb') { arv = T.all_amb.arv; veg = T.all_amb.veg; bai = T.all_amb.bai; }
+  else if (curSrc === 'all' && curCat === 'soc') { arv = T.all_soc.arv; veg = T.all_soc.veg; bai = T.all_soc.bai; }
+  else {
+    const ps = D.poligonos.filter(matchesPoly);
+    arv = CROWNS.filter(matchesCrown).length;
+    veg = ps.reduce((s, p) => s + p.veg_ha, 0);
+    bai = new Set(ps.map(p => p.b)).size;
+  }
+  document.getElementById('mkArv').textContent = fmtN(arv);
+  document.getElementById('mkArvLbl').textContent = pl(arv, 'árvore', 'árvores');
+  document.getElementById('mkVeg').textContent = fmtD(veg, 1) + ' ha';
+  document.getElementById('mkBai').textContent = String(bai);
+  document.getElementById('mkBaiLbl').textContent = pl(bai, 'bairro', 'bairros');
+  renderRanking();
+}
+
+function renderRanking() {
+  const q = (document.getElementById('rkSearch').value || '').trim().toLowerCase();
+  const visPolys = D.poligonos.filter(matchesPoly);
+  const byB = new Map();
+  for (const p of visPolys) {
+    if (!byB.has(p.b)) byB.set(p.b, { b: p.b, reg: p.reg, val: 0, veg: 0, ha: 0, ambCnt: 0, socCnt: 0, cnt: 0 });
+    const item = byB.get(p.b);
+    item.val += p.dt2; item.veg += p.veg_ha; item.ha += p.ha; item.cnt += 1;
+    if (p.amb) item.ambCnt += p.dt2; else item.socCnt += p.dt2;
+  }
+  const bRows = Array.from(byB.values()).map(item => {
+    const off = D.bairros.find(x => x.b === item.b);
+    if (off && curCat === 'all') {
+      item.val = curSrc === '2025' ? off.c25 : (curSrc === '2026' ? off.c26 : off.dt2);
+      item.pct = off.pct;
+    } else {
+      item.pct = item.ha > 0 ? Math.min(100, item.veg / item.ha * 100) : 0;
+    }
+    return item;
+  }).filter(x => x.val > 0 && (!q || x.b.toLowerCase().includes(q))).sort((a, b) => b.val - a.val);
+
+  const tRows = visPolys.filter(p => !q || p.b.toLowerCase().includes(q) || p.de.toLowerCase().includes(q) || p.para.toLowerCase().includes(q));
+  document.getElementById('mtBai').textContent = `Bairros (${bRows.length})`;
+  document.getElementById('mtTer').textContent = `Terrenos (${tRows.length})`;
+
+  const box = document.getElementById('rkList');
+  if (curTab === 'bairros') {
+    const maxV = bRows[0] ? bRows[0].val : 1;
+    box.innerHTML = bRows.map((b, i) => {
+      const cls = b.ambCnt >= b.socCnt ? 'amb' : 'soc';
+      return `<div class="r-row" data-b="${b.b}">
+        <div class="r-top"><span class="r-name">${String(i+1).padStart(2,'0')} · ${b.b}</span><span class="r-val ${cls}">${fmtN(b.val)}</span></div>
+        <div class="r-sub">${b.reg} · ${b.cnt} ${pl(b.cnt, 'terreno', 'terrenos')} · ${fmtD(b.pct, 0)}% verde</div>
+        <div class="r-bar"><i class="${cls}" style="width:${Math.max(4, Math.round(b.val/maxV*100))}%"></i></div>
+      </div>`;
+    }).join('');
+    box.querySelectorAll('.r-row').forEach(el => {
+      el.onclick = () => {
+        document.getElementById('rankSheet').classList.remove('open');
+        selectBairro(el.dataset.b);
+      };
+    });
+  } else {
+    const maxV = tRows[0] ? Math.max(tRows[0].dt2, 1) : 1;
+    box.innerHTML = tRows.map(p => {
+      const cls = p.amb ? 'amb' : 'soc';
+      return `<div class="r-row" data-i="${p.i}">
+        <div class="r-top"><span class="r-name">${p.b}</span><span class="r-val ${cls}">${fmtN(p.dt2)}</span></div>
+        <div class="r-sub">${fmtSigla(p.de)} → ${fmtSigla(p.para)} · ${p.ano === 2026 ? 'Prefeitura' : 'Câmara'}</div>
+        <div class="r-bar"><i class="${cls}" style="width:${Math.max(4, Math.round(p.dt2/maxV*100))}%"></i></div>
+      </div>`;
+    }).join('');
+    box.querySelectorAll('.r-row').forEach(el => {
+      el.onclick = () => {
+        document.getElementById('rankSheet').classList.remove('open');
+        selectPoly(Number(el.dataset.i), true, true);
+      };
+    });
+  }
+}
+
+function selectBairro(bName) {
+  const cands = D.poligonos.filter(p => p.b === bName && matchesPoly(p));
+  if (!cands.length) return;
+  if (cands.length === 1) { selectPoly(cands[0].i, true, true); return; }
+
+  toggleXray(false);
+  selectedIdx = -1;
+  const idxs = cands.map(p => p.i);
+  const allRings = cands.flatMap(p => p.rings);
+  polyLayers.forEach((lyr, i) => lyr.setStyle(polyStyle(D.poligonos[i], idxs.includes(i))));
+  crownsLayer.setSelectedGroup(idxs, allRings);
+
+  const bnds = L.latLngBounds(cands.flatMap(p => [p.bb[0], p.bb[1]]));
+  map.fitBounds(bnds, { padding: [24, 24], maxZoom: 16, animate: true });
+
+  const off = D.bairros.find(x => x.b === bName);
+  const totalArv = (off && curCat === 'all') ? (curSrc === '2025' ? off.c25 : (curSrc === '2026' ? off.c26 : off.dt2)) : cands.reduce((s, p) => s + p.dt2, 0);
+  const totalHa = (off && curCat === 'all' && curSrc === 'all') ? off.ha : cands.reduce((s, p) => s + p.ha, 0);
+  const totalPct = (off && curCat === 'all' && curSrc === 'all') ? off.pct : (totalHa > 0 ? Math.min(100, cands.reduce((s, p) => s + p.veg_ha, 0) / totalHa * 100) : 0);
+  const ambCnt = cands.filter(p => p.amb).length;
+  const cls = ambCnt >= cands.length - ambCnt ? 'amb' : 'soc';
+
+  document.getElementById('shCat').className = 'sh-cat ' + cls;
+  document.getElementById('shCatTxt').textContent = `${cands.length} terrenos no bairro`;
+  document.getElementById('shTitle').textContent = bName;
+  document.getElementById('shSub').textContent = `${cands[0].reg} · Toque em um terreno para aproximar`;
+
+  document.getElementById('shBody').innerHTML = `
+    <div class="sh-grid">
+      <div class="sh-st hi-${cls}"><b>${fmtN(totalArv)}</b><span>${pl(totalArv, 'Árvore', 'Árvores')}</span></div>
+      <div class="sh-st"><b>${fmtD(totalPct, 1)}%</b><span>Área verde</span></div>
+      <div class="sh-st"><b>${fmtD(totalHa, 2)} ha</b><span>Área total</span></div>
+    </div>
+    <div class="sh-sec">
+      <span class="sh-sec-lbl">Terrenos em ${bName} (${cands.length})</span>
+      <div class="sh-sublist">
+        ${cands.map(p => {
+          const c = p.amb ? 'amb' : 'soc';
+          return `<div class="sh-subitem" data-i="${p.i}">
+            <div class="sh-subitem-l">
+              <div class="sh-subitem-t">${fmtSigla(p.de)} → ${fmtSigla(p.para)}</div>
+              <div class="sh-subitem-s">${p.ano === 2026 ? 'Projeto da Prefeitura (2026)' : 'Emenda da Câmara (2025)'} · ${fmtD(p.ha, 2)} ha</div>
+            </div>
+            <div class="sh-subitem-v ${c}">${fmtN(p.dt2)}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="sh-actions">
+      <button class="sh-btn" id="shAll">Voltar ao início</button>
+    </div>
+  `;
+  document.getElementById('dosSheet').classList.add('open');
+  document.getElementById('shBody').querySelectorAll('.sh-subitem').forEach(el => {
+    el.onclick = () => selectPoly(Number(el.dataset.i), true, true);
+  });
+  document.getElementById('shAll').onclick = () => {
+    closeDos();
+    map.setView([-3.782, -38.510], 11);
+  };
+}
+
+function selectPoly(idx, zoomTo, openSheet) {
+  selectedIdx = idx;
+  const p = D.poligonos[idx];
+  if (!p) return;
+  polyLayers.forEach((lyr, i) => lyr.setStyle(polyStyle(D.poligonos[i], i === idx)));
+  crownsLayer.setSelected(idx, p.rings);
+  if (zoomTo) {
+    map.fitBounds(L.latLngBounds(p.bb[0], p.bb[1]), { paddingTopLeft: [20, 20], paddingBottomRight: [20, 20], maxZoom: 17, animate: true });
+    map.once('moveend', () => { if (map.getZoom() < 15) map.setZoom(15); });
+  }
+  if (openSheet) {
+    document.getElementById('rankSheet').classList.remove('open');
+    const cls = p.amb ? 'amb' : 'soc';
+    document.getElementById('shCat').className = 'sh-cat ' + cls;
+    document.getElementById('shCatTxt').textContent = p.amb ? 'Proteção ambiental' : 'Interesse social e outras';
+    document.getElementById('shTitle').textContent = p.b;
+    document.getElementById('shSub').textContent = `${p.reg} · ${p.disp}${p.bsec ? ' · Também abrange: ' + p.bsec : ''}`;
+    const dupHtml = p.dup
+      ? `<div class="sh-warn">Esta área consta em mais de uma alteração do Plano Diretor. Suas árvores foram contabilizadas apenas uma vez no total da cidade.</div>`
+      : '';
+    document.getElementById('shBody').innerHTML = `
+      <div class="sh-grid">
+        <div class="sh-st hi-${cls}"><b>${fmtN(p.dt2)}</b><span>${pl(p.dt2, 'Árvore', 'Árvores')}</span></div>
+        <div class="sh-st"><b>${fmtD(p.pct, 1)}%</b><span>Área verde</span></div>
+        <div class="sh-st"><b>${fmtD(p.ha, 2)} ha</b><span>Área total</span></div>
+      </div>
+      <div class="sh-gauge">
+        <div class="sh-gauge-lbl"><span>Área coberta por vegetação</span><span>${fmtD(p.veg_ha, 2)} ha (${fmtN(p.veg_m2)} m²)</span></div>
+        <div class="sh-gauge-track"><div class="sh-gauge-fill ${cls}" style="width:${Math.min(100, Math.round(p.pct))}%"></div></div>
+      </div>
+      <div class="sh-sec">
+        <span class="sh-sec-lbl">O que muda neste terreno</span>
+        <div>${fraseMudanca(p)}</div>
+        <span class="origem">${p.aut}</span>
+      </div>
+      ${dupHtml}
+      <div class="sh-actions">
+        <button class="sh-btn primary" id="shCmp">Comparar o mapa</button>
+        <button class="sh-btn" id="shAll">Voltar ao início</button>
+      </div>
+    `;
+    document.getElementById('dosSheet').classList.add('open');
+    document.getElementById('shCmp').onclick = () => {
+      document.getElementById('dosSheet').classList.remove('open');
+      toggleXray(true);
+    };
+    document.getElementById('shAll').onclick = () => {
+      toggleXray(false);
+      closeDos();
+      map.setView([-3.782, -38.510], 11);
+    };
+  }
+}
+
+function closeDos() {
+  selectedIdx = -1;
+  toggleXray(false);
+  crownsLayer.setSelected(-1, null);
+  polyLayers.forEach((lyr, i) => lyr.setStyle(polyStyle(D.poligonos[i], false)));
+  document.getElementById('dosSheet').classList.remove('open');
+}
+
+function toggleXray(forceOn) {
+  xrayActive = forceOn !== undefined ? forceOn : !xrayActive;
+  document.getElementById('xrayOverlay').classList.toggle('active', xrayActive);
+  crownsLayer.setXray(xrayActive);
+}
+
+document.getElementById('mSrc').querySelectorAll('.ms-btn').forEach(btn => {
+  btn.onclick = () => {
+    curSrc = btn.dataset.s;
+    document.querySelectorAll('#mSrc .ms-btn').forEach(b => b.classList.toggle('active', b === btn));
+    closeDos();
+    rebuildPolygons();
+    updateTotals();
+  };
+});
+
+document.getElementById('mLegs').querySelectorAll('.ml-btn').forEach(btn => {
+  btn.onclick = () => {
+    const c = btn.dataset.c;
+    curCat = (curCat === c) ? 'all' : c;
+    document.querySelectorAll('#mLegs .ml-btn').forEach(b => {
+      b.classList.toggle('active', curCat === b.dataset.c);
+      b.classList.toggle('muted', curCat !== 'all' && curCat !== b.dataset.c);
+    });
+    closeDos();
+    rebuildPolygons();
+    updateTotals();
+  };
+});
+
+document.getElementById('mzIn').onclick = () => map.zoomIn();
+document.getElementById('mzOut').onclick = () => map.zoomOut();
+document.getElementById('mxClose').onclick = () => toggleXray(false);
+document.getElementById('mpCirc').onclick = () => {
+  crownsLayer.setVizMode('circles');
+  document.getElementById('mpCirc').classList.add('active');
+  document.getElementById('mpOut').classList.remove('active');
+  if (map.getZoom() < 14) selectPoly(selectedIdx >= 0 ? selectedIdx : 0, true, false);
+};
+document.getElementById('mpOut').onclick = () => {
+  crownsLayer.setVizMode('outlines');
+  document.getElementById('mpOut').classList.add('active');
+  document.getElementById('mpCirc').classList.remove('active');
+  if (map.getZoom() < 14) selectPoly(selectedIdx >= 0 ? selectedIdx : 0, true, false);
+};
+function openRank() {
+  document.getElementById('dosSheet').classList.remove('open');
+  document.getElementById('rankSheet').classList.add('open');
+}
+document.getElementById('btnRank').onclick = openRank;
+document.getElementById('mHandle').onclick = openRank;
+document.getElementById('rkClose').onclick = () => document.getElementById('rankSheet').classList.remove('open');
+document.getElementById('rkSearch').oninput = renderRanking;
+document.querySelectorAll('.sh-tab').forEach(t => {
+  t.onclick = () => {
+    curTab = t.dataset.t;
+    document.querySelectorAll('.sh-tab').forEach(x => x.classList.toggle('active', x === t));
+    renderRanking();
+  };
+});
+document.getElementById('shClose').onclick = closeDos;
+map.on('click', () => {
+  document.getElementById('rankSheet').classList.remove('open');
+  if ((selectedIdx >= 0 || document.getElementById('dosSheet').classList.contains('open')) && !xrayActive) closeDos();
+});
+
+const xrayLine = document.getElementById('xrayLine');
+let dragging = false;
+function moveSplit(clientX) {
+  const rect = document.getElementById('mStage').getBoundingClientRect();
+  const r = Math.max(0.10, Math.min(0.90, (clientX - rect.left) / rect.width));
+  xrayLine.style.left = (r * 100) + '%';
+  crownsLayer.setSplitRatio(r);
+}
+xrayLine.addEventListener('pointerdown', e => { dragging = true; xrayLine.setPointerCapture(e.pointerId); e.stopPropagation(); });
+xrayLine.addEventListener('pointermove', e => { if (dragging) moveSplit(e.clientX); });
+xrayLine.addEventListener('pointerup', () => { dragging = false; });
+
+rebuildPolygons();
+updateTotals();
+</script>
+</body>
+</html>

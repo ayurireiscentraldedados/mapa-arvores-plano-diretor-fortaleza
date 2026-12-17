@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Árvores identificadas nas áreas excluídas do Plano Diretor de Fortaleza — O POVO+</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%23141413%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%2316A34A%27/%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #FFFFFF; }
+  iframe { width: 100%; height: 100%; border: 0; display: block; }
+</style>
+</head>
+<body>
+<iframe id="v" title="Mapa de árvores do Plano Diretor de Fortaleza" allow="fullscreen" allowfullscreen></iframe>
+<script>
+  const qs = location.search || '';
+  const f = document.getElementById('v');
+  let cur = '';
+  function pick() {
+    const tgt = (window.innerWidth < 768 ? 'mobile.html' : 'desktop.html') + qs;
+    if (tgt !== cur) { cur = tgt; f.src = tgt; }
+  }
+  pick();
+  window.addEventListener('resize', () => { clearTimeout(window._rt); window._rt = setTimeout(pick, 180); });
+</script>
+</body>
+</html>
