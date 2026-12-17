@@ -57,6 +57,40 @@
     transition: border-color 0.14s ease-out, color 0.14s ease-out;
   }
   .mh-fs:hover { border-color: var(--ink); color: var(--ink); }
+  @keyframes fsRing {
+    0% { box-shadow: 0 0 0 0 rgba(20, 20, 19, 0.35); }
+    70% { box-shadow: 0 0 0 7px rgba(20, 20, 19, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(20, 20, 19, 0); }
+  }
+  .mh-fs.fs-hint-on { border-color: var(--ink); color: var(--ink); animation: fsRing 1.6s ease-out infinite; }
+
+  /* Hand-drawn editorial arrow callout pointing to Fullscreen button (7s or click) */
+  @keyframes hintFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .fs-hint {
+    position: absolute; top: 8px; right: 14px; z-index: 820;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
+    cursor: pointer; user-select: none;
+    opacity: 0; transform: translateY(6px); pointer-events: none;
+    transition: opacity 0.32s ease-out, transform 0.32s ease-out;
+  }
+  .fs-hint.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .fs-hint-inner {
+    display: flex; flex-direction: column; align-items: flex-end;
+    animation: hintFloat 1.8s ease-in-out infinite;
+  }
+  .fs-arrow {
+    width: 44px; height: 32px; margin-right: 4px; margin-bottom: -2px;
+    filter: drop-shadow(0 1px 2px rgba(255,255,255,0.9));
+  }
+  .fs-bubble {
+    background: var(--bg); color: var(--ink);
+    border: 1.5px solid var(--ink); border-radius: 6px;
+    padding: 6px 11px; font-size: 12.5px; font-weight: 700; line-height: 1.25;
+    box-shadow: var(--shadow-md); white-space: nowrap;
+  }
 
   /* === FULL-VIEWPORT SATELLITE STAGE === */
   .stage { position: relative; flex: 1; width: 100%; min-height: 0; background: #1B2420; }
@@ -367,6 +401,19 @@
 
   <main class="stage" id="stage">
     <div id="map"></div>
+
+    <!-- HAND-DRAWN ARROW CALLOUT FOR FULLSCREEN (7s or until click) -->
+    <div class="fs-hint" id="fsHint" role="button" tabindex="0" aria-label="Abrir em tela cheia para melhor visualização">
+      <div class="fs-hint-inner">
+        <svg class="fs-arrow" viewBox="0 0 56 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 35 C 24 34, 38 24, 44 6" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" opacity="0.92"/>
+          <path d="M37 11 C 40 9, 43 7, 44.5 4.5 C 45.5 7.5, 47.5 10.5, 50 13" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+          <path d="M8 35 C 24 34, 38 24, 44 6" stroke="#141413" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M37 11 C 40 9, 43 7, 44.5 4.5 C 45.5 7.5, 47.5 10.5, 50 13" stroke="#141413" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="fs-bubble">Use em tela cheia para melhor visualização</div>
+      </div>
+    </div>
 
     <!-- X-RAY CURTAIN (Activated only inside a selected area) -->
     <div class="xray" id="xrayOverlay">
@@ -1131,9 +1178,36 @@ xrayLine.addEventListener('pointermove', e => { if (dragging) moveSplit(e.client
 xrayLine.addEventListener('pointerup', () => { dragging = false; });
 
 document.getElementById('btnFs').onclick = () => {
+  dismissFsHint();
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
   else document.exitFullscreen?.();
 };
+
+// Editorial hand-drawn fullscreen hint: stays 7s or until user interacts
+const fsHintEl = document.getElementById('fsHint');
+const btnFsEl = document.getElementById('btnFs');
+let fsHintTimer = 0;
+function dismissFsHint() {
+  if (fsHintTimer) { clearTimeout(fsHintTimer); fsHintTimer = 0; }
+  fsHintEl.classList.remove('show');
+  btnFsEl.classList.remove('fs-hint-on');
+}
+fsHintEl.onclick = (e) => {
+  e.stopPropagation();
+  dismissFsHint();
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+};
+if (!document.fullscreenElement) {
+  setTimeout(() => {
+    if (document.fullscreenElement) return;
+    fsHintEl.classList.add('show');
+    btnFsEl.classList.add('fs-hint-on');
+    fsHintTimer = setTimeout(dismissFsHint, 7000);
+  }, 450);
+  document.addEventListener('pointerdown', (e) => {
+    if (!fsHintEl.contains(e.target)) dismissFsHint();
+  }, { once: true });
+}
 
 rebuildPolygons();
 updateTotals();
