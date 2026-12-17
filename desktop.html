@@ -229,6 +229,15 @@
   .dos-btn.primary { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
   .dos-btn.primary:hover { background: #333330; }
   .dos-btn.active-cmp { background: var(--soc); border-color: var(--soc); color: #FFFFFF; }
+  .dos-back {
+    width: 100%; height: 30px; padding: 0 10px;
+    border: 1px solid var(--border); border-radius: 4px;
+    background: var(--paper); color: var(--ink); font-family: var(--font);
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: border-color 0.14s ease-out, background 0.14s ease-out;
+  }
+  .dos-back:hover { border-color: var(--ink); background: var(--bg); }
 
   /* --- CORNER 3 (BOTTOM-LEFT): LIVE TOTALS + INTERACTIVE COLOR LEGEND + VIEW MODE --- */
   .dock-bl {
@@ -969,8 +978,13 @@ function selectPoly(idx, zoomTo) {
   const dupHtml = p.dup
     ? `<div class="dos-warn">Esta área consta em mais de uma alteração do Plano Diretor. Suas árvores foram contabilizadas apenas uma vez no total da cidade.</div>`
     : '';
+  const sameBairro = D.poligonos.filter(x => x.b === p.b && matchesPoly(x));
+  const backBairroHtml = sameBairro.length > 1
+    ? `<button class="dos-back" id="dosBackBairro"><span>← Outros terrenos em ${p.b}</span><span>${sameBairro.length} áreas</span></button>`
+    : '';
 
   document.getElementById('dosBody').innerHTML = `
+    ${backBairroHtml}
     <div class="dos-grid">
       <div class="dos-st hi-${cls}"><b>${fmtN(p.dt2)}</b><span>${pl(p.dt2, 'Árvore', 'Árvores')}</span></div>
       <div class="dos-st"><b>${fmtD(p.pct, 1)}%</b><span>Área verde</span></div>
@@ -993,6 +1007,8 @@ function selectPoly(idx, zoomTo) {
   `;
   document.getElementById('dossier').classList.add('open');
   document.getElementById('stage').classList.add('has-dos');
+  const backBtn = document.getElementById('dosBackBairro');
+  if (backBtn) backBtn.onclick = () => selectBairro(p.b);
   document.getElementById('dosCmp').onclick = () => {
     toggleXray(!xrayActive);
     const b = document.getElementById('dosCmp');

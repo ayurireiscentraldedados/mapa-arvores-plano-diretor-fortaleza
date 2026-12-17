@@ -213,6 +213,13 @@
     background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 12.5px; font-weight: 700;
   }
   .sh-btn.primary { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+  .sh-back {
+    width: 100%; height: 32px; padding: 0 10px;
+    border: 1px solid var(--border); border-radius: 4px;
+    background: var(--paper); color: var(--ink); font-family: var(--font);
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+  }
 
   .leaflet-control-attribution { font-family: var(--font) !important; font-size: 10px !important; background: rgba(255,255,255,0.94) !important; color: var(--subtle) !important; padding: 2px 6px !important; }
   .leaflet-control-attribution strong { color: var(--ink) !important; font-weight: 700 !important; }
@@ -826,7 +833,12 @@ function selectPoly(idx, zoomTo, openSheet) {
     const dupHtml = p.dup
       ? `<div class="sh-warn">Esta área consta em mais de uma alteração do Plano Diretor. Suas árvores foram contabilizadas apenas uma vez no total da cidade.</div>`
       : '';
+    const sameBairro = D.poligonos.filter(x => x.b === p.b && matchesPoly(x));
+    const backBairroHtml = sameBairro.length > 1
+      ? `<button class="sh-back" id="shBackBairro"><span>← Outros terrenos em ${p.b}</span><span>${sameBairro.length} áreas</span></button>`
+      : '';
     document.getElementById('shBody').innerHTML = `
+      ${backBairroHtml}
       <div class="sh-grid">
         <div class="sh-st hi-${cls}"><b>${fmtN(p.dt2)}</b><span>${pl(p.dt2, 'Árvore', 'Árvores')}</span></div>
         <div class="sh-st"><b>${fmtD(p.pct, 1)}%</b><span>Área verde</span></div>
@@ -848,6 +860,8 @@ function selectPoly(idx, zoomTo, openSheet) {
       </div>
     `;
     document.getElementById('dosSheet').classList.add('open');
+    const backBtn = document.getElementById('shBackBairro');
+    if (backBtn) backBtn.onclick = () => selectBairro(p.b);
     document.getElementById('shCmp').onclick = () => {
       document.getElementById('dosSheet').classList.remove('open');
       toggleXray(true);
