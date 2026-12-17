@@ -36,6 +36,36 @@
   }
   .m-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
   .m-logo { height: 12px; width: auto; display: block; }
+  .m-fs {
+    width: 26px; height: 26px; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--bg); color: var(--muted); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  @keyframes mFsRing {
+    0% { box-shadow: 0 0 0 0 rgba(20, 20, 19, 0.35); }
+    70% { box-shadow: 0 0 0 6px rgba(20, 20, 19, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(20, 20, 19, 0); }
+  }
+  .m-fs.fs-hint-on { border-color: var(--ink); color: var(--ink); animation: mFsRing 1.6s ease-out infinite; }
+  @keyframes mHintFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .m-fs-hint {
+    position: absolute; top: 34px; right: 12px; z-index: 950;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
+    cursor: pointer; user-select: none;
+    opacity: 0; transform: translateY(6px); pointer-events: none;
+    transition: opacity 0.32s ease-out, transform 0.32s ease-out;
+  }
+  .m-fs-hint.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .m-fs-hint-inner { display: flex; flex-direction: column; align-items: flex-end; animation: mHintFloat 1.8s ease-in-out infinite; }
+  .m-fs-arrow { width: 38px; height: 28px; margin-right: 3px; margin-bottom: -2px; }
+  .m-fs-bubble {
+    background: var(--bg); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 6px;
+    padding: 5px 9px; font-size: 11.5px; font-weight: 700; line-height: 1.2;
+    box-shadow: 0 6px 18px rgba(20,20,19,0.22); white-space: nowrap;
+  }
   .m-cred { font-size: 10px; color: var(--subtle); font-weight: 500; }
   .m-title { font-size: 15.5px; font-weight: 800; line-height: 1.15; color: var(--ink); }
 
@@ -236,9 +266,25 @@
   <header class="m-head">
     <div class="m-row">
       <img class="m-logo" src="data:image/png;base64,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" alt="Central de Dados O POVO+">
+      <button class="m-fs" id="mBtnFs" aria-label="Tela cheia" title="Tela cheia">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
     </div>
     <h1 class="m-title">Árvores identificadas nas áreas excluídas do Plano Diretor</h1>
   </header>
+
+  <!-- HAND-DRAWN ARROW CALLOUT FOR FULLSCREEN (MOBILE — 7s or tap) -->
+  <div class="m-fs-hint" id="mFsHint" role="button" tabindex="0" aria-label="Use em tela cheia para melhor visualização">
+    <div class="m-fs-hint-inner">
+      <svg class="m-fs-arrow" viewBox="0 0 56 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8 35 C 24 34, 38 24, 44 6" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" opacity="0.92"/>
+        <path d="M37 11 C 40 9, 43 7, 44.5 4.5 C 45.5 7.5, 47.5 10.5, 50 13" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+        <path d="M8 35 C 24 34, 38 24, 44 6" stroke="#141413" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M37 11 C 40 9, 43 7, 44.5 4.5 C 45.5 7.5, 47.5 10.5, 50 13" stroke="#141413" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="m-fs-bubble">Use em tela cheia para melhor visualização</div>
+    </div>
+  </div>
 
   <div class="m-src" id="mSrc">
     <button class="ms-btn active" data-s="all">Todas</button>
@@ -959,6 +1005,41 @@ function moveSplit(clientX) {
 xrayLine.addEventListener('pointerdown', e => { dragging = true; xrayLine.setPointerCapture(e.pointerId); e.stopPropagation(); });
 xrayLine.addEventListener('pointermove', e => { if (dragging) moveSplit(e.clientX); });
 xrayLine.addEventListener('pointerup', () => { dragging = false; });
+
+// Mobile Fullscreen (with iOS Safari fallback) + 7s hand-drawn arrow callout
+const mFsHintEl = document.getElementById('mFsHint');
+const mBtnFsEl = document.getElementById('mBtnFs');
+let mFsTimer = 0;
+function openMobileFs() {
+  if (document.fullscreenElement) { document.exitFullscreen?.(); return; }
+  const fn = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+  if (fn) {
+    try {
+      const p = fn.call(document.documentElement);
+      if (p && p.catch) p.catch(() => window.open(location.href.split('?')[0], '_blank', 'noopener'));
+    } catch (_) { window.open(location.href.split('?')[0], '_blank', 'noopener'); }
+  } else {
+    window.open(location.href.split('?')[0], '_blank', 'noopener');
+  }
+}
+function dismissMFsHint() {
+  if (mFsTimer) { clearTimeout(mFsTimer); mFsTimer = 0; }
+  mFsHintEl.classList.remove('show');
+  mBtnFsEl.classList.remove('fs-hint-on');
+}
+mBtnFsEl.onclick = () => { dismissMFsHint(); openMobileFs(); };
+mFsHintEl.onclick = (e) => { e.stopPropagation(); dismissMFsHint(); openMobileFs(); };
+if (!document.fullscreenElement) {
+  setTimeout(() => {
+    if (document.fullscreenElement) return;
+    mFsHintEl.classList.add('show');
+    mBtnFsEl.classList.add('fs-hint-on');
+    mFsTimer = setTimeout(dismissMFsHint, 7000);
+  }, 450);
+  document.addEventListener('pointerdown', (e) => {
+    if (!mFsHintEl.contains(e.target)) dismissMFsHint();
+  }, { once: true });
+}
 
 rebuildPolygons();
 updateTotals();
