@@ -1202,7 +1202,7 @@ if (!document.fullscreenElement) {
     if (document.fullscreenElement) return;
     fsHintEl.classList.add('show');
     btnFsEl.classList.add('fs-hint-on');
-    fsHintTimer = setTimeout(dismissFsHint, 7000);
+    fsHintTimer = setTimeout(dismissFsHint, 30000);
   }, 450);
   document.addEventListener('pointerdown', (e) => {
     if (!fsHintEl.contains(e.target)) dismissFsHint();

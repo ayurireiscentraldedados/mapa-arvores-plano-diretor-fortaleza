@@ -1034,7 +1034,7 @@ if (!document.fullscreenElement) {
     if (document.fullscreenElement) return;
     mFsHintEl.classList.add('show');
     mBtnFsEl.classList.add('fs-hint-on');
-    mFsTimer = setTimeout(dismissMFsHint, 7000);
+    mFsTimer = setTimeout(dismissMFsHint, 30000);
   }, 450);
   document.addEventListener('pointerdown', (e) => {
     if (!mFsHintEl.contains(e.target)) dismissMFsHint();
