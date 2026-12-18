@@ -139,6 +139,10 @@
     pointer-events: none;
   }
   body.free-mode .narrative { display: none; }
+  body.bridge-mode { height: 100%; overflow: hidden; }
+  body.bridge-mode .narrative { display: none; }
+  body.bridge-mode .scrolly-wrapper { height: 100%; }
+  body.bridge-mode .sticky-stage { position: relative; height: 100%; }
 
   /* Full-Screen Opening Hero Cover (100dvh) */
   .hero {
@@ -886,6 +890,30 @@ function moveSplit(clientX) {
 xrayLine.addEventListener('pointerdown', e => { dragging = true; xrayLine.setPointerCapture(e.pointerId); e.stopPropagation(); });
 xrayLine.addEventListener('pointermove', e => { if (dragging) moveSplit(e.clientX); });
 xrayLine.addEventListener('pointerup', () => { dragging = false; });
+
+// === EXTERNAL PAGE SCROLL BRIDGE MODE (?bridge=1) ===
+const isBridge = new URLSearchParams(location.search).get('bridge') === '1';
+if (isBridge) {
+  document.body.classList.add('bridge-mode');
+  window.addEventListener('message', (ev) => {
+    const msg = ev.data;
+    if (!msg || typeof msg !== 'object') return;
+    if (typeof msg.progress === 'number') {
+      document.getElementById('progressBar').style.width = Math.min(100, Math.max(0, msg.progress)).toFixed(1) + '%';
+    }
+    if (freeMode) return;
+    if (msg.scene === 'hero') {
+      activeScene = 'hero';
+      document.getElementById('fbStep').textContent = 'Abertura';
+      curSrc = 'all'; rebuildPolygons();
+      selectedIdxs = []; crownsLayer.setSelectedGroup([], null);
+      xrayActive = false; document.getElementById('xrayOverlay').classList.remove('active'); crownsLayer.setXray(false);
+      map.flyTo([-3.782, -38.525], isMobile() ? 11 : 12, { duration: 0.85 });
+    } else if (typeof msg.step === 'number' && msg.step >= 0 && msg.step < CHAPTERS.length) {
+      activateChapter(msg.step);
+    }
+  });
+}
 
 rebuildPolygons();
 </script>
