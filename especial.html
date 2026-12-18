@@ -29,7 +29,7 @@
     --font: 'Roboto Condensed', sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; }
+  html { height: 100%; scroll-behavior: smooth; }
   body {
     width: 100%; min-height: 100dvh; overflow-x: hidden;
     font-family: var(--font); background: #161E1B; color: var(--ink);
@@ -139,10 +139,11 @@
     pointer-events: none;
   }
   body.free-mode .narrative { display: none; }
-  body.bridge-mode { height: 100%; overflow: hidden; }
+  body.bridge-mode { height: 100vh; height: 100dvh; overflow: hidden; }
   body.bridge-mode .narrative { display: none; }
-  body.bridge-mode .scrolly-wrapper { height: 100%; }
-  body.bridge-mode .sticky-stage { position: relative; height: 100%; }
+  body.bridge-mode .scrolly-wrapper { height: 100vh; height: 100dvh; }
+  body.bridge-mode .sticky-stage { position: relative; height: 100vh; height: 100dvh; }
+  body.bridge-mode #map { height: 100vh; height: 100dvh; }
   body.bridge-mode .float-brand, body.bridge-mode .float-top-r { top: 70px; }
   body.bridge-mode .xray-tag { top: 112px; }
   body.bridge-mode .free-bar, body.bridge-mode .free-dossier { top: 112px; }
@@ -898,6 +899,8 @@ xrayLine.addEventListener('pointerup', () => { dragging = false; });
 const isBridge = new URLSearchParams(location.search).get('bridge') === '1';
 if (isBridge) {
   document.body.classList.add('bridge-mode');
+  setTimeout(() => map.invalidateSize(), 60);
+  setTimeout(() => map.invalidateSize(), 350);
   window.addEventListener('message', (ev) => {
     const msg = ev.data;
     if (!msg || typeof msg !== 'object') return;

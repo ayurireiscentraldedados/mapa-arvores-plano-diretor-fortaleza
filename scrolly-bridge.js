@@ -163,21 +163,22 @@
       var iframe = wrap.querySelector('iframe');
       if (!iframe) return;
 
-      // Pixel-exact full-bleed alignment (immune to Bootstrap flex/asymmetric offsets & scrollbar width!)
+      // Pixel-exact full-bleed alignment (overrides Bootstrap .d-flex !important!)
       wrap.classList.add('opv-scrolly-root');
       if (wrap.parentElement && wrap.parentElement.classList.contains('c-embed')) {
-        wrap.parentElement.style.display = 'block';
-        wrap.parentElement.style.width = '100%';
-        wrap.parentElement.style.maxWidth = '100%';
+        wrap.parentElement.style.setProperty('display', 'block', 'important');
+        wrap.parentElement.style.setProperty('width', '100%', 'important');
+        wrap.parentElement.style.setProperty('max-width', '100%', 'important');
       }
       function alignFullBleed() {
-        wrap.style.marginLeft = '0px';
-        wrap.style.width = '100%';
-        wrap.style.maxWidth = 'none';
+        wrap.style.setProperty('margin-left', '0px', 'important');
+        wrap.style.setProperty('width', '100%', 'important');
+        wrap.style.setProperty('max-width', 'none', 'important');
         var cw = document.documentElement.clientWidth;
         var rect = wrap.getBoundingClientRect();
-        wrap.style.width = cw + 'px';
-        wrap.style.marginLeft = (-rect.left) + 'px';
+        wrap.style.setProperty('width', cw + 'px', 'important');
+        wrap.style.setProperty('flex', '0 0 ' + cw + 'px', 'important');
+        wrap.style.setProperty('margin-left', (-rect.left) + 'px', 'important');
       }
       alignFullBleed();
       window.addEventListener('resize', alignFullBleed);
