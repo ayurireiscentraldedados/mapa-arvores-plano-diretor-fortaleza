@@ -15,7 +15,7 @@
       var st = document.createElement('style');
       st.id = 'opovo-scrolly-css';
       st.textContent = [
-        '.opv-scrolly-root{position:relative;width:100vw;max-width:100vw;flex:0 0 100vw;margin-left:calc(50% - 50vw);margin-top:24px;margin-bottom:24px;font-family:"Roboto Condensed",Arial,sans-serif;box-sizing:border-box;color:#141413;}',
+        '.opv-scrolly-root{position:relative;width:100%;margin-top:24px;margin-bottom:24px;font-family:"Roboto Condensed",Arial,sans-serif;box-sizing:border-box;color:#141413;}',
         '.opv-scrolly-root *{box-sizing:border-box;font-family:"Roboto Condensed",Arial,sans-serif;}',
         '.opv-sticky-box{position:sticky;top:0;width:100%;height:100vh;height:100dvh;z-index:1;overflow:hidden;background:#161E1B;}',
         '.opv-sticky-box iframe{width:100%!important;height:100%!important;max-width:100%!important;border:0!important;display:block!important;}',
@@ -163,12 +163,29 @@
       var iframe = wrap.querySelector('iframe');
       if (!iframe) return;
 
-      // Fix O POVO+ .c-embed flex wrapper so 100vw is truly edge-to-edge (zero right white gap!)
+      // Pixel-exact full-bleed alignment (immune to Bootstrap flex/asymmetric offsets & scrollbar width!)
       wrap.classList.add('opv-scrolly-root');
       if (wrap.parentElement && wrap.parentElement.classList.contains('c-embed')) {
         wrap.parentElement.style.display = 'block';
         wrap.parentElement.style.width = '100%';
         wrap.parentElement.style.maxWidth = '100%';
+      }
+      function alignFullBleed() {
+        wrap.style.marginLeft = '0px';
+        wrap.style.width = '100%';
+        wrap.style.maxWidth = 'none';
+        var cw = document.documentElement.clientWidth;
+        var rect = wrap.getBoundingClientRect();
+        wrap.style.width = cw + 'px';
+        wrap.style.marginLeft = (-rect.left) + 'px';
+      }
+      alignFullBleed();
+      window.addEventListener('resize', alignFullBleed);
+      setTimeout(alignFullBleed, 300);
+
+      // Force-trigger O POVO+ lazy iframe immediately if present
+      if (iframe.dataset && iframe.dataset.src && (!iframe.src || iframe.src === 'about:blank')) {
+        iframe.src = iframe.dataset.src;
       }
 
       // Ensure sticky container wraps the iframe cleanly
