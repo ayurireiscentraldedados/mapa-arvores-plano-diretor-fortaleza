@@ -20,19 +20,20 @@
     st.textContent = [
       '.opd-root{position:relative;width:100%;margin:24px 0;font-family:"Roboto Condensed",Arial,sans-serif;color:#141413;box-sizing:border-box;background:#101512;}',
       '.opd-root *{box-sizing:border-box;font-family:"Roboto Condensed",Arial,sans-serif;}',
+      '[data-opovo-dossie] div{width:auto;}',
       '.opd-prog{position:fixed;top:0;left:0;height:3.5px;width:0%;background:#16A34A;z-index:9999;pointer-events:none;transition:width .1s linear;}',
 
       /* ACT 1: CINEMATIC FULL-BLEED COVER */
-      '.opd-hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:88px 24px 56px;background:#0E1310;color:#F6F5F1;overflow:hidden;}',
+      '.opd-hero{position:relative;width:100%;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:88px 24px 56px;background:#0E1310;color:#F6F5F1;overflow:hidden;}',
       '.opd-hero-bg{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none;}',
       '.opd-hero-in{position:relative;z-index:2;max-width:780px;width:100%;text-align:center;}',
-      '.opd-brand-row{display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;padding:6px 14px;border-radius:4px;margin-bottom:22px;}',
+      '.opd-brand-row{display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;padding:6px 14px;border-radius:4px;margin-bottom:22px;width:auto!important;}',
       '.opd-brand-row img{height:14px;width:auto;display:block;}',
       '.opd-brand-row span{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#15803D;border-left:1px solid #E2E0D8;padding-left:10px;}',
       '.opd-h1{font-size:clamp(36px,6.2vw,68px);font-weight:800;line-height:1.02;letter-spacing:-0.015em;color:#FFFFFF;margin-bottom:18px;text-wrap:balance;}',
       '.opd-h1 em{font-style:normal;color:#4ADE80;}',
       '.opd-lead{font-size:clamp(16px,2vw,20px);line-height:1.45;color:#D4D3CC;max-width:640px;margin:0 auto 28px;font-weight:400;}',
-      '.opd-hero-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:660px;margin:0 auto 28px;}',
+      '.opd-hero-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:660px;width:100%;margin:0 auto 28px;}',
       '.opd-hk{background:#18201B;border:1px solid #2A362F;border-radius:6px;padding:12px 8px;}',
       '.opd-hk b{display:block;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1;color:#FFFFFF;font-variant-numeric:tabular-nums;}',
       '.opd-hk b.g{color:#4ADE80;}',
@@ -40,17 +41,17 @@
       '.opd-byline{font-size:13px;color:#9CA39E;margin-bottom:26px;}',
       '.opd-byline strong{color:#FFFFFF;}',
       '@keyframes opdBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}',
-      '.opd-cue{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid #4ADE80;border-radius:4px;color:#4ADE80;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;}',
+      '.opd-cue{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;border:1px solid #4ADE80;border-radius:4px;color:#4ADE80;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;width:auto!important;}',
       '.opd-cue i{font-style:normal;display:inline-block;animation:opdBounce 1.5s ease-in-out infinite;}',
 
       /* ACT 2: STICKY 5,773-DOT SWARM SCROLLYTELLING */
       '.opd-swarm-wrap{position:relative;width:100%;background:#101512;}',
       '.opd-swarm-sticky{position:sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;z-index:1;background:#101512;}',
       '.opd-swarm-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}',
-      '.opd-swarm-hud{position:absolute;top:70px;left:24px;right:24px;z-index:4;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:12px;}',
-      '.opd-scene-pill{background:#18201B;border:1px solid #2C3931;border-radius:4px;padding:6px 12px;color:#F6F5F1;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;}',
+      '.opd-swarm-hud{position:absolute;top:82px;left:24px;right:24px;width:auto!important;z-index:4;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:12px;}',
+      '.opd-scene-pill{width:auto!important;background:#18201B;border:1px solid #2C3931;border-radius:4px;padding:6px 12px;color:#F6F5F1;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;}',
       '.opd-scene-pill b{color:#4ADE80;margin-right:6px;}',
-      '.opd-legend{display:inline-flex;gap:12px;background:#18201B;border:1px solid #2C3931;border-radius:4px;padding:6px 12px;font-size:12px;font-weight:700;color:#E5E4DE;}',
+      '.opd-legend{width:auto!important;display:inline-flex;align-items:center;gap:12px;background:#18201B;border:1px solid #2C3931;border-radius:4px;padding:6px 12px;font-size:12px;font-weight:700;color:#E5E4DE;white-space:nowrap;}',
       '.opd-legend i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:0;}',
 
       '.opd-swarm-steps{position:relative;z-index:2;margin-top:-100vh;margin-top:-100dvh;pointer-events:none;padding:0 24px 16vh;}',
@@ -211,7 +212,7 @@
       // Leave clean space on the left for desktop narrative card (420px), or bottom for mobile card
       var x0 = mob ? 18 : Math.min(W * 0.44, 445);
       var x1 = W - (mob ? 18 : 34);
-      var y0 = mob ? 116 : 112;
+      var y0 = mob ? 124 : 124;
       var y1 = mob ? H * 0.56 : H - 46;
       var pw = Math.max(120, x1 - x0);
       var ph = Math.max(120, y1 - y0);
@@ -290,7 +291,7 @@
       var mob = W < 768;
       var x0 = mob ? 18 : Math.min(W * 0.44, 445);
       var x1 = W - (mob ? 18 : 34);
-      var y0 = mob ? 116 : 112;
+      var y0 = mob ? 124 : 124;
       var y1 = mob ? H * 0.56 : H - 46;
       var pw = Math.max(120, x1 - x0);
 
@@ -300,14 +301,16 @@
         ctx.textAlign = 'left';
         ctx.fillStyle = '#E5E4DE';
         ctx.fillText('EMENDAS DA CÂMARA (2025) · 5.526', x0, y0);
+        ctx.textAlign = 'right';
         ctx.fillStyle = '#60A5FA';
-        ctx.fillText('PREFEITURA 2026 · 247 INÉDITAS', x0 + pw * 0.79, y0);
+        ctx.fillText('PREFEITURA 2026 · 247 INÉDITAS', x1, y0);
       } else if (colMode === 2) {
         ctx.textAlign = 'left';
         ctx.fillStyle = '#4ADE80';
         ctx.fillText('PROTEÇÃO AMBIENTAL · 3.049 (52,8%)', x0, y0);
+        ctx.textAlign = 'right';
         ctx.fillStyle = '#FB923C';
-        ctx.fillText('INTERESSE SOCIAL E OUTRAS · 2.724 (47,2%)', x0 + pw * 0.53, y0);
+        ctx.fillText('INTERESSE SOCIAL E OUTRAS · 2.724 (47,2%)', x1, y0);
       } else if (colMode === 3) {
         var names = ['Lagoa Redonda', 'Edson Queiroz', 'Cajazeiras', 'J. de Alencar', 'M. D. Branco', 'Outros 39'];
         var vals = ['1.452', '805', '307', '297', '279', '2.633'];
@@ -452,7 +455,7 @@
         + '    <canvas class="opd-swarm-canvas"></canvas>'
         + '    <div class="opd-swarm-hud">'
         + '      <div class="opd-scene-pill"><b id="opdStepNum">01/05</b><span id="opdStepHud">5.773 pontos = 5.773 árvores reais</span></div>'
-        + '      <div class="opd-legend"><span><i style="background:#4ADE80"></i>Proteção ambiental</span><span><i style="background:#FB923C"></i>Social e outras</span></div>'
+        + '      <div class="opd-legend" id="opdLegend"><span><i style="background:#4ADE80"></i>Proteção ambiental</span><span><i style="background:#FB923C"></i>Social e outras</span></div>'
         + '    </div>'
         + '  </div>'
         + '  <div class="opd-swarm-steps">'
@@ -501,6 +504,7 @@
       var stepEls = wrap.querySelectorAll('.opd-sstep');
       var hudNum = wrap.querySelector('#opdStepNum');
       var hudTxt = wrap.querySelector('#opdStepHud');
+      var hudLeg = wrap.querySelector('#opdLegend');
       var lastSc = 0;
 
       var obs = new IntersectionObserver(function (entries) {
@@ -512,6 +516,11 @@
           stepEls.forEach(function (el, i) { el.classList.toggle('opd-on', i === idx); });
           hudNum.textContent = '0' + (idx + 1) + '/05';
           hudTxt.textContent = SCENES[idx].hud;
+          if (hudLeg) {
+            hudLeg.innerHTML = idx === 1
+              ? '<span><i style="background:#9CA39E"></i>Câmara (2025)</span><span><i style="background:#60A5FA"></i>Inéditas Prefeitura (2026)</span>'
+              : '<span><i style="background:#4ADE80"></i>Proteção ambiental</span><span><i style="background:#FB923C"></i>Social e outras</span>';
+          }
           engine.setScene(idx);
         });
       }, { rootMargin: '-42% 0px -42% 0px', threshold: 0.01 });
