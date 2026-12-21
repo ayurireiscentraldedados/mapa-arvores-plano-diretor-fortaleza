@@ -147,6 +147,11 @@
   body.bridge-mode .float-brand, body.bridge-mode .float-top-r { top: 70px; }
   body.bridge-mode .xray-tag { top: 112px; }
   body.bridge-mode .free-bar, body.bridge-mode .free-dossier { top: 112px; }
+  body.col-mode .float-brand, body.col-mode .float-top-r { top: 12px; }
+  body.col-mode .xray-tag { top: 54px; }
+  body.col-mode .xray-tag.left { left: 12px; }
+  body.col-mode .free-bar, body.col-mode .free-dossier { top: 54px; }
+  body.col-mode .pill-leg { display: none; }
 
   /* Full-Screen Opening Hero Cover (100dvh) */
   .hero {
@@ -899,6 +904,7 @@ xrayLine.addEventListener('pointerup', () => { dragging = false; });
 const isBridge = new URLSearchParams(location.search).get('bridge') === '1';
 if (isBridge) {
   document.body.classList.add('bridge-mode');
+  if (new URLSearchParams(location.search).get('col') === '1') document.body.classList.add('col-mode');
   setTimeout(() => map.invalidateSize(), 60);
   setTimeout(() => map.invalidateSize(), 350);
   window.addEventListener('message', (ev) => {
