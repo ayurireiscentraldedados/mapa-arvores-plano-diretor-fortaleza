@@ -3,58 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>As 4 áreas de ZPA 1 no PLC nº 0035/2026 — Central de Dados O POVO+</title>
+<title>Raio-X por satélite das 4 áreas de ZPA 1 — PLC nº 0035/2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;font-family:'Roboto Condensed',Arial,sans-serif;}
-  html,body{width:100%;height:100%;overflow:hidden;background:#101512;color:#141413;}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0F1411;color:#141413;}
   #app{position:relative;width:100%;height:100%;display:flex;flex-direction:column;}
-  .topbar{background:#FFFFFF;border-bottom:1.5px solid #141413;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:500;flex-wrap:wrap;}
+
+  .topbar{background:#FFFFFF;border-bottom:1.5px solid #141413;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:600;}
   .tb-l{display:flex;align-items:center;gap:10px;min-width:0;}
   .tb-l img{height:15px;width:auto;display:block;flex-shrink:0;}
   .tb-t{font-size:15.5px;font-weight:800;color:#141413;border-left:1px solid #DFDDD5;padding-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .tb-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
-  .pill{border:1px solid #D5D2C8;background:#F6F5F1;color:#141413;padding:5px 10px;border-radius:4px;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .15s;}
-  .pill:hover{border-color:#141413;}
-  .pill.on{background:#141413;color:#FFFFFF;border-color:#141413;}
-  .pill b{color:#16A34A;margin-left:4px;}
-  .pill.alt b{color:#D94826;}
-  .pill.on b{color:#4ADE80;}
-  .pill.alt.on b{color:#FB923C;}
-  .fs-btn{border:1px solid #D5D2C8;background:#FFFFFF;width:32px;height:32px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#141413;}
+  .tb-r{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+  .xray-btn{border:1.5px solid #141413;background:#FFFFFF;color:#141413;padding:5px 11px;border-radius:4px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s;}
+  .xray-btn.on{background:#141413;color:#FACC15;}
+  .fs-btn{border:1px solid #D5D2C8;background:#FFFFFF;width:31px;height:31px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#141413;}
   .fs-btn:hover{background:#F6F5F1;border-color:#141413;}
-  #mapWrap{position:relative;flex:1;width:100%;min-height:300px;}
+
+  #mapWrap{position:relative;flex:1;width:100%;min-height:280px;overflow:hidden;}
   #map{width:100%;height:100%;}
-  .card{position:absolute;top:14px;right:14px;z-index:450;width:310px;max-width:calc(100% - 28px);background:#FFFFFF;border:1.5px solid #141413;border-radius:6px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,0.34);display:none;}
+
+  /* DRAGGABLE X-RAY SPLIT CURTAIN */
+  .curtain-line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#FACC15;z-index:520;cursor:ew-resize;display:none;box-shadow:0 0 14px rgba(0,0,0,0.75);}
+  .curtain-line.on{display:block;}
+  .curtain-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#141413;border:2.5px solid #FACC15;color:#FACC15;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,0.55);user-select:none;}
+  .curtain-lbl{position:absolute;top:12px;z-index:510;background:rgba(20,20,19,0.9);color:#FFFFFF;padding:4px 9px;border-radius:3px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;pointer-events:none;display:none;}
+  .curtain-lbl.on{display:block;}
+  .curtain-lbl.l{left:12px;border-left:3px solid #9CA39E;}
+  .curtain-lbl.r{right:12px;border-right:3px solid #FACC15;color:#FACC15;}
+
+  /* FLOATING INSPECTOR CARD */
+  .card{position:absolute;top:46px;right:14px;z-index:530;width:308px;max-width:calc(100% - 28px);background:#FFFFFF;border:1.5px solid #141413;border-radius:6px;padding:13px 15px;box-shadow:0 14px 34px rgba(0,0,0,0.42);display:none;}
   .card.open{display:block;}
-  .c-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;}
-  .c-tag{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:3px;background:#F0FDF4;color:#15803D;margin-bottom:4px;}
+  .c-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;}
+  .c-tag{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:2px 6px;border-radius:3px;background:#F0FDF4;color:#15803D;}
   .c-tag.veto{background:#FEF3C7;color:#92400E;margin-left:4px;}
-  .c-title{font-size:19px;font-weight:800;line-height:1.08;}
-  .c-loc{font-size:12.5px;color:#5C5B56;margin-top:2px;}
-  .c-close{border:1px solid #E2E0D8;background:#F6F5F1;width:26px;height:26px;border-radius:4px;font-size:16px;font-weight:700;cursor:pointer;line-height:1;}
-  .c-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0;}
-  .c-k{background:#F6F5F1;border:1px solid #E2E0D8;border-radius:4px;padding:7px 4px;text-align:center;}
-  .c-k b{display:block;font-size:18px;font-weight:800;line-height:1;color:#141413;font-variant-numeric:tabular-nums;}
+  .c-title{font-size:18px;font-weight:800;line-height:1.08;margin-top:3px;}
+  .c-loc{font-size:12px;color:#5C5B56;margin-top:1px;}
+  .c-close{border:1px solid #E2E0D8;background:#F6F5F1;width:24px;height:24px;border-radius:4px;font-size:15px;font-weight:700;cursor:pointer;line-height:1;}
+  .c-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0;}
+  .c-k{background:#F6F5F1;border:1px solid #E2E0D8;border-radius:4px;padding:6px 4px;text-align:center;}
+  .c-k b{display:block;font-size:17px;font-weight:800;line-height:1;color:#141413;font-variant-numeric:tabular-nums;}
   .c-k.g b{color:#15803D;}
-  .c-k span{font-size:10px;font-weight:700;text-transform:uppercase;color:#5C5B56;}
-  .c-zone{font-size:12.5px;font-weight:700;background:#F6F5F1;padding:6px 8px;border-radius:4px;border:1px solid #E2E0D8;margin-bottom:10px;}
-  .c-btns{display:flex;gap:8px;}
-  .c-btn{flex:1;padding:8px;border-radius:4px;font-size:12.5px;font-weight:800;cursor:pointer;border:1px solid #141413;}
-  .c-btn.pri{background:#141413;color:#FFFFFF;}
-  .c-btn.pri.on{background:#15803D;border-color:#15803D;}
-  .c-btn.sec{background:#FFFFFF;color:#141413;}
-  .credit{position:absolute;bottom:10px;right:52px;z-index:440;background:rgba(255,255,255,0.92);padding:3px 8px;border-radius:3px;font-size:11px;font-weight:700;color:#141413;pointer-events:none;}
-  .legend{position:absolute;bottom:10px;left:10px;z-index:440;background:#FFFFFF;border:1px solid #141413;border-radius:4px;padding:6px 10px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:12px;box-shadow:0 4px 12px rgba(0,0,0,0.22);}
-  .legend span{display:inline-flex;align-items:center;gap:5px;}
-  .dot-y{width:10px;height:10px;border-radius:50%;background:#FACC15;border:1.5px solid #141413;display:inline-block;}
-  .box-g{width:12px;height:10px;border:2px dashed #FFFFFF;background:rgba(22,163,74,0.45);outline:1px solid #16A34A;display:inline-block;}
-  @media (max-width:680px){
+  .c-k span{font-size:9.5px;font-weight:700;text-transform:uppercase;color:#5C5B56;}
+  .c-desc{font-size:12.5px;line-height:1.38;color:#2D2C29;margin-bottom:8px;}
+  .c-zone{font-size:12px;font-weight:700;background:#F6F5F1;padding:5px 8px;border-radius:4px;border:1px solid #E2E0D8;margin-bottom:9px;}
+  .c-btn{width:100%;padding:7px;border-radius:4px;font-size:12.5px;font-weight:800;cursor:pointer;border:1px solid #141413;background:#FFFFFF;color:#141413;}
+  .c-btn:hover{background:#F6F5F1;}
+
+  /* BOTTOM SATELLITE DOCK (4 VISUAL CARDS) */
+  .dock{background:#141413;border-top:1.5px solid #2A302C;padding:8px 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;z-index:600;}
+  .dcard{position:relative;display:flex;align-items:center;gap:9px;background:#1E2420;border:1.5px solid #2F3832;border-radius:5px;padding:6px 8px;cursor:pointer;text-align:left;color:#FFFFFF;transition:all .16s;overflow:hidden;}
+  .dcard:hover{border-color:#9CA39E;background:#262E29;}
+  .dcard.on{border-color:#FACC15;background:#232B26;box-shadow:0 0 0 1px #FACC15;}
+  .dcard img{width:50px;height:42px;object-fit:cover;border-radius:3px;flex-shrink:0;border:1px solid rgba(255,255,255,0.18);}
+  .dinfo{min-width:0;flex:1;}
+  .dname{font-size:13px;font-weight:800;line-height:1.1;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .dmeta{font-size:11px;color:#C4C9C5;margin-top:2px;display:flex;align-items:center;gap:6px;}
+  .dmeta b{color:#4ADE80;font-size:12.5px;}
+  .dcard.alt .dmeta b{color:#FB923C;}
+  .dveto{font-size:9px;font-weight:800;text-transform:uppercase;background:#FACC15;color:#141413;padding:1px 4px;border-radius:2px;}
+
+  .credit{position:absolute;bottom:10px;right:52px;z-index:510;background:rgba(255,255,255,0.92);padding:3px 8px;border-radius:3px;font-size:11px;font-weight:700;color:#141413;pointer-events:none;}
+
+  @media (max-width:740px){
     .tb-t{display:none;}
-    .card{top:auto;bottom:38px;right:8px;left:8px;width:auto;max-width:none;padding:12px;}
-    .legend{display:none;}
+    .dock{grid-template-columns:repeat(2,1fr);gap:6px;padding:6px;}
+    .dcard img{width:38px;height:34px;}
+    .dname{font-size:12px;}
+    .card{top:auto;bottom:10px;right:8px;left:8px;width:auto;max-width:none;padding:10px 12px;}
   }
 </style>
 </head>
@@ -63,12 +82,22 @@
   <div class="topbar">
     <div class="tb-l">
       <img src="data:image/png;base64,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" alt="Central de Dados O POVO+">
-      <div class="tb-t">4 áreas de ZPA 1 no PLC nº 0035/2026 (153 copas)</div>
+      <div class="tb-t">Raio-X por satélite: as 4 áreas de ZPA 1 no PLC nº 0035/2026</div>
     </div>
-    <div class="tb-pills" id="pills"></div>
+    <div class="tb-r">
+      <button class="xray-btn" id="btnXray" type="button">⇆ Cortina Raio-X</button>
+      <button class="fs-btn" id="btnFs" type="button" title="Tela cheia">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
   </div>
+
   <div id="mapWrap">
     <div id="map"></div>
+    <div class="curtain-lbl l" id="lblL">Satélite puro</div>
+    <div class="curtain-lbl r" id="lblR">Raio-X · 153 copas + limite ZPA 1</div>
+    <div class="curtain-line" id="curtain"><div class="curtain-handle">⇆</div></div>
+
     <div class="card" id="card">
       <div class="c-head">
         <div>
@@ -83,101 +112,147 @@
         <div class="c-k"><b id="cPct">0%</b><span>Área verde</span></div>
         <div class="c-k"><b id="cM2">0</b><span>Área total</span></div>
       </div>
+      <div class="c-desc" id="cDesc"></div>
       <div class="c-zone" id="cZone"></div>
-      <div class="c-btns">
-        <button class="c-btn pri" id="btnToggle">Ocultar copas</button>
-        <button class="c-btn sec" id="btnAll">Ver os 4 terrenos</button>
-      </div>
+      <button class="c-btn" id="btnAll" type="button">← Voltar para visão geral dos 4 terrenos</button>
     </div>
-    <div class="legend">
-      <span><i class="box-g"></i>Limite ZPA 1 excluída</span>
-      <span><i class="dot-y"></i>Copas identificadas (153)</span>
-    </div>
+
     <div class="credit">Mapa: Ayuri Reis · Central de Dados O POVO+ | © Google</div>
   </div>
+
+  <div class="dock" id="dock"></div>
 </div>
 <script>
-var POLYS = [{"id":21,"title":"Cajazeiras","loc":"Pr\u00f3ximo \u00e0 BR-116 / Santu\u00e1rio M\u00e3e da Divina Provid\u00eancia","disp":"Art. 1\u00ba, inciso I","trans":"ZPA 1 \u2192 ZOQ 2","de":"ZPA 1","para":"ZOQ 2","veto":true,"arv":106,"m2":24169,"veg_m2":9608,"pct":39.8,"lat":-3.80955,"lon":-38.503015,"bb":[[-3.809978,-38.504874],[-3.809205,-38.501212]],"rings":[[-3.809279,-38.504697,-3.809231,-38.504581,-3.809205,-38.504388,-3.809246,-38.50377,-3.809247,-38.50348,-3.809265,-38.50332,-3.809227,-38.50309,-3.809215,-38.502653,-3.809228,-38.502491,-3.809302,-38.502425,-3.809306,-38.502374,-3.809272,-38.502268,-3.809267,-38.502249,-3.809261,-38.502227,-3.809253,-38.502171,-3.809253,-38.502147,-3.809253,-38.502118,-3.809256,-38.502087,-3.8093,-38.50209,-3.809277,-38.501985,-3.809285,-38.50196,-3.809291,-38.50194,-3.809317,-38.501873,-3.809317,-38.501869,-3.80932,-38.501738,-3.809327,-38.501682,-3.809331,-38.501664,-3.809339,-38.501638,-3.809343,-38.501626,-3.80936,-38.501586,-3.80938,-38.50155,-3.809434,-38.501462,-3.809443,-38.501421,-3.809474,-38.501343,-3.809528,-38.501278,-3.8096,-38.501233,-3.809682,-38.501212,-3.809767,-38.501217,-3.809846,-38.501248,-3.809911,-38.501302,-3.809957,-38.501373,-3.809978,-38.501455,-3.809973,-38.50154,-3.809956,-38.501613,-3.80995,-38.501635,-3.809938,-38.501666,-3.809932,-38.50168,-3.809915,-38.501714,-3.809862,-38.501802,-3.80986,-38.501885,-3.809857,-38.501931,-3.809854,-38.501961,-3.809849,-38.501988,-3.809835,-38.502037,-3.809802,-38.502123,-3.809799,-38.502134,-3.809826,-38.502216,-3.809832,-38.502237,-3.80984,-38.502272,-3.809847,-38.502318,-3.809849,-38.502359,-3.809849,-38.502399,-3.809835,-38.502568,-3.809831,-38.502592,-3.809794,-38.502804,-3.809804,-38.502829,-3.809816,-38.50287,-3.809818,-38.502883,-3.809824,-38.502934,-3.809824,-38.502956,-3.809813,-38.503035,-3.809791,-38.503111,-3.809789,-38.503127,-3.809801,-38.503186,-3.809808,-38.503308,-3.809789,-38.503517,-3.809789,-38.503797,-3.80975,-38.50406,-3.809739,-38.504278,-3.809757,-38.504425,-3.809766,-38.504452,-3.809792,-38.504526,-3.809841,-38.50467,-3.80991,-38.504812,-3.809937,-38.504874]]},{"id":46,"title":"Mondubim \u00b7 Av. Benjamim Brasil","loc":"Ao sul da Av. Benjamim Brasil","disp":"Art. 1\u00ba, inciso III","trans":"ZPA 1 \u2192 ZCE 2","de":"ZPA 1","para":"ZCE 2","veto":false,"arv":35,"m2":8875,"veg_m2":4325,"pct":48.7,"lat":-3.807817,"lon":-38.562352,"bb":[[-3.808673,-38.562997],[-3.807056,-38.5617]],"rings":[[-3.807549,-38.561901,-3.808673,-38.562729,-3.808475,-38.562997,-3.808076,-38.562839,-3.808095,-38.562792,-3.808091,-38.562789,-3.80806,-38.56277,-3.808035,-38.56275,-3.80801,-38.56273,-3.807945,-38.562668,-3.80794,-38.562663,-3.807933,-38.562658,-3.807879,-38.562626,-3.807843,-38.562601,-3.807832,-38.562592,-3.807803,-38.562567,-3.807801,-38.562566,-3.807794,-38.562559,-3.807786,-38.562554,-3.807735,-38.562522,-3.807734,-38.562521,-3.807672,-38.562482,-3.80767,-38.562481,-3.807664,-38.562479,-3.80763,-38.562464,-3.807601,-38.56245,-3.807589,-38.562443,-3.807553,-38.562431,-3.80754,-38.562425,-3.807522,-38.562416,-3.807512,-38.562411,-3.807484,-38.562393,-3.80745,-38.562369,-3.807439,-38.562361,-3.807419,-38.562345,-3.807406,-38.562334,-3.807394,-38.562323,-3.807376,-38.562305,-3.807371,-38.562302,-3.807346,-38.562287,-3.807337,-38.56228,-3.807291,-38.56224,-3.80729,-38.562239,-3.807281,-38.562235,-3.807276,-38.562232,-3.807242,-38.562215,-3.807191,-38.562196,-3.807125,-38.562143,-3.807078,-38.562072,-3.807056,-38.561991,-3.80706,-38.561906,-3.80709,-38.561827,-3.807143,-38.561761,-3.807214,-38.561715,-3.807271,-38.5617]]},{"id":90,"title":"Mondubim \u00b7 A\u00e7ude Osmani Machado","loc":"Pr\u00f3ximo ao a\u00e7ude Osmani Machado","disp":"Art. 1\u00ba, inciso II","trans":"ZPA 1 \u2192 ZUS 2","de":"ZPA 1","para":"ZUS 2","veto":false,"arv":6,"m2":11145,"veg_m2":292,"pct":2.6,"lat":-3.82086,"lon":-38.575256,"bb":[[-3.821449,-38.576378],[-3.820024,-38.574462]],"rings":[[-3.820024,-38.574848,-3.820029,-38.574833,-3.820047,-38.574839,-3.820144,-38.574549,-3.820213,-38.574573,-3.820258,-38.574462,-3.820428,-38.574518,-3.820467,-38.574747,-3.820842,-38.574867,-3.820857,-38.57482,-3.820953,-38.574849,-3.821202,-38.574974,-3.821234,-38.574952,-3.821311,-38.574954,-3.821343,-38.574977,-3.821295,-38.575171,-3.821335,-38.575198,-3.821363,-38.575229,-3.821449,-38.575315,-3.821075,-38.576378,-3.821073,-38.576376,-3.821073,-38.576376,-3.821057,-38.57636,-3.821055,-38.576358,-3.821041,-38.576342,-3.821039,-38.57634,-3.821021,-38.576314,-3.821019,-38.57631,-3.821004,-38.576282,-3.821003,-38.576279,-3.820993,-38.576256,-3.820992,-38.576252,-3.820984,-38.576226,-3.820983,-38.576221,-3.820978,-38.576199,-3.820977,-38.576193,-3.820976,-38.576183,-3.820975,-38.576174,-3.820974,-38.576165,-3.820973,-38.576155,-3.820972,-38.576142,-3.820972,-38.576136,-3.820972,-38.576118,-3.820972,-38.57611,-3.820974,-38.57609,-3.820974,-38.576085,-3.820977,-38.576067,-3.820978,-38.576062,-3.82098,-38.576051,-3.820983,-38.576035,-3.820983,-38.576034,-3.820987,-38.576018,-3.820987,-38.576017,-3.820989,-38.576007,-3.82099,-38.576006,-3.820993,-38.575992,-3.820993,-38.57599,-3.820998,-38.575972,-3.820998,-38.57597,-3.821004,-38.575946,-3.821005,-38.575944,-3.821008,-38.57593,-3.821009,-38.575929,-3.821013,-38.575913,-3.821013,-38.575911,-3.821015,-38.575903,-3.821016,-38.575902,-3.821021,-38.57588,-3.821022,-38.575877,-3.821028,-38.575856,-3.821029,-38.575852,-3.821034,-38.575838,-3.821036,-38.575832,-3.82104,-38.575817,-3.821043,-38.575809,-3.821048,-38.575795,-3.82105,-38.575789,-3.821052,-38.575786,-3.821035,-38.575775,-3.820928,-38.575712,-3.8208,-38.575564,-3.820759,-38.575531,-3.820739,-38.575501,-3.820707,-38.575432,-3.82068,-38.575381,-3.82065,-38.575333,-3.820617,-38.575283,-3.820586,-38.575239,-3.820557,-38.575192,-3.820516,-38.57515,-3.820472,-38.575114,-3.820433,-38.575073,-3.820395,-38.575033,-3.820356,-38.574993,-3.820328,-38.57498,-3.820303,-38.57497,-3.820255,-38.574945,-3.820205,-38.574919,-3.820153,-38.574895,-3.820101,-38.57487,-3.820048,-38.574854]]},{"id":92,"title":"Itaperi / Passar\u00e9","loc":"Pr\u00f3ximo \u00e0 Av. Silas Munguba / Rio Passar\u00e9","disp":"Art. 1\u00ba, inciso IV","trans":"ZPA 1 \u2192 ZCE 2","de":"ZPA 1","para":"ZCE 2","veto":false,"arv":6,"m2":2010,"veg_m2":349,"pct":17.4,"lat":-3.797059,"lon":-38.53369,"bb":[[-3.797328,-38.534192],[-3.796866,-38.533302]],"rings":[[-3.796866,-38.533302,-3.797328,-38.533645,-3.796909,-38.534192,-3.796968,-38.533981,-3.796951,-38.533853,-3.796955,-38.533686,-3.796877,-38.53348,-3.796874,-38.533342]]}];
+var POLYS = [{"id":21,"title":"Cajazeiras","loc":"BR-116 / Santu\u00e1rio M\u00e3e da Divina Provid\u00eancia","disp":"Art. 1\u00ba, inciso I","trans":"ZPA 1 \u2192 ZOQ 2","veto":true,"thumb":"img/zpa1_cajazeiras.jpg","desc":"Passaria a permitir consolida\u00e7\u00e3o urbana e novos empreendimentos. Prefeitura anunciou veto ap\u00f3s a aprova\u00e7\u00e3o.","arv":106,"m2":24169,"veg_m2":9608,"pct":39.8,"lat":-3.80955,"lon":-38.503015,"bb":[[-3.809978,-38.504874],[-3.809205,-38.501212]],"rings":[[-3.809279,-38.504697,-3.809231,-38.504581,-3.809205,-38.504388,-3.809246,-38.50377,-3.809247,-38.50348,-3.809265,-38.50332,-3.809227,-38.50309,-3.809215,-38.502653,-3.809228,-38.502491,-3.809302,-38.502425,-3.809306,-38.502374,-3.809272,-38.502268,-3.809267,-38.502249,-3.809261,-38.502227,-3.809253,-38.502171,-3.809253,-38.502147,-3.809253,-38.502118,-3.809256,-38.502087,-3.8093,-38.50209,-3.809277,-38.501985,-3.809285,-38.50196,-3.809291,-38.50194,-3.809317,-38.501873,-3.809317,-38.501869,-3.80932,-38.501738,-3.809327,-38.501682,-3.809331,-38.501664,-3.809339,-38.501638,-3.809343,-38.501626,-3.80936,-38.501586,-3.80938,-38.50155,-3.809434,-38.501462,-3.809443,-38.501421,-3.809474,-38.501343,-3.809528,-38.501278,-3.8096,-38.501233,-3.809682,-38.501212,-3.809767,-38.501217,-3.809846,-38.501248,-3.809911,-38.501302,-3.809957,-38.501373,-3.809978,-38.501455,-3.809973,-38.50154,-3.809956,-38.501613,-3.80995,-38.501635,-3.809938,-38.501666,-3.809932,-38.50168,-3.809915,-38.501714,-3.809862,-38.501802,-3.80986,-38.501885,-3.809857,-38.501931,-3.809854,-38.501961,-3.809849,-38.501988,-3.809835,-38.502037,-3.809802,-38.502123,-3.809799,-38.502134,-3.809826,-38.502216,-3.809832,-38.502237,-3.80984,-38.502272,-3.809847,-38.502318,-3.809849,-38.502359,-3.809849,-38.502399,-3.809835,-38.502568,-3.809831,-38.502592,-3.809794,-38.502804,-3.809804,-38.502829,-3.809816,-38.50287,-3.809818,-38.502883,-3.809824,-38.502934,-3.809824,-38.502956,-3.809813,-38.503035,-3.809791,-38.503111,-3.809789,-38.503127,-3.809801,-38.503186,-3.809808,-38.503308,-3.809789,-38.503517,-3.809789,-38.503797,-3.80975,-38.50406,-3.809739,-38.504278,-3.809757,-38.504425,-3.809766,-38.504452,-3.809792,-38.504526,-3.809841,-38.50467,-3.80991,-38.504812,-3.809937,-38.504874]]},{"id":46,"title":"Mondubim \u00b7 Benjamim Brasil","loc":"Ao sul da Av. Benjamim Brasil","disp":"Art. 1\u00ba, inciso III","trans":"ZPA 1 \u2192 ZCE 2","veto":false,"thumb":"img/zpa1_mondubim_bb.jpg","desc":"Quase metade do terreno (48,7%) mant\u00e9m cobertura verde densa, mas passa a zona de centralidade comercial e residencial.","arv":35,"m2":8875,"veg_m2":4325,"pct":48.7,"lat":-3.807817,"lon":-38.562352,"bb":[[-3.808673,-38.562997],[-3.807056,-38.5617]],"rings":[[-3.807549,-38.561901,-3.808673,-38.562729,-3.808475,-38.562997,-3.808076,-38.562839,-3.808095,-38.562792,-3.808091,-38.562789,-3.80806,-38.56277,-3.808035,-38.56275,-3.80801,-38.56273,-3.807945,-38.562668,-3.80794,-38.562663,-3.807933,-38.562658,-3.807879,-38.562626,-3.807843,-38.562601,-3.807832,-38.562592,-3.807803,-38.562567,-3.807801,-38.562566,-3.807794,-38.562559,-3.807786,-38.562554,-3.807735,-38.562522,-3.807734,-38.562521,-3.807672,-38.562482,-3.80767,-38.562481,-3.807664,-38.562479,-3.80763,-38.562464,-3.807601,-38.56245,-3.807589,-38.562443,-3.807553,-38.562431,-3.80754,-38.562425,-3.807522,-38.562416,-3.807512,-38.562411,-3.807484,-38.562393,-3.80745,-38.562369,-3.807439,-38.562361,-3.807419,-38.562345,-3.807406,-38.562334,-3.807394,-38.562323,-3.807376,-38.562305,-3.807371,-38.562302,-3.807346,-38.562287,-3.807337,-38.56228,-3.807291,-38.56224,-3.80729,-38.562239,-3.807281,-38.562235,-3.807276,-38.562232,-3.807242,-38.562215,-3.807191,-38.562196,-3.807125,-38.562143,-3.807078,-38.562072,-3.807056,-38.561991,-3.80706,-38.561906,-3.80709,-38.561827,-3.807143,-38.561761,-3.807214,-38.561715,-3.807271,-38.5617]]},{"id":90,"title":"Mondubim \u00b7 Osmani Machado","loc":"Pr\u00f3ximo ao a\u00e7ude Osmani Machado","disp":"Art. 1\u00ba, inciso II","trans":"ZPA 1 \u2192 ZUS 2","veto":false,"thumb":"img/zpa1_mondubim_om.jpg","desc":"Trecho com ocupa\u00e7\u00e3o residencial consolidada; deixa a prote\u00e7\u00e3o h\u00eddrica r\u00edgida da ZPA 1 para uso sustent\u00e1vel.","arv":6,"m2":11145,"veg_m2":292,"pct":2.6,"lat":-3.82086,"lon":-38.575256,"bb":[[-3.821449,-38.576378],[-3.820024,-38.574462]],"rings":[[-3.820024,-38.574848,-3.820029,-38.574833,-3.820047,-38.574839,-3.820144,-38.574549,-3.820213,-38.574573,-3.820258,-38.574462,-3.820428,-38.574518,-3.820467,-38.574747,-3.820842,-38.574867,-3.820857,-38.57482,-3.820953,-38.574849,-3.821202,-38.574974,-3.821234,-38.574952,-3.821311,-38.574954,-3.821343,-38.574977,-3.821295,-38.575171,-3.821335,-38.575198,-3.821363,-38.575229,-3.821449,-38.575315,-3.821075,-38.576378,-3.821073,-38.576376,-3.821073,-38.576376,-3.821057,-38.57636,-3.821055,-38.576358,-3.821041,-38.576342,-3.821039,-38.57634,-3.821021,-38.576314,-3.821019,-38.57631,-3.821004,-38.576282,-3.821003,-38.576279,-3.820993,-38.576256,-3.820992,-38.576252,-3.820984,-38.576226,-3.820983,-38.576221,-3.820978,-38.576199,-3.820977,-38.576193,-3.820976,-38.576183,-3.820975,-38.576174,-3.820974,-38.576165,-3.820973,-38.576155,-3.820972,-38.576142,-3.820972,-38.576136,-3.820972,-38.576118,-3.820972,-38.57611,-3.820974,-38.57609,-3.820974,-38.576085,-3.820977,-38.576067,-3.820978,-38.576062,-3.82098,-38.576051,-3.820983,-38.576035,-3.820983,-38.576034,-3.820987,-38.576018,-3.820987,-38.576017,-3.820989,-38.576007,-3.82099,-38.576006,-3.820993,-38.575992,-3.820993,-38.57599,-3.820998,-38.575972,-3.820998,-38.57597,-3.821004,-38.575946,-3.821005,-38.575944,-3.821008,-38.57593,-3.821009,-38.575929,-3.821013,-38.575913,-3.821013,-38.575911,-3.821015,-38.575903,-3.821016,-38.575902,-3.821021,-38.57588,-3.821022,-38.575877,-3.821028,-38.575856,-3.821029,-38.575852,-3.821034,-38.575838,-3.821036,-38.575832,-3.82104,-38.575817,-3.821043,-38.575809,-3.821048,-38.575795,-3.82105,-38.575789,-3.821052,-38.575786,-3.821035,-38.575775,-3.820928,-38.575712,-3.8208,-38.575564,-3.820759,-38.575531,-3.820739,-38.575501,-3.820707,-38.575432,-3.82068,-38.575381,-3.82065,-38.575333,-3.820617,-38.575283,-3.820586,-38.575239,-3.820557,-38.575192,-3.820516,-38.57515,-3.820472,-38.575114,-3.820433,-38.575073,-3.820395,-38.575033,-3.820356,-38.574993,-3.820328,-38.57498,-3.820303,-38.57497,-3.820255,-38.574945,-3.820205,-38.574919,-3.820153,-38.574895,-3.820101,-38.57487,-3.820048,-38.574854]]},{"id":92,"title":"Itaperi / Passar\u00e9","loc":"Av. Silas Munguba / Rio Passar\u00e9","disp":"Art. 1\u00ba, inciso IV","trans":"ZPA 1 \u2192 ZCE 2","veto":false,"thumb":"img/zpa1_itaperi.jpg","desc":"\u00c1rea hoje concretada sobre antiga faixa de mata ciliar do rio Passar\u00e9 (bacia do Coc\u00f3).","arv":6,"m2":2010,"veg_m2":349,"pct":17.4,"lat":-3.797059,"lon":-38.53369,"bb":[[-3.797328,-38.534192],[-3.796866,-38.533302]],"rings":[[-3.796866,-38.533302,-3.797328,-38.533645,-3.796909,-38.534192,-3.796968,-38.533981,-3.796951,-38.533853,-3.796955,-38.533686,-3.796877,-38.53348,-3.796874,-38.533342]]}];
 var CROWNS = [[46,-3.80787,-38.56232,5.7],[21,-3.80932,-38.5047,7.3],[21,-3.80925,-38.50262,5.6],[21,-3.80931,-38.50367,5.3],[21,-3.80944,-38.502,5.9],[46,-3.80721,-38.56208,6.2],[46,-3.80714,-38.56194,6.6],[21,-3.80949,-38.50287,7.3],[21,-3.80937,-38.5021,7.6],[46,-3.80851,-38.56279,10.9],[21,-3.80967,-38.50397,7.2],[46,-3.80835,-38.56276,9.0],[21,-3.80992,-38.50156,5.4],[21,-3.80977,-38.50452,4.8],[21,-3.80981,-38.50147,5.5],[21,-3.80954,-38.5036,5.3],[46,-3.80732,-38.56212,4.0],[21,-3.8097,-38.50292,5.4],[21,-3.80932,-38.50249,3.7],[46,-3.80855,-38.56268,5.0],[21,-3.80927,-38.5028,4.7],[90,-3.82072,-38.57504,4.2],[46,-3.80787,-38.56218,3.4],[21,-3.80952,-38.50379,3.8],[21,-3.80953,-38.50264,9.4],[21,-3.80963,-38.50414,6.6],[21,-3.8096,-38.50323,4.3],[46,-3.80804,-38.56245,5.5],[46,-3.80754,-38.56229,8.3],[46,-3.8072,-38.56183,3.5],[90,-3.82065,-38.57499,3.4],[46,-3.8083,-38.56264,7.5],[21,-3.80937,-38.50238,7.9],[21,-3.80984,-38.50129,5.4],[21,-3.80965,-38.50301,4.6],[46,-3.80807,-38.56271,3.9],[21,-3.80963,-38.50167,5.7],[46,-3.80824,-38.56248,3.8],[21,-3.80941,-38.50314,4.8],[90,-3.82076,-38.57501,3.6],[46,-3.80836,-38.56291,5.7],[92,-3.79716,-38.53357,2.3],[21,-3.8094,-38.50293,4.7],[21,-3.80959,-38.50365,3.2],[21,-3.80971,-38.5026,6.5],[21,-3.80965,-38.50206,4.2],[21,-3.80948,-38.50226,6.1],[21,-3.80974,-38.50176,3.6],[21,-3.80966,-38.50342,3.6],[21,-3.80945,-38.50309,2.9],[21,-3.80958,-38.50391,4.5],[21,-3.80934,-38.50272,7.4],[46,-3.80821,-38.56254,3.2],[90,-3.82101,-38.57531,2.8],[46,-3.80742,-38.56183,4.1],[21,-3.80957,-38.50449,3.8],[21,-3.80984,-38.50467,3.5],[46,-3.80744,-38.56189,4.4],[21,-3.80955,-38.50334,5.5],[21,-3.8096,-38.50456,4.3],[21,-3.80967,-38.50151,3.7],[21,-3.80966,-38.50277,4.7],[46,-3.80803,-38.56234,6.4],[21,-3.80964,-38.50437,6.5],[46,-3.80817,-38.56248,4.0],[21,-3.80975,-38.50386,5.0],[21,-3.8095,-38.50427,3.0],[21,-3.80929,-38.50202,4.0],[46,-3.80827,-38.56284,3.6],[46,-3.80788,-38.56249,3.3],[90,-3.82105,-38.57526,3.0],[21,-3.80929,-38.50223,2.8],[21,-3.8095,-38.5045,2.7],[92,-3.7969,-38.53336,2.0],[21,-3.80976,-38.50329,6.1],[21,-3.80979,-38.50166,5.2],[46,-3.80847,-38.56271,3.7],[21,-3.80977,-38.50156,3.7],[90,-3.82096,-38.57531,2.1],[21,-3.80955,-38.50247,3.8],[46,-3.80844,-38.56293,3.9],[21,-3.80976,-38.50305,3.5],[21,-3.80938,-38.50223,4.0],[21,-3.80979,-38.50342,4.8],[21,-3.80953,-38.50322,4.1],[21,-3.80942,-38.5047,2.6],[46,-3.80816,-38.56276,5.1],[21,-3.80961,-38.50149,4.0],[21,-3.8093,-38.50281,3.3],[46,-3.80838,-38.56258,3.6],[21,-3.80968,-38.50229,5.1],[46,-3.8075,-38.56192,4.2],[21,-3.80958,-38.50306,5.3],[92,-3.79698,-38.53342,1.4],[21,-3.80958,-38.50234,8.0],[92,-3.79705,-38.53347,1.6],[21,-3.80972,-38.50418,3.7],[46,-3.80816,-38.56242,3.7],[21,-3.80973,-38.50224,3.9],[21,-3.80989,-38.50485,2.1],[21,-3.80945,-38.50232,3.9],[46,-3.80789,-38.5622,3.0],[46,-3.80828,-38.56248,3.3],[46,-3.80819,-38.56261,4.1],[92,-3.79709,-38.5335,2.2],[21,-3.80937,-38.50282,3.2],[21,-3.80971,-38.50361,5.4],[92,-3.79713,-38.53353,1.6],[21,-3.80979,-38.50227,4.6],[21,-3.80965,-38.50368,3.7],[21,-3.80925,-38.50287,3.2],[46,-3.80798,-38.56269,5.2],[21,-3.80982,-38.50181,4.7],[21,-3.80975,-38.5019,5.4],[21,-3.80924,-38.50249,2.5],[21,-3.80937,-38.50303,3.0],[21,-3.80977,-38.50392,3.6],[46,-3.80827,-38.56272,3.9],[21,-3.80952,-38.50474,3.5],[21,-3.80967,-38.50336,6.1],[21,-3.80955,-38.50169,4.5],[21,-3.80954,-38.50207,4.4],[21,-3.80951,-38.50134,5.7],[21,-3.80974,-38.50427,3.7],[21,-3.80964,-38.5025,3.5],[21,-3.8097,-38.50281,4.3],[21,-3.80969,-38.50215,2.5],[21,-3.80957,-38.50277,2.9],[21,-3.80971,-38.50201,4.1],[21,-3.80943,-38.50264,4.1],[21,-3.80946,-38.50315,2.5],[21,-3.80975,-38.50373,4.4],[46,-3.80797,-38.56261,3.6],[46,-3.80808,-38.56253,3.7],[21,-3.8093,-38.50294,2.7],[21,-3.80929,-38.50465,4.4],[21,-3.80975,-38.50217,3.6],[21,-3.80972,-38.50249,3.0],[21,-3.8095,-38.50347,3.8],[21,-3.80974,-38.50412,3.5],[21,-3.80969,-38.5038,3.6],[21,-3.80976,-38.50124,4.6],[21,-3.80932,-38.50258,2.9],[21,-3.80973,-38.50139,3.4],[21,-3.80932,-38.50229,4.1],[21,-3.80984,-38.50154,3.3],[21,-3.80971,-38.50317,3.0],[21,-3.80976,-38.50287,3.7],[21,-3.8093,-38.50286,4.7],[21,-3.80968,-38.5032,3.0],[21,-3.80983,-38.50472,2.0],[21,-3.80959,-38.50282,3.7],[21,-3.80931,-38.50391,2.0]];
 
 var map = L.map('map', { zoomControl: false, attributionControl: false }).setView([-3.812, -38.545], 13);
 L.control.zoom({ position: 'bottomright' }).addTo(map);
 L.tileLayer('https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', { subdomains: ['0','1','2','3'], maxZoom: 20 }).addTo(map);
 
-var polyLayer = L.layerGroup().addTo(map);
-var crownLayer = L.layerGroup().addTo(map);
-var showCrowns = true;
-var allBounds = L.latLngBounds([]);
+// Dedicated clippable pane for X-Ray curtain!
+var xrayPane = map.createPane('xrayPane');
+xrayPane.style.zIndex = 430;
 
+var allBounds = L.latLngBounds([]);
 POLYS.forEach(function (p) {
   var col = p.arv >= 20 ? '#16A34A' : '#D94826';
   p.rings.forEach(function (ring) {
     var latlngs = [];
     for (var i = 0; i < ring.length; i += 2) latlngs.push([ring[i], ring[i + 1]]);
-    var pl = L.polygon(latlngs, { color: '#FFFFFF', weight: 2.6, dashArray: '6,4', fillColor: col, fillOpacity: 0.24 });
+    var pl = L.polygon(latlngs, { pane: 'xrayPane', color: '#FFFFFF', weight: 2.6, dashArray: '6,4', fillColor: col, fillOpacity: 0.22 });
     pl.on('click', function () { focusPoly(p.id); });
-    pl.addTo(polyLayer);
+    pl.addTo(map);
     allBounds.extend(pl.getBounds());
   });
-  var mk = L.circleMarker([p.lat, p.lon], { radius: 14, color: '#FFFFFF', weight: 2.5, fillColor: col, fillOpacity: 0.92 });
+  var mk = L.circleMarker([p.lat, p.lon], { radius: 13, color: '#FFFFFF', weight: 2.5, fillColor: col, fillOpacity: 0.94 });
   mk.bindTooltip(p.title + ' · ' + p.arv + ' árvores', { direction: 'top' });
   mk.on('click', function () { focusPoly(p.id); });
-  mk.addTo(polyLayer);
+  mk.addTo(map);
 });
 
 CROWNS.forEach(function (c) {
-  L.circle([c[1], c[2]], { radius: Math.max(2.6, c[3]), color: '#FACC15', weight: 1.6, fillColor: '#FACC15', fillOpacity: 0.28, interactive: false }).addTo(crownLayer);
+  L.circle([c[1], c[2]], { pane: 'xrayPane', radius: Math.max(2.6, c[3]), color: '#FACC15', weight: 1.8, fillColor: '#FACC15', fillOpacity: 0.32, interactive: false }).addTo(map);
 });
 
 map.fitBounds(allBounds.pad(0.18));
 
-var pillsEl = document.getElementById('pills');
+// Build visual bottom dock with real satellite thumbnails!
+var dock = document.getElementById('dock');
 POLYS.forEach(function (p) {
   var b = document.createElement('button');
-  b.className = 'pill' + (p.arv < 20 ? ' alt' : '');
+  b.className = 'dcard' + (p.arv < 20 ? ' alt' : '');
   b.dataset.id = p.id;
-  b.innerHTML = p.title.split('·')[0].trim() + (p.id === 46 ? ' (Benjamim)' : p.id === 90 ? ' (Osmani)' : '') + '<b>' + p.arv + '</b>';
+  b.innerHTML = '<img src="' + p.thumb + '" alt="' + p.title + '">'
+    + '<div class="dinfo">'
+    + '  <div class="dname">' + p.title + '</div>'
+    + '  <div class="dmeta"><b>' + p.arv + ' árv.</b><span>' + String(p.pct).replace('.', ',') + '% verde</span>' + (p.veto ? '<span class="dveto">Veto</span>' : '') + '</div>'
+    + '</div>';
   b.onclick = function () { focusPoly(p.id); };
-  pillsEl.appendChild(b);
+  dock.appendChild(b);
 });
 
-var fsBtn = document.createElement('button');
-fsBtn.className = 'fs-btn';
-fsBtn.title = 'Tela cheia';
-fsBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
-fsBtn.onclick = function () {
-  if (!document.fullscreenElement) {
-    if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () { window.open(location.href, '_blank'); });
-    else window.open(location.href, '_blank');
-  } else document.exitFullscreen();
-};
-pillsEl.appendChild(fsBtn);
+// Draggable X-Ray Split Curtain Logic (clips xrayPane dynamically in real time!)
+var xrayOn = false;
+var splitPct = 0.42;
+var curtainEl = document.getElementById('curtain');
+var lblL = document.getElementById('lblL');
+var lblR = document.getElementById('lblR');
+var mapWrap = document.getElementById('mapWrap');
+var btnXray = document.getElementById('btnXray');
+
+function updateClip() {
+  if (!xrayOn) {
+    xrayPane.style.clipPath = '';
+    return;
+  }
+  var w = mapWrap.clientWidth;
+  var splitX = Math.round(w * splitPct);
+  curtainEl.style.left = splitX + 'px';
+  // Account for Leaflet's map pane transform so clip stays locked to viewport X!
+  var panePos = map.containerPointToLayerPoint([splitX, 0]);
+  var tl = map.containerPointToLayerPoint([0, 0]);
+  var br = map.containerPointToLayerPoint([w, mapWrap.clientHeight]);
+  xrayPane.style.clip = 'rect(' + tl.y + 'px,' + br.x + 'px,' + br.y + 'px,' + panePos.x + 'px)';
+}
+
+function setXray(on) {
+  xrayOn = on;
+  btnXray.classList.toggle('on', on);
+  curtainEl.classList.toggle('on', on);
+  lblL.classList.toggle('on', on);
+  lblR.classList.toggle('on', on);
+  if (!on) xrayPane.style.clip = '';
+  else updateClip();
+}
+
+map.on('move zoom resize', updateClip);
+btnXray.onclick = function () { setXray(!xrayOn); };
+
+var dragging = false;
+function onMove(clientX) {
+  if (!dragging) return;
+  var rect = mapWrap.getBoundingClientRect();
+  splitPct = Math.min(0.92, Math.max(0.08, (clientX - rect.left) / rect.width));
+  updateClip();
+}
+curtainEl.addEventListener('mousedown', function (e) { dragging = true; e.preventDefault(); });
+window.addEventListener('mousemove', function (e) { onMove(e.clientX); });
+window.addEventListener('mouseup', function () { dragging = false; });
+curtainEl.addEventListener('touchstart', function (e) { dragging = true; e.preventDefault(); }, { passive: false });
+window.addEventListener('touchmove', function (e) { if (e.touches[0]) onMove(e.touches[0].clientX); }, { passive: true });
+window.addEventListener('touchend', function () { dragging = false; });
 
 function focusPoly(id) {
   var p = POLYS.find(function (x) { return x.id === id; });
   if (!p) return;
-  document.querySelectorAll('.pill').forEach(function (el) { el.classList.toggle('on', parseInt(el.dataset.id, 10) === id); });
-  map.flyToBounds(p.bb, { paddingTopLeft: [40, 40], paddingBottomRight: [window.innerWidth > 680 ? 345 : 40, 50], maxZoom: 19, duration: 0.9 });
-  document.getElementById('cTags').innerHTML = '<span class="c-tag">Proteção ambiental · PLC 0035/2026</span>' + (p.veto ? '<span class="c-tag veto">Alvo de veto</span>' : '');
+  document.querySelectorAll('.dcard').forEach(function (el) { el.classList.toggle('on', parseInt(el.dataset.id, 10) === id); });
+  map.flyToBounds(p.bb, { paddingTopLeft: [40, 48], paddingBottomRight: [window.innerWidth > 740 ? 345 : 40, 50], maxZoom: 19, duration: 0.9 });
+  document.getElementById('cTags').innerHTML = '<span class="c-tag">ZPA 1 · PLC 0035/2026</span>' + (p.veto ? '<span class="c-tag veto">Alvo de veto</span>' : '');
   document.getElementById('cTitle').textContent = p.title;
   document.getElementById('cLoc').textContent = p.loc + ' · ' + p.disp;
   document.getElementById('cArv').textContent = p.arv;
   document.getElementById('cPct').textContent = String(p.pct).replace('.', ',') + '%';
   document.getElementById('cM2').textContent = p.m2.toLocaleString('pt-BR') + ' m²';
-  document.getElementById('cZone').textContent = 'Mudança: ' + p.trans + ' · Área verde: ' + p.veg_m2.toLocaleString('pt-BR') + ' m²';
+  document.getElementById('cDesc').textContent = p.desc;
+  document.getElementById('cZone').textContent = p.trans + ' · Área verde: ' + p.veg_m2.toLocaleString('pt-BR') + ' m²';
   document.getElementById('card').classList.add('open');
+  if (!xrayOn) { splitPct = 0.36; setXray(true); }
 }
 
 document.getElementById('cClose').onclick = function () { document.getElementById('card').classList.remove('open'); };
 document.getElementById('btnAll').onclick = function () {
   document.getElementById('card').classList.remove('open');
-  document.querySelectorAll('.pill').forEach(function (el) { el.classList.remove('on'); });
+  document.querySelectorAll('.dcard').forEach(function (el) { el.classList.remove('on'); });
+  setXray(false);
   map.flyToBounds(allBounds.pad(0.18), { duration: 0.9 });
 };
-document.getElementById('btnToggle').onclick = function () {
-  showCrowns = !showCrowns;
-  if (showCrowns) { map.addLayer(crownLayer); this.textContent = 'Ocultar copas'; this.classList.remove('on'); }
-  else { map.removeLayer(crownLayer); this.textContent = 'Mostrar 153 copas'; this.classList.add('on'); }
+
+document.getElementById('btnFs').onclick = function () {
+  if (!document.fullscreenElement) {
+    if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () { window.open(location.href, '_blank'); });
+    else window.open(location.href, '_blank');
+  } else document.exitFullscreen();
 };
 </script>
 </body>

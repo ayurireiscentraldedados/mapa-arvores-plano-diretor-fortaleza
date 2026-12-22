@@ -3,60 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>As 153 árvores em risco e o efeito do veto — PLC nº 0035/2026</title>
+<title>As 153 árvores em risco — PLC nº 0035/2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0;font-family:'Roboto Condensed',Arial,sans-serif;}
-  html,body{background:#FFFFFF;color:#141413;}
-  .wrap{width:100%;max-width:960px;margin:0 auto;padding:13px 18px 11px;border:1px solid #DDDAD0;border-top:4px solid #141413;border-radius:6px;background:#FAF9F6;}
-  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;}
+  html,body{width:100%;height:100%;overflow:hidden;background:#FFFFFF;color:#141413;}
+  .wrap{width:100%;height:100%;max-width:960px;margin:0 auto;padding:14px 18px 12px;border:1px solid #DDDAD0;border-top:4px solid #141413;border-radius:6px;background:#F7F5EE;display:flex;flex-direction:column;justify-content:space-between;}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
   .brand{display:flex;align-items:center;gap:8px;margin-bottom:3px;}
   .brand img{height:12px;width:auto;display:block;}
   .brand span{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#15803D;border-left:1px solid #D5D2C8;padding-left:8px;}
-  h1{font-size:19.5px;font-weight:800;line-height:1.06;color:#141413;}
+  h1{font-size:21px;font-weight:800;line-height:1.05;color:#141413;}
   .sub{font-size:12.5px;color:#5C5B56;margin-top:2px;}
 
-  /* INTERACTIVE VETO SIMULATOR SWITCH */
-  .veto-btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #141413;background:#FFFFFF;color:#141413;padding:7px 12px;border-radius:4px;font-size:12.5px;font-weight:800;cursor:pointer;transition:all .18s;flex-shrink:0;white-space:nowrap;}
-  .veto-btn:hover{background:#F0FDF4;border-color:#15803D;}
-  .veto-btn.on{background:#15803D;border-color:#15803D;color:#FFFFFF;}
-  .sw{width:28px;height:15px;border-radius:99px;background:#D5D2C8;position:relative;transition:background .18s;}
-  .sw::after{content:'';position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#FFFFFF;transition:transform .18s;}
-  .veto-btn.on .sw{background:rgba(255,255,255,0.35);}
-  .veto-btn.on .sw::after{transform:translateX(13px);}
+  .controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 8px;flex-wrap:wrap;}
+  .modes{display:inline-flex;background:#E8E5DC;padding:3px;border-radius:4px;gap:3px;}
+  .mbtn{border:0;background:transparent;padding:6px 12px;font-size:12.5px;font-weight:800;color:#45433E;border-radius:3px;cursor:pointer;transition:all .16s;}
+  .mbtn:hover{color:#141413;}
+  .mbtn.on{background:#141413;color:#FFFFFF;}
+  .mbtn.veto-tab.on{background:#15803D;color:#FFFFFF;}
 
-  /* LIVE SUMMARY STRIP */
-  .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;padding:8px 12px;background:#FFFFFF;border:1px solid #E2E0D8;border-radius:4px;}
-  .sm-i b{display:block;font-size:21px;font-weight:800;line-height:1;color:#B5391B;font-variant-numeric:tabular-nums;transition:color .2s;}
-  .sm-i b.ok{color:#15803D;}
-  .sm-i span{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;color:#5C5B56;margin-top:2px;}
+  .kpis{display:flex;gap:14px;align-items:baseline;}
+  .kpi{text-align:right;}
+  .kpi b{font-size:22px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:#C84020;transition:color .25s;}
+  .kpi b.ok{color:#15803D;}
+  .kpi span{display:block;font-size:10px;font-weight:700;text-transform:uppercase;color:#5C5B56;letter-spacing:.04em;}
 
-  /* 153-TREE UNIT MATRIX BY LOT */
-  .lots{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;}
-  .lot{background:#FFFFFF;border:1px solid #E2E0D8;border-radius:5px;padding:9px 12px;transition:all .25s;}
-  .lot.saved{background:#F0FDF4;border-color:#86EFAC;}
-  .lot-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:6px;}
-  .lot-n{font-size:14px;font-weight:800;color:#141413;}
-  .lot-s{font-size:11.5px;font-weight:700;color:#5C5B56;}
-  .lot-v{font-size:14px;font-weight:800;color:#B5391B;white-space:nowrap;font-variant-numeric:tabular-nums;}
-  .lot.saved .lot-v{color:#15803D;}
-  .dots{display:flex;flex-wrap:wrap;gap:4px;}
-  .dot{width:10.5px;height:10.5px;border-radius:50%;background:#D94826;border:1.2px solid #9A2E14;transition:all .32s cubic-bezier(.22,1,.36,1);}
-  .dot.g{background:#16A34A;border-color:#14532D;}
-  .lot.saved .dot{background:#16A34A;border-color:#14532D;transform:scale(1.06);}
-  .lot-foot{margin-top:6px;font-size:11px;color:#5C5B56;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;}
-  .right-col{display:flex;flex-direction:column;gap:7px;}
+  .stage{position:relative;flex:1;width:100%;min-height:290px;background:#FFFFFF;border:1px solid #DDDAD0;border-radius:5px;overflow:hidden;}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;}
+  .tip{position:absolute;pointer-events:none;z-index:10;background:#141413;color:#FFFFFF;padding:7px 10px;border-radius:4px;font-size:12px;line-height:1.35;box-shadow:0 8px 20px rgba(0,0,0,0.28);opacity:0;transition:opacity .12s;max-width:240px;}
+  .tip b{color:#4ADE80;}
 
-  .scale-bar{margin-top:9px;padding:7px 11px;background:#FFFFFF;border-left:3.5px solid #141413;border-radius:3px;font-size:12px;color:#2D2C29;line-height:1.32;}
-  .foot{margin-top:8px;padding-top:6px;border-top:1px solid #E2E0D8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:10.5px;color:#5C5B56;}
+  .bar-note{margin-top:8px;padding:7px 11px;background:#FFFFFF;border-left:3.5px solid #141413;border-radius:3px;font-size:12.5px;color:#2D2C29;line-height:1.34;}
+  .bar-note.veto{border-left-color:#15803D;background:#F0FDF4;}
+  .foot{margin-top:7px;padding-top:6px;border-top:1px solid #DFDDD4;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:10.5px;color:#5C5B56;}
   .foot strong{color:#141413;}
-  @media (max-width:680px){
-    .wrap{padding:12px;}
-    .top{flex-direction:column;align-items:flex-start;}
-    .lots{grid-template-columns:1fr;}
-    .summary{grid-template-columns:repeat(3,1fr);gap:6px;padding:7px;}
-    .sm-i b{font-size:18px;}
-    .dot{width:9.5px;height:9.5px;}
+  @media (max-width:640px){
+    .wrap{padding:10px 12px;}
+    h1{font-size:17px;}
+    .kpis{width:100%;justify-content:space-between;}
+    .kpi{text-align:left;}
+    .kpi b{font-size:18px;}
   }
 </style>
 </head>
@@ -64,100 +51,322 @@
 <div class="wrap">
   <div class="top">
     <div>
-      <div class="brand"><img src="data:image/png;base64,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" alt="Central de Dados O POVO+"><span>Cada ponto = 1 árvore real identificada por satélite</span></div>
-      <h1>As 153 árvores nas 4 áreas de ZPA 1 — e o peso do veto em Cajazeiras</h1>
-      <p class="sub">Clique no botão ao lado para simular o veto anunciado pela Prefeitura em Cajazeiras e ver o que ainda fica sem proteção.</p>
-    </div>
-    <button class="veto-btn" id="vetoBtn" type="button" aria-pressed="false">
-      <span class="sw"></span>
-      <span id="vetoLbl">Simular veto em Cajazeiras</span>
-    </button>
-  </div>
-
-  <div class="summary">
-    <div class="sm-i"><b id="sRisk">153</b><span id="sRiskL">Árvores sem proteção ZPA 1</span></div>
-    <div class="sm-i"><b id="sVeg">14.574 m²</b><span>Cobertura verde atingida</span></div>
-    <div class="sm-i"><b id="sFields">2,0 campos</b><span>Equivalente em área verde</span></div>
-  </div>
-
-  <div class="lots">
-    <div class="lot" id="lotCaj">
-      <div class="lot-h">
-        <div><span class="lot-n">1. Cajazeiras (BR-116 / Santuário)</span> <span class="lot-s">· ZPA 1 → ZOQ 2</span></div>
-        <div class="lot-v" id="vCaj">106 árvores (69,3%)</div>
-      </div>
-      <div class="dots" id="dCaj"></div>
-      <div class="lot-foot">
-        <span>Área verde: <strong>9.608 m²</strong> (39,8% do lote)</span>
-        <span>Área total: <strong>24.169 m²</strong></span>
-      </div>
-    </div>
-
-    <div class="right-col">
-      <div class="lot">
-        <div class="lot-h">
-          <div><span class="lot-n">2. Mondubim (Benjamim Brasil)</span> <span class="lot-s">· ZPA 1 → ZCE 2</span></div>
-          <div class="lot-v">35 árvores (22,9%)</div>
-        </div>
-        <div class="dots" id="dMbb"></div>
-        <div class="lot-foot"><span>Verde: <strong>4.325 m²</strong> (48,7%)</span><span>Total: <strong>8.875 m²</strong></span></div>
-      </div>
-
-      <div class="lot">
-        <div class="lot-h">
-          <div><span class="lot-n">3. Mondubim (Osmani Machado)</span> <span class="lot-s">· ZPA 1 → ZUS 2</span></div>
-          <div class="lot-v">6 árvores (3,9%)</div>
-        </div>
-        <div class="dots" id="dMom"></div>
-        <div class="lot-foot"><span>Verde: <strong>292 m²</strong> (2,6%)</span><span>Total: <strong>11.145 m²</strong></span></div>
-      </div>
-
-      <div class="lot">
-        <div class="lot-h">
-          <div><span class="lot-n">4. Itaperi / Passaré (Silas Munguba)</span> <span class="lot-s">· ZPA 1 → ZCE 2</span></div>
-          <div class="lot-v">6 árvores (3,9%)</div>
-        </div>
-        <div class="dots" id="dIta"></div>
-        <div class="lot-foot"><span>Verde: <strong>349 m²</strong> (17,4%)</span><span>Total: <strong>2.010 m²</strong></span></div>
-      </div>
+      <div class="brand"><img src="data:image/png;base64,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" alt="Central de Dados O POVO+"><span>Visualização interativa · 153 copas reais</span></div>
+      <h1>Cada árvore no mapa do projeto — e o que o veto salva</h1>
+      <p class="sub">Alterne os modos abaixo para ver as 153 árvores voarem entre os 4 terrenos, simular o veto em Cajazeiras e comparar em campos de futebol.</p>
     </div>
   </div>
 
-  <div class="scale-bar">
-    <span id="scaleTxt"><strong>Projeto original (4 terrenos):</strong> 46.199 m² totais (~6,5 campos de futebol), sendo 14.574 m² de vegetação e 153 copas.</span>
+  <div class="controls">
+    <div class="modes" role="tablist">
+      <button class="mbtn on" data-mode="lots">1. Os 4 terrenos (153)</button>
+      <button class="mbtn veto-tab" data-mode="veto">2. Simular veto em Cajazeiras</button>
+      <button class="mbtn" data-mode="fields">3. Escala em campos de futebol</button>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b id="kArv">153</b><span>Sem proteção ZPA 1</span></div>
+      <div class="kpi"><b id="kVeg">14.574 m²</b><span>Área verde atingida</span></div>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="tip" id="tip"></div>
+  </div>
+
+  <div class="bar-note" id="note">
+    <strong>Projeto original aprovado na Câmara:</strong> 153 copas de árvores em <strong>46.199 m²</strong> de ZPA 1 (sendo <strong>14.574 m²</strong> de vegetação efetiva). Passe o mouse sobre qualquer grupo para detalhar.
   </div>
   <div class="foot">
-    <span>Fonte: Mensagem nº 56/2026 (PLC nº 0035/2026) e auditoria por satélite (Detectree2 / DeepForest)</span>
-    <span><strong>Gráfico: Ayuri Reis · Central de Dados O POVO+</strong></span>
+    <span>Fonte: Mensagem nº 56/2026 (PLC nº 0035/2026) e detecção por satélite (Detectree2 / DeepForest)</span>
+    <span><strong>Visualização: Ayuri Reis · Central de Dados O POVO+</strong></span>
   </div>
 </div>
 <script>
-function fillDots(id, n) {
-  var el = document.getElementById(id), html = '';
-  for (var i = 0; i < n; i++) html += '<i class="dot" title="Árvore ' + (i + 1) + ' de ' + n + '"></i>';
-  el.innerHTML = html;
-}
-fillDots('dCaj', 106);
-fillDots('dMbb', 35);
-fillDots('dMom', 6);
-fillDots('dIta', 6);
+var LOTS = [
+  { id: 0, name: 'Cajazeiras', sub: 'BR-116 · ZPA 1 → ZOQ 2', n: 106, veg: 9608, tot: 24169, pct: '39,8%', veto: true },
+  { id: 1, name: 'Mondubim (Benjamim)', sub: 'ZPA 1 → ZCE 2', n: 35, veg: 4325, tot: 8875, pct: '48,7%', veto: false },
+  { id: 2, name: 'Mondubim (Osmani)', sub: 'ZPA 1 → ZUS 2', n: 6, veg: 292, tot: 11145, pct: '2,6%', veto: false },
+  { id: 3, name: 'Itaperi / Passaré', sub: 'Silas Munguba · ZPA 1 → ZCE 2', n: 6, veg: 349, tot: 2010, pct: '17,4%', veto: false }
+];
 
-var vetoOn = false;
-var btn = document.getElementById('vetoBtn');
-btn.addEventListener('click', function () {
-  vetoOn = !vetoOn;
-  btn.classList.toggle('on', vetoOn);
-  btn.setAttribute('aria-pressed', String(vetoOn));
-  document.getElementById('lotCaj').classList.toggle('saved', vetoOn);
-  document.getElementById('vetoLbl').textContent = vetoOn ? 'Veto simulado (voltar ao original)' : 'Simular veto em Cajazeiras';
-  document.getElementById('vCaj').textContent = vetoOn ? '106 árvores protegidas pelo veto' : '106 árvores (69,3%)';
-  document.getElementById('sRisk').textContent = vetoOn ? '47' : '153';
-  document.getElementById('sVeg').textContent = vetoOn ? '4.966 m²' : '14.574 m²';
-  document.getElementById('sFields').textContent = vetoOn ? '0,7 campo' : '2,0 campos';
-  document.getElementById('scaleTxt').innerHTML = vetoOn
-    ? '<strong>Com o veto em Cajazeiras:</strong> 106 árvores voltam à ZPA 1, mas <strong>47 árvores</strong> e <strong>4.966 m² de vegetação</strong> nos outros 3 terrenos continuam fora da proteção ambiental.'
-    : '<strong>Projeto original (4 terrenos):</strong> 46.199 m² totais (~6,5 campos de futebol), sendo 14.574 m² de vegetação e 153 copas.';
+// Create 153 real animated tree particles
+var N = 153;
+var pts = [];
+var idx = 0;
+LOTS.forEach(function (lot) {
+  for (var i = 0; i < lot.n; i++) {
+    pts.push({
+      id: idx++, lot: lot.id, veto: lot.veto,
+      x: 0, y: 0, tx: 0, ty: 0,
+      r: 7 + (i % 3) * 1.1,
+      col: '#C84020', tcol: '#C84020'
+    });
+  }
 });
+
+var cv = document.getElementById('cv');
+var ctx = cv.getContext('2d');
+var stage = document.getElementById('stage');
+var tip = document.getElementById('tip');
+var W = 800, H = 320, dpr = 1;
+var mode = 'lots';
+var hoverLot = -1;
+var boxes = []; // clickable/hoverable lot hitboxes
+
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = stage.clientWidth || 800;
+  H = stage.clientHeight || 320;
+  cv.width = Math.round(W * dpr);
+  cv.height = Math.round(H * dpr);
+  computeTargets(true);
+}
+
+function layoutCluster(list, bx, by, bw, bh, colHex) {
+  var m = list.length;
+  if (!m) return;
+  var aspect = bw / Math.max(24, bh);
+  var cols = Math.max(2, Math.round(Math.sqrt(m * aspect)));
+  var rows = Math.ceil(m / cols);
+  var sx = bw / cols, sy = bh / rows;
+  for (var j = 0; j < m; j++) {
+    var c = j % cols, r = Math.floor(j / cols);
+    list[j].tx = bx + (c + 0.5) * sx;
+    list[j].ty = by + (r + 0.5) * sy;
+    list[j].tcol = colHex;
+  }
+}
+
+function computeTargets(snap) {
+  boxes = [];
+  var pad = 16;
+  var mob = W < 540;
+
+  if (mode === 'lots') {
+    // Proportional 4-column botanical grove layout
+    var widths = [0.49, 0.25, 0.13, 0.13];
+    var gap = 10;
+    var availW = W - pad * 2 - gap * 3;
+    var cx = pad;
+    LOTS.forEach(function (lot, li) {
+      var bw = availW * widths[li];
+      var by = 46, bh = H - 88;
+      boxes.push({ lot: li, x: cx, y: 12, w: bw, h: H - 24, bg: '#FAF9F5', stroke: '#E2E0D8', col: '#C84020' });
+      var list = pts.filter(function (p) { return p.lot === li; });
+      layoutCluster(list, cx + 10, by + 12, bw - 20, bh - 12, li < 2 ? '#C84020' : '#D97706');
+      cx += bw + gap;
+    });
+  } else if (mode === 'veto') {
+    // Dramatic 2-zone split: Protected Sanctuary (106 Cajazeiras) vs Still Unprotected (47 others)
+    var gap = 18;
+    var leftW = (W - pad * 2 - gap) * 0.64;
+    var rightW = (W - pad * 2 - gap) * 0.36;
+    boxes.push({ lot: 0, x: pad, y: 12, w: leftW, h: H - 24, bg: '#F0FDF4', stroke: '#86EFAC', col: '#15803D', label: 'PROTEGIDAS PELO VETO · CAJAZEIRAS (106)', sub: '9.608 m² verdes voltam à ZPA 1' });
+    boxes.push({ lot: -2, x: pad + leftW + gap, y: 12, w: rightW, h: H - 24, bg: '#FEF2F2', stroke: '#FCA5A5', col: '#B91C1C', label: 'SEGUEM SEM ZPA 1 · 3 TERRENOS (47)', sub: '4.966 m² verdes (Mondubim + Itaperi/Passaré)' });
+    var gSaved = pts.filter(function (p) { return p.veto; });
+    var gRisk = pts.filter(function (p) { return !p.veto; });
+    layoutCluster(gSaved, pad + 16, 62, leftW - 32, H - 96, '#15803D');
+    layoutCluster(gRisk, pad + leftW + gap + 16, 62, rightW - 32, H - 96, '#C84020');
+  } else {
+    // Soccer pitch scale: 6.5 total pitches (2.0 green pitches inside) + 153 trees packed inside the 2 green pitches!
+    var gx = pad + 8, gy = 54, gw = W - (pad + 8) * 2, gh = H - 94;
+    var greenW = gw * (14574 / 46199);
+    boxes.push({ lot: -3, x: gx, y: gy, w: gw, h: gh, greenW: greenW });
+    layoutCluster(pts, gx + 10, gy + 12, greenW - 20, gh - 24, '#15803D');
+  }
+
+  if (snap) {
+    for (var i = 0; i < N; i++) { pts[i].x = pts[i].tx; pts[i].y = pts[i].ty; pts[i].col = pts[i].tcol; }
+  }
+}
+
+function drawPitch(x, y, w, h, green) {
+  ctx.fillStyle = green ? '#DCFCE7' : '#ECEAE3';
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = green ? '#16A34A' : '#B8B5AC';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(x + 2, y + 2, w - 4, h - 4);
+  // Center line + circle
+  ctx.beginPath();
+  ctx.moveTo(x + w / 2, y + 2); ctx.lineTo(x + w / 2, y + h - 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x + w / 2, y + h / 2, Math.min(w, h) * 0.16, 0, 6.283);
+  ctx.stroke();
+}
+
+function draw() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  if (mode === 'lots') {
+    boxes.forEach(function (b, idx) {
+      var lot = LOTS[idx];
+      var isH = hoverLot === idx;
+      ctx.fillStyle = isH ? '#FFF8F4' : b.bg;
+      ctx.strokeStyle = isH ? '#141413' : b.stroke;
+      ctx.lineWidth = isH ? 2 : 1;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(b.x, b.y, b.w, b.h, 5) : ctx.rect(b.x, b.y, b.w, b.h);
+      ctx.fill(); ctx.stroke();
+
+      // Header
+      ctx.fillStyle = '#141413';
+      ctx.font = '800 ' + (W < 620 ? '11.5px' : '13.5px') + ' "Roboto Condensed", sans-serif';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillText(lot.name, b.x + 10, b.y + 9);
+
+      ctx.fillStyle = '#C84020';
+      ctx.font = '800 ' + (W < 620 ? '12px' : '15px') + ' "Roboto Condensed", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(lot.n, b.x + b.w - 10, b.y + 8);
+
+      // Footer bar showing % green inside lot
+      var fy = b.y + b.h - 24;
+      ctx.fillStyle = '#5C5B56';
+      ctx.font = '700 11px "Roboto Condensed", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(lot.pct + ' verde', b.x + 10, fy + 4);
+    });
+  } else if (mode === 'veto') {
+    boxes.forEach(function (b) {
+      ctx.fillStyle = b.bg;
+      ctx.strokeStyle = b.stroke;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(b.x, b.y, b.w, b.h, 6) : ctx.rect(b.x, b.y, b.w, b.h);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = b.col;
+      ctx.font = '800 ' + (W < 620 ? '12px' : '14px') + ' "Roboto Condensed", sans-serif';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillText(b.label, b.x + 14, b.y + 12);
+
+      ctx.fillStyle = '#45433E';
+      ctx.font = '600 12px "Roboto Condensed", sans-serif';
+      ctx.fillText(b.sub, b.x + 14, b.y + 30);
+    });
+  } else if (boxes[0]) {
+    var b = boxes[0];
+    // Draw 6.5 soccer pitches side by side!
+    var pCount = 6.5;
+    var pw = b.w / pCount;
+    for (var k = 0; k < 6; k++) {
+      drawPitch(b.x + k * pw + 2, b.y, pw - 4, b.h, k < 2);
+    }
+    // Half pitch (0.5)
+    drawPitch(b.x + 6 * pw + 2, b.y, pw * 0.5 - 2, b.h, false);
+
+    // Top brackets & editorial labels
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#15803D';
+    ctx.font = '800 13.5px "Roboto Condensed", sans-serif';
+    ctx.fillText('2,0 CAMPOS DE ÁREA VERDE (14.574 m² · 153 ÁRVORES)', b.x + 2, 16);
+
+    ctx.fillStyle = '#5C5B56';
+    ctx.textAlign = 'right';
+    ctx.font = '700 13px "Roboto Condensed", sans-serif';
+    ctx.fillText('TOTAL DOS 4 RECORTES DE ZPA 1: 6,5 CAMPOS (46.199 m²)', b.x + b.w, 16);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#3B3A36';
+    ctx.font = '600 12px "Roboto Condensed", sans-serif';
+    ctx.fillText('Referência: 1 campo de futebol oficial = 7.140 m² (105m × 68m). As 153 copas reais estão distribuídas na faixa verde à esquerda.', b.x + 2, b.y + b.h + 10);
+  }
+
+  // Draw all 153 animated botanical tree crowns!
+  var baseR = W < 540 ? 4.8 : (mode === 'fields' ? 5.2 : 6.6);
+  for (var i = 0; i < N; i++) {
+    var p = pts[i];
+    var r = baseR;
+    // Soft canopy shadow
+    ctx.fillStyle = 'rgba(20,20,19,0.16)';
+    ctx.beginPath();
+    ctx.arc(p.x + 1, p.y + 1.5, r, 0, 6.283);
+    ctx.fill();
+    // Main tree crown
+    ctx.fillStyle = p.tcol;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r, 0, 6.283);
+    ctx.fill();
+    // Subtle sunlit highlight dot inside crown
+    ctx.fillStyle = 'rgba(255,255,255,0.28)';
+    ctx.beginPath();
+    ctx.arc(p.x - r * 0.28, p.y - r * 0.28, r * 0.36, 0, 6.283);
+    ctx.fill();
+  }
+}
+
+function loop() {
+  for (var i = 0; i < N; i++) {
+    pts[i].x += (pts[i].tx - pts[i].x) * 0.14;
+    pts[i].y += (pts[i].ty - pts[i].y) * 0.14;
+  }
+  draw();
+  requestAnimationFrame(loop);
+}
+
+// Hover tooltip on lots
+cv.addEventListener('mousemove', function (e) {
+  var rect = cv.getBoundingClientRect();
+  var mx = e.clientX - rect.left, my = e.clientY - rect.top;
+  if (mode !== 'lots') { tip.style.opacity = 0; hoverLot = -1; return; }
+  var found = -1;
+  for (var i = 0; i < boxes.length; i++) {
+    var b = boxes[i];
+    if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h) { found = i; break; }
+  }
+  hoverLot = found;
+  if (found >= 0) {
+    var lot = LOTS[found];
+    tip.innerHTML = '<b>' + lot.name + '</b> (' + lot.sub + ')<br>'
+      + '<strong>' + lot.n + ' árvores</strong> · ' + lot.veg.toLocaleString('pt-BR') + ' m² verdes (' + lot.pct + ')<br>'
+      + 'Área total: ' + lot.tot.toLocaleString('pt-BR') + ' m²'
+      + (lot.veto ? '<br><span style="color:#FBBF24">★ Alvo da promessa de veto</span>' : '');
+    tip.style.left = Math.min(W - 245, Math.max(8, mx + 14)) + 'px';
+    tip.style.top = Math.max(8, my - 46) + 'px';
+    tip.style.opacity = 1;
+  } else {
+    tip.style.opacity = 0;
+  }
+});
+cv.addEventListener('mouseleave', function () { tip.style.opacity = 0; hoverLot = -1; });
+
+// Mode switching
+document.querySelectorAll('.mbtn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.mbtn').forEach(function (b) { b.classList.remove('on'); });
+    btn.classList.add('on');
+    mode = btn.getAttribute('data-mode');
+    computeTargets(false);
+
+    var kArv = document.getElementById('kArv');
+    var kVeg = document.getElementById('kVeg');
+    var note = document.getElementById('note');
+    if (mode === 'veto') {
+      kArv.textContent = '47'; kArv.className = 'ok';
+      kVeg.textContent = '4.966 m²'; kVeg.className = 'ok';
+      note.className = 'bar-note veto';
+      note.innerHTML = '<strong>Com o veto anunciado em Cajazeiras:</strong> 106 árvores (69,3%) e 9.608 m² voltam à ZPA 1, mas <strong>47 árvores</strong> e <strong>4.966 m² verdes</strong> nos outros 3 terrenos continuam desprotegidos.';
+    } else if (mode === 'fields') {
+      kArv.textContent = '153'; kArv.className = '';
+      kVeg.textContent = '2,0 campos'; kVeg.className = '';
+      note.className = 'bar-note';
+      note.innerHTML = '<strong>Dimensão física:</strong> os quatro terrenos retirados da ZPA 1 equivalem a <strong>6,5 campos de futebol</strong> no total (46.199 m²), dos quais <strong>2,0 campos inteiros</strong> (14.574 m²) são vegetação viva.';
+    } else {
+      kArv.textContent = '153'; kArv.className = '';
+      kVeg.textContent = '14.574 m²'; kVeg.className = '';
+      note.className = 'bar-note';
+      note.innerHTML = '<strong>Projeto original aprovado na Câmara:</strong> 153 copas de árvores em <strong>46.199 m²</strong> de ZPA 1 (sendo <strong>14.574 m²</strong> de vegetação efetiva). Passe o mouse sobre qualquer grupo para detalhar.';
+    }
+  });
+});
+
+resize();
+window.addEventListener('resize', resize);
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>
