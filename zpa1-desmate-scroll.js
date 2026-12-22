@@ -159,7 +159,7 @@
         var row = Math.floor(i / 26); // 0..5
         var colInRow = i % 26;
         var baseX = (colInRow + 0.5 + (rand() - 0.5) * 0.65) / 26;
-        var baseY = 0.44 + (row / 5.5) * 0.36 + (rand() - 0.5) * 0.03;
+        var baseY = 0.51 + (row / 5.5) * 0.28 + (rand() - 0.5) * 0.025;
         var scale = 0.72 + (row / 5.5) * 0.48 + (rand() - 0.5) * 0.14;
         var fallOrder = (baseX * 0.78 + (1 - baseY) * 0.22); // concrete wave sweeps left -> right
         var fallDir = rand() > 0.5 ? 1 : -1;
@@ -275,7 +275,7 @@
         sticky.style.backgroundColor = 'rgb(' + bgR + ',' + bgG + ',' + bgB + ')';
 
         // Ground plane: lush green soil vs advancing concrete slab
-        var groundY = H * 0.40;
+        var groundY = H * 0.45;
         ctx.fillStyle = '#D6E8D8';
         ctx.fillRect(0, groundY, W, H - groundY);
 
@@ -325,9 +325,11 @@
           drawTree(tx, ty, tr.s * (W < 768 ? 0.68 : 1.0), localFall, relight, tr.tone, tr.dir, tr.kind);
         }
 
-        // Update live counters & editorial caption
+        // Update live counters & editorial caption (exact 9.608 m² for Cajazeiras veto!)
         if (elBar) elBar.style.width = (p * 100).toFixed(1) + '%';
-        var greenArea = Math.round((standingCount / 153) * 14574);
+        var greenArea = vetoP > 0.05
+          ? Math.round(lerp(Math.round((standingCount / 153) * 14574), 9608, vetoP))
+          : Math.round((standingCount / 153) * 14574);
         if (elTrees) {
           elTrees.textContent = standingCount;
           elTrees.className = standingCount < 110 ? 'warn' : '';
