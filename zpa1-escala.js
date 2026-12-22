@@ -37,7 +37,7 @@
       '.ope-root{position:relative;width:100%;margin:24px 0;background:#FFFFFF;color:#141413;font-family:"Roboto Condensed",Arial,sans-serif;box-sizing:border-box;overflow-x:clip;}',
       '.ope-root *{box-sizing:border-box;font-family:"Roboto Condensed",Arial,sans-serif;}',
       '[data-opovo-zpa1-escala] div{width:auto;}',
-      '.ope-track{position:relative;width:100%;height:260vh;min-height:1650px;background:#FFFFFF;}',
+      '.ope-track{position:relative;width:100%;height:330vh;min-height:2050px;background:#FFFFFF;}',
       '.ope-sticky{position:sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#FFFFFF;border-top:1px solid #E5E2D9;border-bottom:1px solid #E5E2D9;}',
       '.ope-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}',
 
@@ -134,15 +134,26 @@
 
       function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
 
-      function drawPitch(px, py, pw, ph, alpha, showLabel) {
-        if (alpha <= 0.02) return;
+      function drawCleanPitch(px, py, pw, ph, isGreen, fillFrac) {
+        // fillFrac (0..1) allows drawing 0.5 pitch cleanly!
+        var fw = pw * fillFrac;
         ctx.save();
-        ctx.globalAlpha = alpha;
-        // Bold stadium-green pitch with crisp white markings so it is IMPOSSIBLE to miss!
-        ctx.fillStyle = 'rgba(21, 128, 61, 0.84)';
+        ctx.beginPath();
+        ctx.rect(px, py, fw, ph);
+        ctx.clip();
+
+        ctx.fillStyle = isGreen ? '#16A34A' : '#E5E2D9';
         ctx.fillRect(px, py, pw, ph);
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 2;
+
+        // Subtle mowed grass stripes on green pitches
+        if (isGreen) {
+          ctx.fillStyle = 'rgba(255,255,255,0.08)';
+          var stripeW = pw / 8;
+          for (var s = 0; s < 8; s += 2) ctx.fillRect(px + s * stripeW, py, stripeW, ph);
+        }
+
+        ctx.strokeStyle = isGreen ? 'rgba(255,255,255,0.92)' : '#B8B4A9';
+        ctx.lineWidth = 1.8;
         ctx.strokeRect(px + 2, py + 2, pw - 4, ph - 4);
         // Center line & circle
         ctx.beginPath();
@@ -155,21 +166,18 @@
         var bw = pw * 0.16, bh = ph * 0.56;
         ctx.strokeRect(px + 2, py + (ph - bh) / 2, bw, bh);
         ctx.strokeRect(px + pw - bw - 2, py + (ph - bh) / 2, bw, bh);
-
-        if (showLabel) {
-          var lbl = '3 campos de futebol oficiais (cada um = 105m × 68m = 7.140 m²)';
-          ctx.font = '800 12.5px "Roboto Condensed", sans-serif';
-          var tw = ctx.measureText(lbl).width + 14;
-          var lx = px + pw / 2;
-          var ly = py - 24;
-          ctx.fillStyle = 'rgba(255,255,255,0.95)';
-          ctx.fillRect(lx - tw / 2, ly - 13, tw, 18);
-          ctx.fillStyle = '#15803D';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'alphabetic';
-          ctx.fillText(lbl, lx, ly);
-        }
         ctx.restore();
+
+        // Crisp outer frame for half-pitch cut edge
+        if (fillFrac < 0.99) {
+          ctx.strokeStyle = '#9E9B90';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(px + fw, py); ctx.lineTo(px + fw, py + ph);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
       }
 
       function draw(p) {
@@ -197,91 +205,143 @@
         var labelBandH = 48; // 3 lines of labels below each polygon
         var usableH = Math.max(96, botSafe - topY - labelBandH);
 
-        // Compute true 1:1 meters-to-pixels scale guaranteed to fit strictly inside [topY .. botSafe - labelBandH]!
-        var totalMetersW = 0, maxMetersH = 0;
-        SHAPES.forEach(function (s) { totalMetersW += s.w_m; if (s.h_m > maxMetersH) maxMetersH = s.h_m; });
-        var gapPx = mob ? 14 : 34;
-        var ppm = Math.min((usableW - gapPx * 3) / totalMetersW, usableH / Math.max(maxMetersH, 105));
+        // 3 clean, dedicated stages:
+        // Stage 1 (0.00 -> 0.30): 4 real polygons in true 1:1 scale
+        // Stage 2 (0.34 -> 0.68): DEDICATED clean scene for the 6.5 soccer pitches (2.0 green + 4.5 gray)!
+        // Stage 3 (0.72 -> 1.00): 4 real polygons return with Cajazeiras veto highlighted
+        var pitchSceneAlpha = clamp01((p - 0.30) / 0.08) * (1 - clamp01((p - 0.68) / 0.08));
+        var polySceneAlpha = 1 - pitchSceneAlpha;
+        var vetoP = clamp01((p - 0.72) / 0.12);
 
-        var pitchAlpha = clamp01((p - 0.30) / 0.14) * (1 - clamp01((p - 0.72) / 0.12));
-        var vetoP = clamp01((p - 0.72) / 0.16);
+        // === DRAW STAGE 1 & 3: THE 4 REAL POLYGONS (CLEAN, ZERO PITCH CLUTTER!) ===
+        if (polySceneAlpha > 0.02) {
+          ctx.save();
+          ctx.globalAlpha = polySceneAlpha;
+          var totalMetersW = 0, maxMetersH = 0;
+          SHAPES.forEach(function (s) { totalMetersW += s.w_m; if (s.h_m > maxMetersH) maxMetersH = s.h_m; });
+          var gapPx = mob ? 14 : 34;
+          var ppm = Math.min((usableW - gapPx * 3) / totalMetersW, usableH / Math.max(maxMetersH, 105));
+          var drawnW = totalMetersW * ppm + gapPx * 3;
+          var curX = (W - drawnW) / 2;
+          var midY = topY + usableH * 0.5;
 
-        var drawnW = totalMetersW * ppm + gapPx * 3;
-        var startX = (W - drawnW) / 2;
-        var curX = startX;
-        var midY = topY + usableH * 0.5;
+          SHAPES.forEach(function (s, idx) {
+            var sw = s.w_m * ppm;
+            var sh = s.h_m * ppm;
+            var ox = curX;
+            var oy = midY - sh / 2;
 
-        // Draw each of the 4 real polygons + their exact real tree crowns!
-        SHAPES.forEach(function (s, idx) {
-          var sw = s.w_m * ppm;
-          var sh = s.h_m * ppm;
-          var ox = curX;
-          var oy = midY - sh / 2;
+            var isSaved = s.veto && vetoP > 0.35;
+            var fillCol = isSaved
+              ? 'rgba(21, 128, 61, 0.22)'
+              : (s.pct >= 30 ? 'rgba(22, 163, 74, 0.14)' : 'rgba(200, 64, 32, 0.12)');
+            var strokeCol = isSaved ? '#15803D' : (vetoP > 0.35 ? '#C84020' : '#141413');
 
-          var isSaved = s.veto && vetoP > 0.35;
-          var fillCol = isSaved
-            ? 'rgba(21, 128, 61, 0.22)'
-            : (s.pct >= 30 ? 'rgba(22, 163, 74, 0.14)' : 'rgba(200, 64, 32, 0.12)');
-          var strokeCol = isSaved ? '#15803D' : (vetoP > 0.35 ? '#C84020' : '#141413');
+            ctx.fillStyle = fillCol;
+            ctx.strokeStyle = strokeCol;
+            ctx.lineWidth = isSaved ? 2.6 : 2;
+            s.rings.forEach(function (ring) {
+              ctx.beginPath();
+              for (var k = 0; k < ring.length; k++) {
+                var rx = ox + ring[k][0] * ppm;
+                var ry = oy + ring[k][1] * ppm;
+                if (k === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
+              }
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+            });
 
-          ctx.fillStyle = fillCol;
-          ctx.strokeStyle = strokeCol;
-          ctx.lineWidth = isSaved ? 2.6 : 2;
-          s.rings.forEach(function (ring) {
-            ctx.beginPath();
-            for (var k = 0; k < ring.length; k++) {
-              var rx = ox + ring[k][0] * ppm;
-              var ry = oy + ring[k][1] * ppm;
-              if (k === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
+            ctx.fillStyle = isSaved ? '#15803D' : (vetoP > 0.35 ? '#C84020' : '#15803D');
+            s.crowns.forEach(function (c) {
+              var cx = ox + c[0] * ppm;
+              var cy = oy + c[1] * ppm;
+              var cr = Math.max(2.2, c[2] * ppm);
+              ctx.beginPath();
+              ctx.arc(cx, cy, cr, 0, 6.283);
+              ctx.fill();
+            });
+
+            var lx = ox + sw / 2;
+            var ly = midY + sh / 2 + 12;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillStyle = '#141413';
+            ctx.font = '800 ' + (mob ? '11px' : '13.5px') + ' "Roboto Condensed", sans-serif';
+            ctx.fillText(mob && idx === 1 ? 'Mondubim (BB)' : mob && idx === 2 ? 'Mondubim (OM)' : mob && idx === 3 ? 'Itaperi' : s.name, lx, ly);
+
+            ctx.fillStyle = isSaved ? '#15803D' : '#C84020';
+            ctx.font = '800 ' + (mob ? '10.5px' : '12.5px') + ' "Roboto Condensed", sans-serif';
+            ctx.fillText(s.arv + ' árvores · ' + String(s.pct).replace('.', ',') + '% verde', lx, ly + 15);
+
+            ctx.fillStyle = '#6B6860';
+            ctx.font = '600 ' + (mob ? '10px' : '11.5px') + ' "Roboto Condensed", sans-serif';
+            ctx.fillText(s.m2.toLocaleString('pt-BR') + ' m²' + (isSaved ? ' · Veto anunciado' : ''), lx, ly + 29);
+
+            curX += sw + gapPx;
+          });
+          ctx.restore();
+        }
+
+        // === DRAW STAGE 2: DEDICATED CLEAN SCENE FOR THE 6,5 SOCCER PITCHES ===
+        if (pitchSceneAlpha > 0.02) {
+          ctx.save();
+          ctx.globalAlpha = pitchSceneAlpha;
+          // Reveal pitches progressively from left to right as user scrolls through Stage 2!
+          var revealP = clamp01((p - 0.34) / 0.24);
+          var colsP = mob ? 3 : 4;
+          var rowsP = mob ? 3 : 2;
+          var pGapX = mob ? 10 : 18;
+          var pGapY = mob ? 12 : 16;
+          var maxGridW = Math.min(usableW, 980);
+          var cellW = (maxGridW - pGapX * (colsP - 1)) / colsP;
+          var cellH = Math.min(cellW * (68 / 105), (usableH - 36 - pGapY * (rowsP - 1)) / rowsP);
+          cellW = cellH * (105 / 68);
+          var gridW = cellW * colsP + pGapX * (colsP - 1);
+          var gridH = cellH * rowsP + pGapY * (rowsP - 1);
+          var gx0 = (W - gridW) / 2;
+          var gy0 = topY + (usableH - gridH) / 2 + 12;
+
+          // Clean bracket header above the pitches
+          ctx.textBaseline = 'bottom';
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#15803D';
+          ctx.font = '800 ' + (mob ? '12px' : '14px') + ' "Roboto Condensed", sans-serif';
+          ctx.fillText('2,0 campos de área verde (14.574 m² · 153 árvores)', gx0, gy0 - 10);
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#5C5B56';
+          ctx.font = '700 ' + (mob ? '11.5px' : '13.5px') + ' "Roboto Condensed", sans-serif';
+          ctx.fillText('+ 4,5 campos já ocupados (31.625 m²) = 6,5 campos no total', gx0 + gridW, gy0 - 10);
+
+          // Draw 6 full pitches + 0.5 pitch = 6.5 pitches total!
+          var totalSlots = [1, 1, 1, 1, 1, 1, 0.5];
+          for (var k = 0; k < totalSlots.length; k++) {
+            var slotVis = clamp01((revealP * 7 - k * 0.75) / 1.2);
+            if (slotVis <= 0.02) continue;
+            var r = Math.floor(k / colsP);
+            var c = k % colsP;
+            var px = gx0 + c * (cellW + pGapX);
+            var py = gy0 + r * (cellH + pGapY);
+            ctx.save();
+            ctx.globalAlpha = pitchSceneAlpha * slotVis;
+            drawCleanPitch(px, py, cellW, cellH, k < 2, totalSlots[k]);
+
+            // Label inside/below each group
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = '800 ' + (mob ? '11px' : '12.5px') + ' "Roboto Condensed", sans-serif';
+            ctx.fillStyle = k < 2 ? '#FFFFFF' : '#5C5B56';
+            if (k < 2) {
+              ctx.fillText('ÁREA VERDE #' + (k + 1), px + cellW / 2, py + cellH / 2);
+            } else if (k < 6) {
+              ctx.fillText('ÁREA OCUPADA #' + (k - 1), px + cellW / 2, py + cellH / 2);
+            } else {
+              ctx.fillText('+0,5', px + (cellW * 0.5) / 2, py + cellH / 2);
             }
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-          });
-
-          var crownCol = isSaved ? '#15803D' : (vetoP > 0.35 ? '#C84020' : '#15803D');
-          ctx.fillStyle = crownCol;
-          ctx.globalAlpha = 1 - pitchAlpha * 0.55;
-          s.crowns.forEach(function (c) {
-            var cx = ox + c[0] * ppm;
-            var cy = oy + c[1] * ppm;
-            var cr = Math.max(2.2, c[2] * ppm);
-            ctx.beginPath();
-            ctx.arc(cx, cy, cr, 0, 6.283);
-            ctx.fill();
-          });
-          ctx.globalAlpha = 1;
-
-          // Labels cleanly anchored below each real polygon (guaranteed above bottom caption!)
-          var lx = ox + sw / 2;
-          var ly = midY + sh / 2 + 12;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'top';
-          ctx.fillStyle = '#141413';
-          ctx.font = '800 ' + (mob ? '11px' : '13.5px') + ' "Roboto Condensed", sans-serif';
-          ctx.fillText(mob && idx === 1 ? 'Mondubim (BB)' : mob && idx === 2 ? 'Mondubim (OM)' : mob && idx === 3 ? 'Itaperi' : s.name, lx, ly);
-
-          ctx.fillStyle = isSaved ? '#15803D' : '#C84020';
-          ctx.font = '800 ' + (mob ? '10.5px' : '12.5px') + ' "Roboto Condensed", sans-serif';
-          ctx.fillText(s.arv + ' árvores · ' + String(s.pct).replace('.', ',') + '% verde', lx, ly + 15);
-
-          ctx.fillStyle = '#6B6860';
-          ctx.font = '600 ' + (mob ? '10px' : '11.5px') + ' "Roboto Condensed", sans-serif';
-          ctx.fillText(s.m2.toLocaleString('pt-BR') + ' m²' + (isSaved ? ' · Veto anunciado' : ''), lx, ly + 29);
-
-          curX += sw + gapPx;
-        });
-
-        // Draw 3 bold stadium-green official soccer pitches ON TOP of Cajazeiras during Phase 2!
-        if (pitchAlpha > 0.02) {
-          var pw = 105 * ppm, ph = 68 * ppm;
-          var pGap = 6;
-          var total3W = pw * 3 + pGap * 2;
-          var pStartX = startX + (SHAPES[0].w_m * ppm - total3W) / 2;
-          var pY = midY - ph / 2;
-          for (var f = 0; f < 3; f++) {
-            drawPitch(pStartX + f * (pw + pGap), pY, pw, ph, pitchAlpha, f === 1);
+            ctx.restore();
           }
+          ctx.restore();
         }
 
         // Update top-right scale pill & bottom editorial caption
@@ -291,12 +351,12 @@
           elCap.className = 'ope-cap';
           elCapT.textContent = 'A diferença física entre os quatro terrenos';
           elCapP.innerHTML = 'Na mesma escala, <strong>Cajazeiras (24.169 m²)</strong> é doze vezes maior que o trecho do <strong>Itaperi/Passaré (2.010 m²)</strong> e concentra quase 70% de todas as árvores.';
-        } else if (p < 0.72) {
+        } else if (p < 0.70) {
           elMet.textContent = '6,5 campos';
-          elMetS.textContent = '46.199 m² (2,0 campos verdes)';
+          elMetS.textContent = '2,0 campos verdes + 4,5 ocupados';
           elCap.className = 'ope-cap green';
-          elCapT.textContent = 'Comparado a campos de futebol oficiais';
-          elCapP.innerHTML = 'Cada retângulo verde tem o tamanho real de um campo oficial (<strong>105m × 68m = 7.140 m²</strong>). Só Cajazeiras equivale a mais de <strong>3 campos inteiros</strong>; os quatro terrenos somam <strong>6,5 campos</strong>.';
+          elCapT.textContent = 'Equivalente a 6,5 campos de futebol oficiais';
+          elCapP.innerHTML = 'Cada campo oficial tem <strong>7.140 m²</strong> (105m × 68m). Os quatro terrenos de ZPA 1 somam <strong>6,5 campos</strong>, sendo <strong>2,0 campos inteiros</strong> cobertos por vegetação viva.';
         } else {
           elMet.textContent = '47 árvores';
           elMetS.textContent = 'Seguem sem ZPA 1 após o veto';
