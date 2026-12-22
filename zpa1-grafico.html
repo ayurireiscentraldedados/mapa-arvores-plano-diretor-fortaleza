@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Distribuição das 153 copas de árvores — PLC nº 0035/2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Roboto Condensed',Arial,sans-serif;}
+  html,body{background:#FFFFFF;color:#141413;}
+  .wrap{max-width:780px;margin:0 auto;padding:20px 22px 18px;border:1px solid #E2E0D8;border-top:4px solid #141413;border-radius:6px;background:#FAF9F6;}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+  .brand{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+  .brand img{height:13px;width:auto;display:block;}
+  .brand span{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#15803D;border-left:1px solid #D5D2C8;padding-left:8px;}
+  h1{font-size:22px;font-weight:800;line-height:1.1;color:#141413;}
+  .sub{font-size:14px;color:#5C5B56;margin-top:4px;line-height:1.35;}
+  .tabs{display:inline-flex;background:#ECEAE3;padding:3px;border-radius:4px;gap:3px;margin:12px 0 18px;flex-wrap:wrap;}
+  .tab{border:0;background:transparent;padding:6px 12px;font-size:12.5px;font-weight:700;color:#45433E;border-radius:3px;cursor:pointer;transition:all .15s;}
+  .tab.on{background:#141413;color:#FFFFFF;}
+  .rows{display:flex;flex-direction:column;gap:14px;}
+  .row-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:5px;}
+  .r-name{font-size:15.5px;font-weight:800;color:#141413;}
+  .r-meta{font-size:12px;font-weight:600;color:#5C5B56;margin-left:6px;}
+  .r-val{font-size:16px;font-weight:800;color:#141413;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .r-val small{font-size:12px;font-weight:600;color:#5C5B56;margin-left:4px;}
+  .track{width:100%;height:26px;background:#EAE7DF;border-radius:3px;overflow:hidden;position:relative;}
+  .fill{height:100%;background:#16A34A;transition:width .45s cubic-bezier(.22,1,.36,1);display:flex;align-items:center;padding-left:8px;color:#FFFFFF;font-size:12px;font-weight:800;white-space:nowrap;}
+  .fill.alt{background:#D94826;}
+  .veto-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;background:#FEF3C7;color:#92400E;font-size:10.5px;font-weight:800;text-transform:uppercase;vertical-align:1px;}
+  .note{margin-top:16px;padding:10px 12px;background:#FFFFFF;border-left:3px solid #16A34A;border-radius:3px;font-size:13px;line-height:1.4;color:#2D2C29;}
+  .foot{margin-top:12px;padding-top:10px;border-top:1px solid #E2E0D8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11.5px;color:#5C5B56;}
+  .foot strong{color:#141413;}
+  @media (max-width:520px){.wrap{padding:14px;}h1{font-size:18px;}.r-name{font-size:14px;}.r-meta{display:block;margin-left:0;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALIAAAAQCAYAAACyXiWNAAAJL0lEQVR4nO1ZaUxUSxY+1x0GF3YQ4SmLIgqKCgKyyIg4okSjGTOKMi4kLgSMaDQmjtuQzIQfmqgYEyVRxDiKEdBA1MENJSYKiEpcEBRlFUEFF0SUmnznverpbhu6G5nJM+kvKfreqlN1T52tTh2Ub9++kQkm/OzoIx9evnwplixZImxsbISdnZ2Ii4sTr169EhgrLS0VLi4uPKbe9u3bJ+RYYGCgaGxs1KCfN28er4Ff7blooAFtfHy8Rr+bm5tITU0VHR0dGsyeOXOGxxcvXiw+f/6s6v/w4QPhG3K97jZ88eJFjW8FBASI8+fPCyF+ndbdXo1dS6KqqkqMGzdOeHh4iPLycqHNt5zv6OgoNmzYoJK7RGFhoQgODmYaZ2dnkZKSItra2lTjb9++paSkJNYbaKKjo0VFRUWXcsD60K+kh96hf108oXl6eor09HShHvS640nqacWKFeLr16/cV19fL3x9fTV0pG9fxqAf/rx580asWrWK7t69SwEBAfTx40fKzs4mKOTQoUMqYmtra4qMjKT+/fvzu5eXl2rs6dOndO7cOYqLi9P8QL9+NHPmTHJzc4Oz0LVr18jFxYWmT59OgwYNIisrKxUt+oYNGwYDoR07dhAUu2DBAgVjEMilS5eY7v79+9TQ0CBGjhzJYz0BeJg0aRJ/C3tPS0uDASiG7NXYtUpKSmA8Kt5Hjx6tMV9RFJo9ezZVV1fT8ePH6cWLF3T06FEaMmQI6EVsbCy9f/+ewsPD6cGDB5SSkkItLS0iOTlZgXFt2bJFnD17ljw9PVl+t27dorVr19KpU6eElZWVhoxgqPHx8awHb29v7oNcoZusrCxhZmamqPM0YMAA3ldSUhJZWFiwPvTxNGXKFLK3t0dQoNevX8NBFeypvr6epk6dSu7u7nrXwPeZj3+vFPTuCQn/vxH98qeu9Q1B5ObmCktLSxizaG9v580uXLhQODk5ieLiYm54njt3rmhpaeE5sskxzPf39xfwvK7o8/LymG7NmjXs3bLhHf0YxzsUoE1XU1MjfHx8uB8NNHIM38C3JL/qa2s3bR60ee1ur8auhT444Lp161R8x8bGsox18Y3+hIQEpoNOQLN582Z+z8jI4HfIF3JGlKysrBS1tbXC29tbeHl5ierqaiF1Z2trKxDxtHm+cuUKjFvExMTwqQb+Nm3apJKpLlnm5OTwOKI46PXxhEC4aNEiDR7279/Pc3bv3m3QviS/nRf+Kjr/FSC+PftVHl01Ti3Ky8vZqMePH88R1MzMjGxtbenTp0+qSKIP8CAZlXsLMhoC9+7d44i1cuVKsrS05Cgij60fgbOzM7dnz55Ra2ur6O21cHLcvHmTpk2bxq2oqIhgfLrmQ/a+vr78/OjRIw4oDx8+JHNzcxo7diz329raKj4+PtTY2MiR29zcXEH0g57y8/N5jdOnTysNDQ1KQEDAdxEMcsRJi6gJ+UJvISEhPFZcXKx3j4bwhJM2MDCQ9YPTCL937tzhbwUHBxu0Ro9zZG2kpqYqTU1NyqxZs1TCePz4MW3dulUgH4NnwXslIAwcbWlpacxMT3D48GEYqkhISKA+ffrQ/PnzuR+Cv3r1KisJxz2OeQgGxxb9IAYOHKjY2NhwdFTnu7u9GrMWFFZTU0P+/v40Y8YMPl5hpF3BwcGBfysqKnSOwxggB8gEERXpx7Zt29i5cfy7urqKAwcOGJVryoDR2tqq6sP8PXv2IFUUSFMAGKc88rvjCcB+0Qc9NTU14W5AI0aM+C6t6moNpeifQjn7R0FvHxF9+0JK0T9IyZktqPqKMMqQdaG5uZlOnjxJ6enphJysra1NtaijoyPnx1BATk4O9QTI2xDR4cEHDx6ksLAwRebwiGrIsxGxYMiIzogu/yt0t1djgCgJIBJNmDCBFZabm8sK6y2EhIQoRUVFCu4VMIadO3ciR+7xxQkAf3l5eXxXQp68a9cuiomJMfhO4uHhwfqCAeNegBzcz8+PI69BC3R8JOVLKymdHaSQIKXjI9GXVqLOL/TDhoyjsaqqiiN1aWmp4uDgoMHUnDlzaMyYMTjaOC0xFidOnEDuxEKEJ0uUlZWxQHAkJScnc5QDEKV/1CDa29tFU1MTDR06lOzs7AzeqyFrNTc3i4KCAurbty9lZGRwwzPSi65Ok4aGBv51d3fX+Q3sF44Oh8ARLjF48GDk10pJSQlSCnaW27dvGyQcWR1CdJfAsQ8nxP4rKyuV+Ph4RT3V08cTLpm4AMOA4QxwKpymcDRD1hCBf1c6/1KkCKdQEn0HUmdgMok/FypdXfjYkGW4R46LBdFWr17NZZH8/HyDLQXehqj8I8YVHR3NhoBoIEtCiMZYs7a2lm/1hYWFJPsRrXv8MSKO7Giurq5QpNKba0GelZWVrKCsrCxueMappSu9wBgqRwByRwsLCxo1ahQHBUkPB0CEQ3UCp2BZWRmqNyIiIkK8e/eO+52cnDSOeXXI6gucCQYMuhs3bnAfUkN9MIQnAAYZFhbGBpyZmcmpD3JgY9Zg9PuDQbJn95g8eTJvAkepNB4YC44HbFzmezJvlJ4ZFRVFyAm1o/KRI0eYtifw8PBQQkNDUY/lqAyjRuRFhEDaMXHiRAUKQo0SEQPRGvyr53VwQLwjIixdulSncaJEhfwPpSVUC+CAELCErr1GREQYtdbly5fZOLdv306JiYk899ixY2Ljxo104cKF7/hG1QFlqNDQUAoKCmL6ZcuWcWqzfv16/PI4ov7y5cvhMAqMMSgoSODyi2oDdIZojMs6jnZt+Pv7K6j5I1BERkaynLAm5qFMagj08STpZBkOF1HY0fDhwxVj1zAYsnzx/PlzLhvJMlFUVJR48uSJRllJjsm2d+9eValNvVSGOirGe1p+y8zM5HeUka5fvy7s7e1FeHi4QN4q5+ACJss5smSkzZ/2d9R5kM3Pz09kZ2dzWUnfXo1ZC/+kQJTULoPhGX3YD4KGOt/4B0ViYqKoq6vT+FZBQQH/w0nSwMFwMZPjdXV1/M8Ha2trpgEt5nRVqtKmV9e1oaVMfTyhyTKcetnN2DUMbVxQN8GEnx1GXfZMMOH3Ch1XSLW7U+9ViEww4f9hyL9ZLFcbxG+/av0mmPA7Rz+V4YrO/zaSzyZDNoF+CvwHH7qiyWXQvLsAAAAASUVORK5CYII=" alt="Central de Dados O POVO+"><span>PLC nº 0035/2026 · 4 áreas de ZPA 1</span></div>
+      <h1>Distribuição das 153 copas de árvores por terreno</h1>
+      <p class="sub">Comparação entre árvores identificadas por satélite, área verde e área total nos quatro trechos que perderiam proteção ambiental.</p>
+    </div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-m="arv">Copas de árvores (153)</button>
+    <button class="tab" data-m="veg_m2">Cobertura verde (14.574 m²)</button>
+    <button class="tab" data-m="m2">Área total do terreno (46.199 m²)</button>
+  </div>
+  <div class="rows" id="rows"></div>
+  <div class="note"><strong>Destaque:</strong> sozinha, a poligonal de <strong>Cajazeiras</strong> concentra <strong>69,3% das árvores (106 de 153)</strong> e <strong>65,9% da vegetação</strong> das quatro ZPAs 1. Após a aprovação na Câmara, a Prefeitura anunciou que vetará a alteração neste trecho.</div>
+  <div class="foot">
+    <span>Fonte: Mensagem nº 56/2026 (PLC nº 0035/2026) e detecção por satélite (Detectree2 / DeepForest)</span>
+    <span><strong>Gráfico: Ayuri Reis · Central de Dados O POVO+</strong></span>
+  </div>
+</div>
+<script>
+var DATA = [
+  { name: 'Cajazeiras (BR-116 / Santuário)', trans: 'ZPA 1 → ZOQ 2', veto: true, arv: 106, veg_m2: 9608, m2: 24169, pct: 39.8, cls: '' },
+  { name: 'Mondubim (Av. Benjamim Brasil)', trans: 'ZPA 1 → ZCE 2', veto: false, arv: 35, veg_m2: 4325, m2: 8875, pct: 48.7, cls: '' },
+  { name: 'Mondubim (Açude Osmani Machado)', trans: 'ZPA 1 → ZUS 2', veto: false, arv: 6, veg_m2: 292, m2: 11145, pct: 2.6, cls: 'alt' },
+  { name: 'Itaperi / Passaré (Av. Silas Munguba)', trans: 'ZPA 1 → ZCE 2', veto: false, arv: 6, veg_m2: 349, m2: 2010, pct: 17.4, cls: 'alt' }
+];
+var TOTALS = { arv: 153, veg_m2: 14574, m2: 46199 };
+var UNITS = { arv: 'árvores', veg_m2: 'm² verdes', m2: 'm² totais' };
+
+function render(metric) {
+  var maxV = Math.max.apply(null, DATA.map(function (d) { return d[metric]; }));
+  var html = DATA.map(function (d) {
+    var val = d[metric];
+    var w = Math.max(3, (val / maxV) * 100);
+    var share = ((val / TOTALS[metric]) * 100).toFixed(1).replace('.', ',') + '% do total';
+    var badge = d.veto ? '<span class="veto-tag">Alvo de veto</span>' : '';
+    var extra = metric === 'veg_m2' ? ' (' + String(d.pct).replace('.', ',') + '% do lote)' : '';
+    return '<div>'
+      + '<div class="row-top">'
+      + '  <div><span class="r-name">' + d.name + '</span>' + badge + '<span class="r-meta">' + d.trans + '</span></div>'
+      + '  <div class="r-val">' + val.toLocaleString('pt-BR') + ' ' + UNITS[metric] + '<small>' + share + extra + '</small></div>'
+      + '</div>'
+      + '<div class="track"><div class="fill ' + d.cls + '" style="width:' + w.toFixed(1) + '%"></div></div>'
+      + '</div>';
+  }).join('');
+  document.getElementById('rows').innerHTML = html;
+}
+
+document.querySelectorAll('.tab').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.tab').forEach(function (b) { b.classList.remove('on'); });
+    btn.classList.add('on');
+    render(btn.getAttribute('data-m'));
+  });
+});
+render('arv');
+</script>
+</body>
+</html>
