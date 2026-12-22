@@ -47,18 +47,18 @@
       '.opz-svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;}',
       '.opz-vig{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(9,13,10,0.45) 0%,rgba(9,13,10,0.05) 35%,rgba(9,13,10,0.12) 65%,rgba(9,13,10,0.82) 100%);pointer-events:none;}',
       '.opz-hud{position:absolute;top:82px;left:28px;right:28px;width:auto!important;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none;}',
-      '.opz-pill{width:auto!important;background:#141413;border:1px solid rgba(255,255,255,0.24);border-radius:3px;padding:6px 12px;color:#FFFFFF;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;}',
-      '.opz-pill b{color:#4ADE80;margin-right:8px;}',
+      '.opz-pill{width:auto!important;background:#141413;border:1px solid rgba(255,255,255,0.2);border-radius:3px;padding:6px 12px;color:#FFFFFF;font-size:13px;font-weight:700;}',
+      '.opz-pill b{color:#4ADE80;margin-right:7px;}',
       '.opz-track.alt .opz-pill b{color:#FB923C;}',
-      '.opz-cnt{width:auto!important;background:#141413;border:1px solid rgba(255,255,255,0.24);border-radius:3px;padding:6px 14px;color:#FFFFFF;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.04em;}',
-      '.opz-cnt em{font-style:normal;color:#4ADE80;font-size:17px;margin-right:5px;}',
+      '.opz-cnt{width:auto!important;background:#141413;border:1px solid rgba(255,255,255,0.2);border-radius:3px;padding:6px 13px;color:#FFFFFF;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;}',
+      '.opz-cnt em{font-style:normal;color:#4ADE80;font-size:17px;font-weight:800;margin-right:5px;}',
       '.opz-track.alt .opz-cnt em{color:#FB923C;}',
 
-      /* DOCUMENTARY LOWER-LEFT CAPTION (SEAMLESS EDITORIAL, ZERO HEAVY CARD CHROME!) */
-      '.opz-doc{position:absolute;bottom:28px;left:32px;z-index:4;width:100%;max-width:440px;background:rgba(255,255,255,0.96);color:#141413;border-left:5px solid #15803D;padding:16px 18px 14px;}',
+      /* DOCUMENTARY LOWER-LEFT CAPTION (HUMAN JOURNALISM, NO SOFTWARE LABELS!) */
+      '.opz-doc{position:absolute;bottom:28px;left:32px;z-index:4;width:100%;max-width:430px;background:rgba(255,255,255,0.96);color:#141413;border-left:5px solid #15803D;padding:15px 18px 13px;}',
       '.opz-track.alt .opz-doc{border-left-color:#C84020;}',
-      '.opz-phase{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#15803D;margin-bottom:5px;}',
-      '.opz-track.alt .opz-phase{color:#B5391B;}',
+      '.opz-phase{font-size:12px;font-weight:700;color:#15803D;margin-bottom:4px;}',
+      '.opz-track.alt .opz-phase{color:#C84020;}',
       '.opz-h{font-size:22px;font-weight:800;line-height:1.08;color:#141413;margin-bottom:6px;}',
       '.opz-p{font-size:14.5px;line-height:1.42;color:#2D2C29;margin-bottom:10px;}',
       '.opz-p strong{color:#141413;font-weight:800;}',
@@ -79,40 +79,40 @@
 
   var SCENES = [
     {
-      key: 'cajazeiras', cls: '', num: 'PARTE 1 · 01/04',
-      hud: 'Cajazeiras · BR-116 / Santuário',
-      h: 'Cajazeiras: 24.169 m² e 106 árvores sem proteção',
-      p1: 'A leste do Santuário Mãe da Divina Providência, a proposta retirava <strong>mais de 53% da ZPA local</strong>. Mesmo com construções no entorno, <strong>39,8% do terreno mantém vegetação</strong>.',
-      p2: 'A hachura cinza mostra a mudança para <strong>ZOQ 2</strong>: área aberta à consolidação urbana e novas construções. Após a repercussão, a Prefeitura anunciou veto neste trecho.',
-      zone: 'ZPA 1 → ZOQ 2', stat: '24.169 m² · 106 árvores',
-      target: 106, unit: 'árvores neste terreno'
+      key: 'cajazeiras', cls: '', num: '1 de 4',
+      hud: 'Cajazeiras (perto da BR-116)',
+      h: 'Cajazeiras: o maior recorte do projeto',
+      p1: 'A leste do Santuário Mãe da Divina Providência, mais da metade da área protegida (<strong>24.169 m²</strong>) deixaria de ser ZPA 1. Quase 40% do terreno tem árvores de pé.',
+      p2: 'A área marcada passa a permitir casas, prédios e comércio (<strong>ZOQ 2</strong>). Após a aprovação na Câmara, a Prefeitura anunciou que vai vetar esta mudança.',
+      zone: 'De ZPA 1 para ZOQ 2', stat: '24.169 m² · 106 árvores',
+      target: 106, unit: 'árvores identificadas'
     },
     {
-      key: 'mondubim_bb', cls: '', num: 'PARTE 2 · 02/04',
-      hud: 'Mondubim · Av. Benjamim Brasil',
-      h: 'Mondubim: 48,7% de área verde ao sul da Benjamim Brasil',
-      p1: 'Quase metade deste terreno (<strong>4.325 m²</strong>) é coberta por vegetação densa, com <strong>35 copas de árvores</strong> identificadas por satélite.',
-      p2: 'Reclassificado para <strong>ZCE 2</strong> (Zona de Centralidade de Eixo), o terreno deixa a proteção ambiental e passa a admitir edificações comerciais e residenciais.',
-      zone: 'ZPA 1 → ZCE 2', stat: '8.875 m² · 35 árvores',
-      target: 35, unit: 'árvores neste terreno'
+      key: 'mondubim_bb', cls: '', num: '2 de 4',
+      hud: 'Mondubim (Av. Benjamim Brasil)',
+      h: 'Mondubim: quase metade do terreno é mata',
+      p1: 'Ao sul da avenida Benjamim Brasil, <strong>48,7% do lote</strong> (4.325 m²) tem vegetação fechada, com <strong>35 árvores</strong> identificadas pelo satélite.',
+      p2: 'O terreno sai da proteção ambiental e passa a permitir construções comerciais e residenciais (<strong>ZCE 2</strong>).',
+      zone: 'De ZPA 1 para ZCE 2', stat: '8.875 m² · 35 árvores',
+      target: 35, unit: 'árvores identificadas'
     },
     {
-      key: 'mondubim_om', cls: 'alt', num: 'PARTE 2 · 03/04',
-      hud: 'Mondubim · Açude Osmani Machado',
-      h: 'Mondubim: entorno do açude Osmani Machado',
-      p1: 'Na segunda área do Mondubim, as imagens de satélite confirmam adensamento residencial já consolidado, com <strong>6 árvores isoladas</strong> em 292 m² verdes.',
-      p2: 'Com a transição para <strong>ZUS 2</strong>, o perímetro passa a seguir parâmetros de uso sustentável em vez da restrição rígida de preservação hídrica da ZPA 1.',
-      zone: 'ZPA 1 → ZUS 2', stat: '11.145 m² · 6 árvores',
-      target: 6, unit: 'árvores neste terreno'
+      key: 'mondubim_om', cls: 'alt', num: '3 de 4',
+      hud: 'Mondubim (açude Osmani Machado)',
+      h: 'Mondubim: trecho já ocupado por casas',
+      p1: 'Perto do açude Osmani Machado, as imagens confirmam forte presença de residências, com apenas <strong>6 árvores</strong> espalhadas em 292 m².',
+      p2: 'O terreno deixa a proteção rígida das margens de água (ZPA 1) e passa a seguir regras de uso sustentável (<strong>ZUS 2</strong>).',
+      zone: 'De ZPA 1 para ZUS 2', stat: '11.145 m² · 6 árvores',
+      target: 6, unit: 'árvores identificadas'
     },
     {
-      key: 'itaperi', cls: 'alt', num: 'PARTE 3 · 04/04',
-      hud: 'Itaperi / Passaré · Av. Silas Munguba',
-      h: 'Itaperi / Passaré: área concretada à margem do rio',
-      p1: 'Próximo à avenida Silas Munguba, o terreno de <strong>2.010 m²</strong> aparece hoje concretado, restando <strong>6 árvores</strong> na borda.',
-      p2: 'O trecho integrava a antiga mata ciliar do <strong>rio Passaré</strong> (bacia do Cocó) e agora é formalmente reclassificado para <strong>ZCE 2</strong>.',
-      zone: 'ZPA 1 → ZCE 2', stat: '2.010 m² · 6 árvores',
-      target: 6, unit: 'árvores neste terreno'
+      key: 'itaperi', cls: 'alt', num: '4 de 4',
+      hud: 'Itaperi e Passaré (Av. Silas Munguba)',
+      h: 'Itaperi e Passaré: concreto sobre antiga mata ciliar',
+      p1: 'Perto da avenida Silas Munguba, o terreno de <strong>2.010 m²</strong> já está concretado hoje, restando apenas <strong>6 árvores</strong> na borda.',
+      p2: 'No passado, o trecho integrava a mata às margens do <strong>rio Passaré</strong>, que faz parte da bacia do Cocó. Agora passa a ser zona comercial (<strong>ZCE 2</strong>).',
+      zone: 'De ZPA 1 para ZCE 2', stat: '2.010 m² · 6 árvores',
+      target: 6, unit: 'árvores identificadas'
     }
   ];
 
@@ -205,10 +205,10 @@
 
           if (phaseEl && pEl) {
             if (p < 0.66) {
-              phaseEl.textContent = 'Etapa 1 · Vegetação real identificada por satélite';
+              phaseEl.textContent = 'O que existe hoje no terreno';
               pEl.innerHTML = meta.p1;
             } else {
-              phaseEl.textContent = 'Etapa 2 · O que a nova zona permite construir';
+              phaseEl.textContent = 'O que muda com o projeto';
               pEl.innerHTML = meta.p2;
             }
           }
@@ -257,7 +257,7 @@
           + '      <div class="opz-cnt"><em>0</em>' + s.unit + '</div>'
           + '    </div>'
           + '    <div class="opz-doc">'
-          + '      <div class="opz-phase">Etapa 1 · Vegetação real identificada por satélite</div>'
+          + '      <div class="opz-phase">O que existe hoje no terreno</div>'
           + '      <div class="opz-h">' + s.h + '</div>'
           + '      <div class="opz-p">' + s.p1 + '</div>'
           + '      <div class="opz-zone"><span>' + s.zone + '</span><span>' + s.stat + '</span></div>'

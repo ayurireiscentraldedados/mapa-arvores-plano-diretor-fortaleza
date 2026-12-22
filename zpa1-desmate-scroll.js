@@ -42,8 +42,7 @@
       '.opdm-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}',
 
       '.opdm-top{position:relative;z-index:3;width:100%;max-width:1120px;margin:0 auto;padding:86px 32px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;pointer-events:none;}',
-      '.opdm-kicker{width:auto!important;display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#15803D;margin-bottom:4px;}',
-      '.opdm-h{font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1.02;color:#141413;max-width:540px;}',
+      '.opdm-h{font-size:clamp(26px,3.2vw,38px);font-weight:800;line-height:1.04;color:#141413;max-width:540px;}',
       '.opdm-sub{font-size:clamp(14px,1.4vw,16px);color:#45433E;max-width:500px;margin-top:5px;line-height:1.35;}',
 
       '.opdm-metrics{width:auto!important;display:flex;gap:22px;padding-bottom:2px;}',
@@ -51,18 +50,18 @@
       '.opdm-m:first-child{padding-left:0;border-left:0;}',
       '.opdm-m b{display:block;font-size:clamp(28px,3.2vw,40px);font-weight:800;line-height:0.95;font-variant-numeric:tabular-nums;color:#15803D;}',
       '.opdm-m b.warn{color:#C84020;}',
-      '.opdm-m span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#5C5B56;margin-top:3px;}',
+      '.opdm-m span{display:block;font-size:12px;font-weight:700;color:#5C5B56;margin-top:3px;}',
 
       '.opdm-bottom{position:relative;z-index:3;width:100%;max-width:1120px;margin:0 auto;padding:0 32px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none;}',
-      '.opdm-caption{width:auto!important;max-width:540px;background:rgba(255,255,255,0.94);border-left:4px solid #15803D;padding:12px 16px;}',
+      '.opdm-caption{width:auto!important;max-width:520px;background:rgba(255,255,255,0.96);border-left:4px solid #15803D;padding:12px 16px;}',
       '.opdm-caption.danger{border-left-color:#C84020;}',
       '.opdm-caption.veto{border-left-color:#D97706;}',
-      '.opdm-cap-t{font-size:16px;font-weight:800;color:#141413;line-height:1.15;margin-bottom:3px;}',
-      '.opdm-cap-p{font-size:14px;color:#2D2C29;line-height:1.38;}',
+      '.opdm-cap-t{font-size:17px;font-weight:800;color:#141413;line-height:1.15;margin-bottom:3px;}',
+      '.opdm-cap-p{font-size:14.5px;color:#2D2C29;line-height:1.4;}',
       '.opdm-cap-p strong{color:#141413;font-weight:800;}',
       '.opdm-prog-wrap{width:auto!important;text-align:right;}',
-      '.opdm-prog-lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#3B3A36;background:rgba(255,255,255,0.88);padding:3px 8px;border-radius:3px;display:inline-block;margin-bottom:6px;}',
-      '.opdm-bar{width:170px;height:5px;background:rgba(20,20,19,0.16);border-radius:3px;overflow:hidden;margin-left:auto;}',
+      '.opdm-prog-lbl{font-size:12px;font-weight:700;color:#45433E;margin-bottom:5px;}',
+      '.opdm-bar{width:150px;height:4px;background:rgba(20,20,19,0.14);border-radius:2px;overflow:hidden;margin-left:auto;}',
       '.opdm-bar-f{height:100%;width:0%;background:#141413;}',
 
       '@media (max-width:767px){',
@@ -122,9 +121,8 @@
         + '    <canvas class="opdm-canvas"></canvas>'
         + '    <div class="opdm-top">'
         + '      <div>'
-        + '        <div class="opdm-kicker">Simulação visual · 153 copas reais do PLC nº 0035/2026</div>'
-        + '        <div class="opdm-h">O que significa retirar a proteção de 153 árvores</div>'
-        + '        <div class="opdm-sub">Role devagar para ver a área verde dar lugar ao concreto nos quatro terrenos de ZPA 1.</div>'
+        + '        <div class="opdm-h">153 árvores que podem perder proteção em Fortaleza</div>'
+        + '        <div class="opdm-sub">As quatro áreas que a Prefeitura propôs retirar da Zona de Preservação Ambiental 1 (ZPA 1).</div>'
         + '      </div>'
         + '      <div class="opdm-metrics">'
         + '        <div class="opdm-m"><b id="opdmTrees">153</b><span>Árvores protegidas</span></div>'
@@ -133,11 +131,11 @@
         + '    </div>'
         + '    <div class="opdm-bottom">'
         + '      <div class="opdm-caption" id="opdmCap">'
-        + '        <div class="opdm-cap-t" id="opdmCapT">153 árvores de pé nas quatro áreas de ZPA 1</div>'
-        + '        <div class="opdm-cap-p" id="opdmCapP">Cada árvore desenhada nesta tela corresponde a uma copa real identificada por satélite em <strong>Cajazeiras (106)</strong>, <strong>Mondubim (41)</strong> e <strong>Itaperi/Passaré (6)</strong>.</div>'
+        + '        <div class="opdm-cap-t" id="opdmCapT">O que está de pé hoje</div>'
+        + '        <div class="opdm-cap-p" id="opdmCapP">Imagens de satélite identificaram 153 árvores nos quatro terrenos: <strong>106 em Cajazeiras</strong>, <strong>41 no Mondubim</strong> e <strong>6 no Itaperi/Passaré</strong>.</div>'
         + '      </div>'
         + '      <div class="opdm-prog-wrap">'
-        + '        <div class="opdm-prog-lbl">Role para avançar ↓</div>'
+        + '        <div class="opdm-prog-lbl">Continue rolando ↓</div>'
         + '        <div class="opdm-bar"><div class="opdm-bar-f" id="opdmBar"></div></div>'
         + '      </div>'
         + '    </div>'
@@ -154,26 +152,23 @@
       var elCapP = wrap.querySelector('#opdmCapP');
       var elBar = wrap.querySelector('#opdmBar');
 
-      // Build 153 trees: first 106 = Cajazeiras (isCaj=true), remaining 47 = Mondubim + Itaperi
+      // Build 153 trees with organic natural jitter (no mechanical grid rows!)
       var rand = mulberry32(202612);
       var trees = [];
       for (var i = 0; i < 153; i++) {
         var isCaj = i < 106;
-        // Distribute across 6 depth rows for organic parallax-like grove
-        var row = Math.floor(i / 26); // 0..5
-        var colInRow = i % 26;
-        var baseX = (colInRow + 0.5 + (rand() - 0.5) * 0.65) / 26;
-        var baseY = 0.51 + (row / 5.5) * 0.28 + (rand() - 0.5) * 0.025;
-        var scale = 0.72 + (row / 5.5) * 0.48 + (rand() - 0.5) * 0.14;
-        var fallOrder = (baseX * 0.78 + (1 - baseY) * 0.22); // concrete wave sweeps left -> right
+        var baseX = 0.02 + rand() * 0.96;
+        var depth = rand();
+        var baseY = 0.54 + depth * 0.25;
+        var scale = 0.72 + depth * 0.44 + (rand() - 0.5) * 0.12;
+        var fallOrder = baseX * 0.85 + (1 - depth) * 0.15;
         var fallDir = rand() > 0.5 ? 1 : -1;
-        var tone = isCaj
-          ? (rand() > 0.5 ? '#15803D' : '#16A34A')
-          : (rand() > 0.5 ? '#166534' : '#228B4E');
+        var tones = ['#14532D', '#166534', '#15803D', '#1E7A45', '#236B40'];
+        var tone = tones[Math.floor(rand() * tones.length)];
         trees.push({
           x: baseX, y: baseY, s: scale, isCaj: isCaj,
           order: fallOrder, dir: fallDir, tone: tone,
-          kind: i % 3 // 0: leafy round, 1: double canopy, 2: slender carnauba/palm
+          kind: i % 3
         });
       }
       // Sort back-to-front by Y for natural depth overlapping
@@ -209,10 +204,10 @@
           ctx.fillRect(tx - 2.4 * sc, ty - 5 * sc, 4.8 * sc, 6 * sc);
         }
 
-        // Fallen/standing body
+        // Fallen/standing body (fades cleanly into ground when cut, no ghostly floating blobs!)
         var activeFall = fallT * (1 - relightT);
-        var alpha = 1 - activeFall * 0.82;
-        if (alpha <= 0.04) return;
+        var alpha = 1 - Math.min(1, activeFall * 1.15);
+        if (alpha <= 0.03) return;
 
         ctx.save();
         ctx.translate(tx, ty);
@@ -346,16 +341,16 @@
         if (elCap) {
           if (p < 0.14) {
             elCap.className = 'opdm-caption';
-            elCapT.textContent = '153 árvores de pé nas quatro áreas de ZPA 1';
-            elCapP.innerHTML = 'Cada árvore nesta cena representa uma copa real mapeada em <strong>Cajazeiras (106)</strong>, <strong>Mondubim (41)</strong> e <strong>Itaperi/Passaré (6)</strong>.';
+            elCapT.textContent = 'O que está de pé hoje';
+            elCapP.innerHTML = 'Imagens de satélite identificaram 153 árvores nos quatro terrenos: <strong>106 em Cajazeiras</strong>, <strong>41 no Mondubim</strong> e <strong>6 no Itaperi/Passaré</strong>.';
           } else if (p < 0.76) {
             elCap.className = 'opdm-caption danger';
-            elCapT.textContent = 'Sem a proteção da ZPA 1, o concreto avança sobre o verde';
-            elCapP.innerHTML = 'O projeto aprovado na Câmara retirava a blindagem ambiental de <strong>46.199 m²</strong> no total, expondo <strong>14.574 m² de vegetação</strong> ao corte.';
+            elCapT.textContent = 'Sem a ZPA 1, o concreto avança';
+            elCapP.innerHTML = 'A mudança abre <strong>46.199 m²</strong> para construções e deixa <strong>14.574 m² de vegetação</strong> sem proteção contra o corte.';
           } else {
             elCap.className = 'opdm-caption veto';
-            elCapT.textContent = 'Veto anunciado salva Cajazeiras (106), mas 47 árvores seguem sem ZPA 1';
-            elCapP.innerHTML = 'Mesmo com o veto prometido pela Prefeitura em Cajazeiras, <strong>três terrenos no Mondubim e Itaperi/Passaré</strong> seguem reclassificados fora da preservação ambiental.';
+            elCapT.textContent = 'Mesmo com o veto, 47 árvores seguem ameaçadas';
+            elCapP.innerHTML = 'Após a aprovação na Câmara, a Prefeitura disse que vai vetar o trecho de <strong>Cajazeiras (106 árvores)</strong>. Os outros três terrenos continuam fora da ZPA 1.';
           }
         }
       }
