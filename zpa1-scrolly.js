@@ -40,37 +40,37 @@
       '.opz-root{position:relative;width:100%;margin:32px 0;font-family:"Roboto Condensed",Arial,sans-serif;color:#141413;box-sizing:border-box;background:#0B0F0C;overflow-x:clip;}',
       '.opz-root *{box-sizing:border-box;font-family:"Roboto Condensed",Arial,sans-serif;}',
       '[data-opovo-zpa1-scrolly] div{width:auto;}',
-      '.opz-track{position:relative;width:100%;height:225vh;min-height:1380px;background:#0B0F0C;border-top:1px solid #1E2722;}',
+      '.opz-track{position:relative;width:100%;height:260vh;min-height:1600px;background:#0B0F0C;border-top:1px solid #1E2722;}',
       '.opz-sticky{position:sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;background:#0B0F0C;}',
       '.opz-stage{position:absolute;inset:0;width:100%;height:100%;will-change:transform;transform-origin:62% 50%;}',
-      '.opz-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.86) contrast(1.06);}',
+      '.opz-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.88) contrast(1.08);}',
       '.opz-svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;}',
-      '.opz-vig{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(90deg,rgba(9,13,10,0.78) 0%,rgba(9,13,10,0.34) 38%,rgba(9,13,10,0.06) 64%,rgba(9,13,10,0.22) 100%);pointer-events:none;}',
+      '.opz-vig{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(9,13,10,0.45) 0%,rgba(9,13,10,0.05) 35%,rgba(9,13,10,0.12) 65%,rgba(9,13,10,0.82) 100%);pointer-events:none;}',
       '.opz-hud{position:absolute;top:82px;left:28px;right:28px;width:auto!important;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none;}',
-      '.opz-pill{width:auto!important;background:#141413;border:1px solid rgba(255,255,255,0.22);border-radius:3px;padding:6px 12px;color:#FFFFFF;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;}',
+      '.opz-pill{width:auto!important;background:#141413;border:1px solid rgba(255,255,255,0.24);border-radius:3px;padding:6px 12px;color:#FFFFFF;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;}',
       '.opz-pill b{color:#4ADE80;margin-right:8px;}',
       '.opz-track.alt .opz-pill b{color:#FB923C;}',
-      '.opz-cnt{width:auto!important;background:#141413;border:1px solid rgba(255,255,255,0.22);border-radius:3px;padding:6px 14px;color:#FFFFFF;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.04em;}',
-      '.opz-cnt em{font-style:normal;color:#4ADE80;font-size:16px;margin-right:5px;}',
+      '.opz-cnt{width:auto!important;background:#141413;border:1px solid rgba(255,255,255,0.24);border-radius:3px;padding:6px 14px;color:#FFFFFF;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.04em;}',
+      '.opz-cnt em{font-style:normal;color:#4ADE80;font-size:17px;margin-right:5px;}',
       '.opz-track.alt .opz-cnt em{color:#FB923C;}',
-      '.opz-card-wrap{position:absolute;inset:0;width:100%;height:100%;z-index:3;display:flex;align-items:center;justify-content:flex-start;padding:0 28px;pointer-events:none;}',
-      '.opz-card{pointer-events:auto;width:100%;max-width:400px;background:#FFFFFF;color:#141413;border:1.5px solid #141413;border-top:5px solid #16A34A;border-radius:4px;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,0.52);}',
-      '.opz-card.alt{border-top-color:#D94826;}',
-      '.opz-tag{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:3px;background:#F0FDF4;color:#15803D;margin-bottom:10px;}',
-      '.opz-card.alt .opz-tag{background:#FDF3EF;color:#B5391B;}',
-      '.opz-h{font-size:25px;font-weight:800;line-height:1.08;color:#141413;margin-bottom:10px;}',
-      '.opz-p{font-size:15.5px;line-height:1.48;color:#2D2C29;margin-bottom:14px;}',
+
+      /* DOCUMENTARY LOWER-LEFT CAPTION (MAX SATELLITE VISIBILITY!) */
+      '.opz-doc{position:absolute;bottom:26px;left:28px;z-index:4;width:100%;max-width:440px;background:#FFFFFF;color:#141413;border:1.5px solid #141413;border-left:6px solid #16A34A;border-radius:4px;padding:16px 18px 14px;box-shadow:0 18px 46px rgba(0,0,0,0.52);}',
+      '.opz-track.alt .opz-doc{border-left-color:#D94826;}',
+      '.opz-phase{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#15803D;margin-bottom:5px;}',
+      '.opz-track.alt .opz-phase{color:#B5391B;}',
+      '.opz-h{font-size:22px;font-weight:800;line-height:1.08;color:#141413;margin-bottom:6px;}',
+      '.opz-p{font-size:14.5px;line-height:1.42;color:#2D2C29;margin-bottom:10px;}',
       '.opz-p strong{color:#141413;font-weight:800;}',
-      '.opz-zone{font-size:12.5px;font-weight:700;background:#F6F5F1;border:1px solid #E2E0D8;border-radius:3px;padding:7px 10px;color:#141413;}',
-      '.opz-bar{width:100%;height:3px;background:#E2E0D8;margin-top:14px;overflow:hidden;border-radius:2px;}',
+      '.opz-zone{font-size:12px;font-weight:700;background:#F6F5F1;border:1px solid #E2E0D8;border-radius:3px;padding:5px 9px;color:#141413;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;}',
+      '.opz-bar{width:100%;height:3px;background:#E2E0D8;margin-top:10px;overflow:hidden;border-radius:2px;}',
       '.opz-bar-fill{height:100%;width:0%;background:#16A34A;}',
-      '.opz-card.alt .opz-bar-fill{background:#D94826;}',
+      '.opz-track.alt .opz-bar-fill{background:#D94826;}',
       '.opz-credit{position:absolute;bottom:10px;right:16px;z-index:4;width:auto!important;background:rgba(255,255,255,0.92);color:#141413;padding:3px 8px;border-radius:3px;font-size:11px;font-weight:700;pointer-events:none;}',
       '@media (max-width:767px){',
       '  .opz-hud{top:66px;left:12px;right:12px;flex-wrap:wrap;gap:6px;}',
-      '  .opz-card-wrap{align-items:flex-end;justify-content:center;padding:0 12px 26px;}',
-      '  .opz-card{max-width:100%;padding:16px 16px 14px;}',
-      '  .opz-h{font-size:20px;}.opz-p{font-size:14px;margin-bottom:10px;}',
+      '  .opz-doc{bottom:30px;left:12px;right:12px;width:auto!important;max-width:none;padding:13px 14px 12px;}',
+      '  .opz-h{font-size:18px;}.opz-p{font-size:13.5px;margin-bottom:8px;}',
       '  .opz-credit{bottom:6px;right:10px;font-size:10px;}',
       '}'
     ].join('');
@@ -81,52 +81,58 @@
     {
       key: 'cajazeiras', cls: '', num: 'PARTE 1 · 01/04',
       hud: 'Cajazeiras · BR-116 / Santuário',
-      tag: 'Maior impacto do projeto · ZPA 1 → ZOQ 2',
       h: 'Cajazeiras: 24.169 m² e 106 árvores sem proteção',
-      p: 'A leste do Santuário Mãe da Divina Providência, próxima à BR-116, a proposta retirava <strong>mais de 53% da ZPA local</strong>. Mesmo com trechos ocupados, <strong>39,8% do terreno tem cobertura verde</strong> — onde a Prefeitura anunciou que vetará a mudança.',
-      zone: 'ZPA 1 → ZOQ 2 · 24.169 m² · 106 copas identificadas',
+      p1: 'A leste do Santuário Mãe da Divina Providência, a proposta retirava <strong>mais de 53% da ZPA local</strong>. Mesmo com construções no entorno, <strong>39,8% do terreno mantém vegetação</strong>.',
+      p2: 'A hachura cinza mostra a mudança para <strong>ZOQ 2</strong>: área aberta à consolidação urbana e novas construções. Após a repercussão, a Prefeitura anunciou veto neste trecho.',
+      zone: 'ZPA 1 → ZOQ 2', stat: '24.169 m² · 106 árvores',
       target: 106, unit: 'árvores neste terreno'
     },
     {
       key: 'mondubim_bb', cls: '', num: 'PARTE 2 · 02/04',
       hud: 'Mondubim · Av. Benjamim Brasil',
-      tag: 'Quase metade coberto por mata · ZPA 1 → ZCE 2',
       h: 'Mondubim: 48,7% de área verde ao sul da Benjamim Brasil',
-      p: 'O terreno ao sul da avenida Benjamim Brasil muda de preservação ambiental para <strong>Zona de Centralidade de Eixo 2 (ZCE 2)</strong>. Quase metade da área (4.325 m²) mantém vegetação preservada, com <strong>35 copas de árvores</strong>.',
-      zone: 'ZPA 1 → ZCE 2 · 8.875 m² · 35 copas identificadas',
+      p1: 'Quase metade deste terreno (<strong>4.325 m²</strong>) é coberta por vegetação densa, com <strong>35 copas de árvores</strong> identificadas por satélite.',
+      p2: 'Reclassificado para <strong>ZCE 2</strong> (Zona de Centralidade de Eixo), o terreno deixa a proteção ambiental e passa a admitir edificações comerciais e residenciais.',
+      zone: 'ZPA 1 → ZCE 2', stat: '8.875 m² · 35 árvores',
       target: 35, unit: 'árvores neste terreno'
     },
     {
       key: 'mondubim_om', cls: 'alt', num: 'PARTE 2 · 03/04',
       hud: 'Mondubim · Açude Osmani Machado',
-      tag: 'Trecho urbanizado · ZPA 1 → ZUS 2',
       h: 'Mondubim: entorno do açude Osmani Machado',
-      p: 'Na segunda poligonal do Mondubim, próxima ao açude Osmani Machado, as imagens de satélite confirmam forte adensamento residencial, restando apenas <strong>6 árvores isoladas</strong> em 292 m² de vegetação.',
-      zone: 'ZPA 1 → ZUS 2 · 11.145 m² · 6 copas identificadas',
+      p1: 'Na segunda área do Mondubim, as imagens de satélite confirmam adensamento residencial já consolidado, com <strong>6 árvores isoladas</strong> em 292 m² verdes.',
+      p2: 'Com a transição para <strong>ZUS 2</strong>, o perímetro passa a seguir parâmetros de uso sustentável em vez da restrição rígida de preservação hídrica da ZPA 1.',
+      zone: 'ZPA 1 → ZUS 2', stat: '11.145 m² · 6 árvores',
       target: 6, unit: 'árvores neste terreno'
     },
     {
       key: 'itaperi', cls: 'alt', num: 'PARTE 3 · 04/04',
       hud: 'Itaperi / Passaré · Av. Silas Munguba',
-      tag: 'Antiga mata ciliar do Rio Passaré · ZPA 1 → ZCE 2',
       h: 'Itaperi / Passaré: área concretada à margem do rio',
-      p: 'Próximo à avenida Silas Munguba, o recorte de <strong>2.010 m²</strong> aparece hoje praticamente concretado em região comercial, mas integrava originalmente a faixa de mata ciliar do <strong>rio Passaré</strong> (bacia do Cocó).',
-      zone: 'ZPA 1 → ZCE 2 · 2.010 m² · 6 copas identificadas',
+      p1: 'Próximo à avenida Silas Munguba, o terreno de <strong>2.010 m²</strong> aparece hoje concretado, restando <strong>6 árvores</strong> na borda.',
+      p2: 'O trecho integrava a antiga mata ciliar do <strong>rio Passaré</strong> (bacia do Cocó) e agora é formalmente reclassificado para <strong>ZCE 2</strong>.',
+      zone: 'ZPA 1 → ZCE 2', stat: '2.010 m² · 6 árvores',
       target: 6, unit: 'árvores neste terreno'
     }
   ];
 
-  function buildSVG(meta) {
+  function buildSVG(meta, idx) {
     var col = meta.color;
+    var patId = 'opzHatch' + idx;
     var pathsHtml = meta.paths.map(function (d) {
       return '<path class="opz-poly-fill" d="' + d + '" fill="' + col + '" fill-opacity="0" stroke="none"/>'
-        + '<path class="opz-poly-line" d="' + d + '" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>'
-        + '<path class="opz-poly-acc" d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+        + '<path class="opz-poly-hatch" d="' + d + '" fill="url(#' + patId + ')" fill-opacity="0" stroke="none"/>'
+        + '<path class="opz-poly-line" d="' + d + '" fill="none" stroke="#FFFFFF" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>'
+        + '<path class="opz-poly-acc" d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
     }).join('');
     var dotsHtml = meta.dots.map(function (pt) {
-      return '<circle class="opz-crown" cx="' + pt[0] + '" cy="' + pt[1] + '" r="5" fill="#FACC15" stroke="#141413" stroke-width="1.2" opacity="0"/>';
+      return '<circle class="opz-crown" cx="' + pt[0] + '" cy="' + pt[1] + '" r="5.2" fill="#FACC15" stroke="#141413" stroke-width="1.3" opacity="0"/>';
     }).join('');
     return '<svg class="opz-svg" viewBox="0 0 ' + meta.w + ' ' + meta.h + '" preserveAspectRatio="xMidYMid slice">'
+      + '<defs><pattern id="' + patId + '" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+      + '<rect width="12" height="12" fill="rgba(20,20,19,0.45)"/>'
+      + '<line x1="0" y1="0" x2="0" y2="12" stroke="rgba(255,255,255,0.55)" stroke-width="3"/>'
+      + '</pattern></defs>'
       + pathsHtml + '<g>' + dotsHtml + '</g></svg>';
   }
 
@@ -159,10 +165,13 @@
       var meta = SCENES[idx];
       var stage = track.querySelector('.opz-stage');
       var fills = track.querySelectorAll('.opz-poly-fill');
+      var hatches = track.querySelectorAll('.opz-poly-hatch');
       var lines = track.querySelectorAll('.opz-poly-line, .opz-poly-acc');
       var crowns = track.querySelectorAll('.opz-crown');
       var cntEl = track.querySelector('.opz-cnt em');
       var barEl = track.querySelector('.opz-bar-fill');
+      var phaseEl = track.querySelector('.opz-phase');
+      var pEl = track.querySelector('.opz-p');
       var totalC = crowns.length;
 
       ST.create({
@@ -172,21 +181,37 @@
         scrub: 0.35,
         onUpdate: function (self) {
           var p = self.progress;
-          if (stage) stage.style.transform = 'scale(' + (1 + p * 0.14).toFixed(4) + ')';
+          if (stage) stage.style.transform = 'scale(' + (1 + p * 0.16).toFixed(4) + ')';
           if (barEl) barEl.style.width = (p * 100).toFixed(1) + '%';
 
-          var lp = Math.min(1, Math.max(0, (p - 0.05) / 0.40));
+          // 0.05 -> 0.36: draw polygon outline
+          var lp = Math.min(1, Math.max(0, (p - 0.05) / 0.31));
           lines.forEach(function (el) {
             var len = parseFloat(el.dataset.len) || 2000;
             el.style.strokeDashoffset = (len * (1 - lp)).toFixed(1);
           });
-          var fp = Math.min(0.22, Math.max(0, (p - 0.25) / 0.35 * 0.22));
+          var fp = Math.min(0.20, Math.max(0, (p - 0.22) / 0.25 * 0.20));
           fills.forEach(function (el) { el.setAttribute('fill-opacity', fp.toFixed(3)); });
 
-          var cp = Math.min(1, Math.max(0, (p - 0.28) / 0.58));
+          // 0.25 -> 0.65: illuminate real audited crowns
+          var cp = Math.min(1, Math.max(0, (p - 0.25) / 0.40));
           var lit = Math.round(cp * totalC);
           for (var i = 0; i < totalC; i++) crowns[i].setAttribute('opacity', i < lit ? '0.96' : '0');
           if (cntEl) cntEl.textContent = Math.round(cp * meta.target);
+
+          // 0.68 -> 0.94: architectural concrete hatching sweeps over the polygon!
+          var hp = Math.min(0.82, Math.max(0, (p - 0.68) / 0.24 * 0.82));
+          hatches.forEach(function (el) { el.setAttribute('fill-opacity', hp.toFixed(3)); });
+
+          if (phaseEl && pEl) {
+            if (p < 0.66) {
+              phaseEl.textContent = 'Etapa 1 · Vegetação real identificada por satélite';
+              pEl.innerHTML = meta.p1;
+            } else {
+              phaseEl.textContent = 'Etapa 2 · O que a nova zona permite construir';
+              pEl.innerHTML = meta.p2;
+            }
+          }
         }
       });
     });
@@ -218,27 +243,25 @@
       window.addEventListener('resize', alignFullBleed);
       setTimeout(alignFullBleed, 300);
 
-      wrap.innerHTML = SCENES.map(function (s) {
+      wrap.innerHTML = SCENES.map(function (s, idx) {
         var sat = SAT_DATA[s.key];
         return '<div class="opz-track ' + s.cls + '">'
           + '  <div class="opz-sticky">'
           + '    <div class="opz-stage">'
           + '      <img class="opz-img" src="' + ASSET_BASE + sat.img + '" alt="Satélite de ' + s.hud + '">'
-          + buildSVG(sat)
+          + buildSVG(sat, idx)
           + '    </div>'
           + '    <div class="opz-vig"></div>'
           + '    <div class="opz-hud">'
           + '      <div class="opz-pill"><b>' + s.num + '</b>' + s.hud + '</div>'
           + '      <div class="opz-cnt"><em>0</em>' + s.unit + '</div>'
           + '    </div>'
-          + '    <div class="opz-card-wrap">'
-          + '      <div class="opz-card ' + s.cls + '">'
-          + '        <span class="opz-tag">' + s.tag + '</span>'
-          + '        <div class="opz-h">' + s.h + '</div>'
-          + '        <div class="opz-p">' + s.p + '</div>'
-          + '        <div class="opz-zone">' + s.zone + '</div>'
-          + '        <div class="opz-bar"><div class="opz-bar-fill"></div></div>'
-          + '      </div>'
+          + '    <div class="opz-doc">'
+          + '      <div class="opz-phase">Etapa 1 · Vegetação real identificada por satélite</div>'
+          + '      <div class="opz-h">' + s.h + '</div>'
+          + '      <div class="opz-p">' + s.p1 + '</div>'
+          + '      <div class="opz-zone"><span>' + s.zone + '</span><span>' + s.stat + '</span></div>'
+          + '      <div class="opz-bar"><div class="opz-bar-fill"></div></div>'
           + '    </div>'
           + '    <div class="opz-credit">Mapa: Ayuri Reis · Central de Dados O POVO+ | © Google</div>'
           + '  </div>'
