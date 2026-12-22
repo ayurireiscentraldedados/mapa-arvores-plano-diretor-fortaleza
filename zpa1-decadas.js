@@ -39,23 +39,23 @@
       '.opdc-sticky{position:sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#FAF9F5;border-top:1px solid #E5E2D9;border-bottom:1px solid #E5E2D9;}',
       '.opdc-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}',
 
-      '.opdc-top{position:relative;z-index:3;width:100%;max-width:1120px;margin:0 auto;padding:84px 32px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;pointer-events:none;}',
-      '.opdc-h{font-size:clamp(24px,3vw,36px);font-weight:800;line-height:1.04;color:#141413;max-width:440px;}',
-      '.opdc-sub{font-size:clamp(13.5px,1.35vw,15px);color:#5C5B56;margin-top:5px;max-width:360px;line-height:1.36;}',
+      '.opdc-top{position:relative;z-index:3;width:100%!important;max-width:1080px;margin:0 auto;padding:84px 32px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;pointer-events:none;}',
+      '.opdc-h{font-size:clamp(24px,3vw,36px);font-weight:800;line-height:1.04;color:#141413;max-width:460px;}',
+      '.opdc-sub{font-size:clamp(13.5px,1.35vw,15px);color:#5C5B56;margin-top:5px;max-width:420px;line-height:1.36;}',
 
-      '.opdc-clock{width:auto!important;text-align:right;}',
-      '.opdc-year{font-size:clamp(42px,5.4vw,66px);font-weight:800;line-height:0.9;color:#141413;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;}',
+      '.opdc-clock{width:auto!important;text-align:right;padding-left:18px;border-left:2px solid rgba(20,20,19,0.18);}',
+      '.opdc-year{font-size:clamp(42px,5.2vw,64px);font-weight:800;line-height:0.9;color:#141413;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;}',
       '.opdc-year.cut{color:#C84020;}',
       '.opdc-year.grow{color:#15803D;}',
-      '.opdc-ylbl{font-size:13px;font-weight:700;color:#5C5B56;margin-top:4px;}',
+      '.opdc-ylbl{font-size:13px;font-weight:700;color:#45433E;margin-top:5px;white-space:nowrap;}',
 
-      '.opdc-bot{position:relative;z-index:3;width:100%;max-width:1120px;margin:0 auto;padding:0 32px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none;}',
-      '.opdc-cap{width:auto!important;max-width:540px;background:rgba(255,255,255,0.96);border-left:4px solid #15803D;padding:10px 15px;}',
+      '.opdc-bot{position:relative;z-index:3;width:100%!important;max-width:1080px;margin:0 auto;padding:0 32px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;pointer-events:none;}',
+      '.opdc-cap{width:auto!important;max-width:520px;background:rgba(255,255,255,0.96);border-left:4px solid #15803D;padding:10px 15px;}',
       '.opdc-cap.cut{border-left-color:#C84020;}',
       '.opdc-cap-t{font-size:16.5px;font-weight:800;color:#141413;line-height:1.14;margin-bottom:3px;}',
       '.opdc-cap-p{font-size:14px;color:#2D2C29;line-height:1.38;}',
       '.opdc-cap-p strong{color:#141413;font-weight:800;}',
-      '.opdc-credit{width:auto!important;font-size:11.5px;font-weight:700;color:#6B6860;text-align:right;}',
+      '.opdc-credit{width:auto!important;font-size:11.5px;font-weight:700;color:#5C5B56;text-align:right;white-space:nowrap;}',
 
       '@media (max-width:767px){',
       '  .opdc-top{padding:68px 14px 0;flex-direction:column;gap:8px;}',
@@ -111,7 +111,7 @@
         + '        <div class="opdc-cap-t" id="opdcCapT">Mata adulta já formada</div>'
         + '        <div class="opdc-cap-p" id="opdcCapP">As árvores adultas dos terrenos de ZPA 1 retêm água da chuva no solo, abrigam fauna e aliviam o calor no entorno.</div>'
         + '      </div>'
-        + '      <div class="opdc-credit">Fonte: Entrevista com Juliana Borges (CRBio-05) e dados LAI/Seuma · Ilustração: Ayuri Reis · Central de Dados O POVO+</div>'
+        + '      <div class="opdc-credit">Fonte: Juliana Borges (CRBio-05) e LAI/Seuma · Central de Dados O POVO+</div>'
         + '    </div>'
         + '  </div>'
         + '</div>';
@@ -250,8 +250,8 @@
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(W, groundY); ctx.stroke();
 
-        // Timeline bar safely locked between groundY and safeBot (mathematically impossible to clip!)
-        var tlL = W < 768 ? 24 : Math.max(48, (W - 1040) / 2);
+        // Timeline bar aligned cleanly with the 1080px header/footer frame!
+        var tlL = W < 768 ? 16 : Math.max(32, (W - 1016) / 2);
         var tlR = W - tlL;
         ctx.strokeStyle = 'rgba(20,20,19,0.24)';
         ctx.lineWidth = 1.5;
@@ -274,9 +274,9 @@
         // Scale trees strictly to fit inside availTreeH (tallest lobe reaches ~235 * sc)
         var baseSc = Math.min(W < 768 ? 0.54 : 0.78, (availTreeH * 0.88) / 235);
 
-        // Draw all 11 trees in the grove!
+        // Draw all 11 trees balanced strictly inside [tlL .. tlR]!
         GROVE.forEach(function (tr) {
-          var tx = W * tr.xf;
+          var tx = tlL + ((tr.xf - 0.08) / 0.84) * (tlR - tlL);
           var ty = groundY + tr.dy;
           var sc = tr.sc * baseSc;
 
