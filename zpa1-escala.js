@@ -217,20 +217,10 @@
         if (polySceneAlpha > 0.02) {
           ctx.save();
           ctx.globalAlpha = polySceneAlpha;
-          var totalMetersW = 0, maxMetersH = 0;
-          SHAPES.forEach(function (s) { totalMetersW += s.w_m; if (s.h_m > maxMetersH) maxMetersH = s.h_m; });
-          var gapPx = mob ? 14 : 34;
-          var ppm = Math.min((usableW - gapPx * 3) / totalMetersW, usableH / Math.max(maxMetersH, 105));
-          var drawnW = totalMetersW * ppm + gapPx * 3;
-          var curX = (W - drawnW) / 2;
-          var midY = topY + usableH * 0.5;
 
-          SHAPES.forEach(function (s, idx) {
-            var sw = s.w_m * ppm;
-            var sh = s.h_m * ppm;
-            var ox = curX;
-            var oy = midY - sh / 2;
-
+          function drawPolyItem(s, idx, ox, oy, ppmVal, isCompact) {
+            var sw = s.w_m * ppmVal;
+            var sh = s.h_m * ppmVal;
             var isSaved = s.veto && vetoP > 0.35;
             var fillCol = isSaved
               ? 'rgba(21, 128, 61, 0.22)'
@@ -243,8 +233,8 @@
             s.rings.forEach(function (ring) {
               ctx.beginPath();
               for (var k = 0; k < ring.length; k++) {
-                var rx = ox + ring[k][0] * ppm;
-                var ry = oy + ring[k][1] * ppm;
+                var rx = ox + ring[k][0] * ppmVal;
+                var ry = oy + ring[k][1] * ppmVal;
                 if (k === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
               }
               ctx.closePath();
@@ -254,32 +244,87 @@
 
             ctx.fillStyle = isSaved ? '#15803D' : (vetoP > 0.35 ? '#C84020' : '#15803D');
             s.crowns.forEach(function (c) {
-              var cx = ox + c[0] * ppm;
-              var cy = oy + c[1] * ppm;
-              var cr = Math.max(2.2, c[2] * ppm);
+              var cx = ox + c[0] * ppmVal;
+              var cy = oy + c[1] * ppmVal;
+              var cr = Math.max(2.0, c[2] * ppmVal);
               ctx.beginPath();
               ctx.arc(cx, cy, cr, 0, 6.283);
               ctx.fill();
             });
 
-            var lx = ox + sw / 2;
-            var ly = midY + sh / 2 + 12;
+            var lblTitle = isCompact && idx === 1 ? 'Mondubim (BB)' : isCompact && idx === 2 ? 'Mondubim (OM)' : isCompact && idx === 3 ? 'Itaperi' : s.name;
+            var lblStat = (isCompact ? (s.arv + ' árv. · ') : (s.arv + ' árvores · ')) + String(s.pct).replace('.', ',') + '% verde';
+            var lblArea = s.m2.toLocaleString('pt-BR') + ' m²' + (isSaved ? ' · Veto' : '');
+
+            var ly = oy + sh + (isCompact ? 8 : 12);
+            ctx.font = '800 ' + (isCompact ? '11.5px' : '13.5px') + ' "Roboto Condensed", sans-serif';
+            var halfW = Math.max(ctx.measureText(lblTitle).width, ctx.measureText(lblStat).width) * 0.52;
+            var lx = Math.max(padX + halfW, Math.min(W - padX - halfW, ox + sw / 2));
+
             ctx.textAlign = 'center';
             ctx.textBaseline = 'top';
             ctx.fillStyle = '#141413';
-            ctx.font = '800 ' + (mob ? '11px' : '13.5px') + ' "Roboto Condensed", sans-serif';
-            ctx.fillText(mob && idx === 1 ? 'Mondubim (BB)' : mob && idx === 2 ? 'Mondubim (OM)' : mob && idx === 3 ? 'Itaperi' : s.name, lx, ly);
+            ctx.fillText(lblTitle, lx, ly);
 
             ctx.fillStyle = isSaved ? '#15803D' : '#C84020';
-            ctx.font = '800 ' + (mob ? '10.5px' : '12.5px') + ' "Roboto Condensed", sans-serif';
-            ctx.fillText(s.arv + ' árvores · ' + String(s.pct).replace('.', ',') + '% verde', lx, ly + 15);
+            ctx.font = '800 ' + (isCompact ? '10.5px' : '12.5px') + ' "Roboto Condensed", sans-serif';
+            ctx.fillText(lblStat, lx, ly + (isCompact ? 13 : 15));
 
             ctx.fillStyle = '#6B6860';
-            ctx.font = '600 ' + (mob ? '10px' : '11.5px') + ' "Roboto Condensed", sans-serif';
-            ctx.fillText(s.m2.toLocaleString('pt-BR') + ' m²' + (isSaved ? ' · Veto anunciado' : ''), lx, ly + 29);
+            ctx.font = '600 ' + (isCompact ? '10px' : '11.5px') + ' "Roboto Condensed", sans-serif';
+            ctx.fillText(isCompact ? lblArea : (s.m2.toLocaleString('pt-BR') + ' m²' + (isSaved ? ' · Veto anunciado' : '')), lx, ly + (isCompact ? 25 : 29));
+          }
 
-            curX += sw + gapPx;
-          });
+          if (W < 680) {
+            // 2-row layout on narrow mobile keeping exact 1:1 shared geographic scale (ppm)!
+            // Row 1: Cajazeiras (widest polygon). Row 2: Mondubim BB + Mondubim OM + Itaperi.
+            var r1 = SHAPES[0];
+            var r2 = [SHAPES[1], SHAPES[2], SHAPES[3]];
+            var gapMob = 14;
+            var r2MetersW = r2[0].w_m + r2[1].w_m + r2[2].w_m;
+            var r2MaxH = Math.max(r2[0].h_m, r2[1].h_m, r2[2].h_m);
+            var rowLabelH = 40;
+            var rowGapPx = 18;
+            var totalAvailH = Math.max(120, (botSafe - topY) - rowLabelH * 2 - rowGapPx);
+            var ppmW = Math.min(usableW / r1.w_m, (usableW - gapMob * 2) / r2MetersW);
+            var ppmH = totalAvailH / (r1.h_m + r2MaxH);
+            var ppmMob = Math.min(ppmW, ppmH);
+
+            var r1H = r1.h_m * ppmMob;
+            var r2H = r2MaxH * ppmMob;
+            var blockH = r1H + rowLabelH + rowGapPx + r2H + rowLabelH;
+            var startY = topY + Math.max(0, (botSafe - topY - blockH) * 0.45);
+
+            // Row 1: Cajazeiras centered
+            var r1W = r1.w_m * ppmMob;
+            drawPolyItem(r1, 0, (W - r1W) / 2, startY, ppmMob, true);
+
+            // Row 2: 3 polygons centered side by side
+            var r2TotalPx = r2MetersW * ppmMob + gapMob * 2;
+            var rx2 = (W - r2TotalPx) / 2;
+            var r2MidY = startY + r1H + rowLabelH + rowGapPx + r2H / 2;
+            r2.forEach(function (s, j) {
+              var sh2 = s.h_m * ppmMob;
+              drawPolyItem(s, j + 1, rx2, r2MidY - sh2 / 2, ppmMob, true);
+              rx2 += s.w_m * ppmMob + gapMob;
+            });
+          } else {
+            // Desktop & tablet: single crisp row in true 1:1 scale
+            var totalMetersW = 0, maxMetersH = 0;
+            SHAPES.forEach(function (s) { totalMetersW += s.w_m; if (s.h_m > maxMetersH) maxMetersH = s.h_m; });
+            var gapPx = mob ? 18 : 34;
+            var ppm = Math.min((usableW - gapPx * 3) / totalMetersW, usableH / Math.max(maxMetersH, 105));
+            var drawnW = totalMetersW * ppm + gapPx * 3;
+            var curX = (W - drawnW) / 2;
+            var midY = topY + usableH * 0.5;
+
+            SHAPES.forEach(function (s, idx) {
+              var sw = s.w_m * ppm;
+              var sh = s.h_m * ppm;
+              drawPolyItem(s, idx, curX, midY - sh / 2, ppm, false);
+              curX += sw + gapPx;
+            });
+          }
           ctx.restore();
         }
 

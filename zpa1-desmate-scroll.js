@@ -274,7 +274,13 @@
         sticky.style.backgroundColor = 'rgb(' + bgR + ',' + bgG + ',' + bgB + ')';
 
         // Ground plane: lush green soil vs advancing concrete slab
-        var groundY = H * 0.45;
+        var stR = canvas.getBoundingClientRect();
+        var topEl = wrap.querySelector('.opdm-top');
+        var botEl = wrap.querySelector('.opdm-bottom');
+        var mob = W < 768;
+        var safeTop = (topEl ? (topEl.getBoundingClientRect().bottom - stR.top) : 180) + 14;
+        var safeBot = (botEl ? (botEl.getBoundingClientRect().top - stR.top) : (H - 120)) - 12;
+        var groundY = mob ? (safeTop + Math.min(34, Math.max(12, (safeBot - safeTop) * 0.08))) : (H * 0.45);
         ctx.fillStyle = '#D6E8D8';
         ctx.fillRect(0, groundY, W, H - groundY);
 
@@ -311,17 +317,19 @@
         }
 
         // Draw all 153 trees
-        var padX = W < 768 ? 20 : 48;
+        var padX = mob ? 18 : 48;
         var spanX = W - padX * 2;
+        var mobMinY = groundY + 28;
+        var mobMaxY = Math.max(mobMinY + 60, safeBot - 10);
         var standingCount = 0;
         for (var i = 0; i < trees.length; i++) {
           var tr = trees[i];
           var tx = padX + tr.x * spanX;
-          var ty = tr.y * H;
+          var ty = mob ? (mobMinY + ((tr.y - 0.54) / 0.25) * (mobMaxY - mobMinY)) : (tr.y * H);
           var localFall = clamp01((cutP * 1.18 - tr.order) / 0.16);
           var relight = tr.isCaj ? vetoP : 0;
           if (localFall < 0.5 || relight > 0.5) standingCount++;
-          drawTree(tx, ty, tr.s * (W < 768 ? 0.68 : 1.0), localFall, relight, tr.tone, tr.dir, tr.kind);
+          drawTree(tx, ty, tr.s * (mob ? 0.78 : 1.0), localFall, relight, tr.tone, tr.dir, tr.kind);
         }
 
         // Update live counters & editorial caption (exact 9.608 m² for Cajazeiras veto!)

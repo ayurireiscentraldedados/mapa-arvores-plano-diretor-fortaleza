@@ -43,8 +43,8 @@
       '.opz-track{position:relative;width:100%;height:260vh;min-height:1600px;background:#0B0F0C;border-top:1px solid #1E2722;}',
       '.opz-sticky{position:sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;background:#0B0F0C;}',
       '.opz-stage{position:absolute;inset:0;width:100%;height:100%;will-change:transform;transform-origin:62% 50%;}',
-      '.opz-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.88) contrast(1.08);}',
       '.opz-svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;}',
+      '.opz-sat-img{filter:brightness(0.88) contrast(1.08);}',
       '.opz-vig{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(9,13,10,0.45) 0%,rgba(9,13,10,0.05) 35%,rgba(9,13,10,0.12) 65%,rgba(9,13,10,0.82) 100%);pointer-events:none;}',
       '.opz-hud{position:absolute;top:82px;left:28px;right:28px;width:auto!important;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none;}',
       '.opz-pill{width:auto!important;background:#141413;border:1px solid rgba(255,255,255,0.2);border-radius:3px;padding:6px 12px;color:#FFFFFF;font-size:13px;font-weight:700;}',
@@ -116,9 +116,10 @@
     }
   ];
 
-  function buildSVG(meta, idx) {
+  function buildSVG(meta, idx, altText) {
     var col = meta.color;
     var patId = 'opzHatch' + idx;
+    var imgUrl = ASSET_BASE + meta.img;
     var pathsHtml = meta.paths.map(function (d) {
       return '<path class="opz-poly-fill" d="' + d + '" fill="' + col + '" fill-opacity="0" stroke="none"/>'
         + '<path class="opz-poly-hatch" d="' + d + '" fill="url(#' + patId + ')" fill-opacity="0" stroke="none"/>'
@@ -128,11 +129,12 @@
     var dotsHtml = meta.dots.map(function (pt) {
       return '<circle class="opz-crown" cx="' + pt[0] + '" cy="' + pt[1] + '" r="5.2" fill="#FACC15" stroke="#141413" stroke-width="1.3" opacity="0"/>';
     }).join('');
-    return '<svg class="opz-svg" viewBox="0 0 ' + meta.w + ' ' + meta.h + '" preserveAspectRatio="xMidYMid slice">'
+    return '<svg class="opz-svg" data-w="' + meta.w + '" data-h="' + meta.h + '" viewBox="0 0 ' + meta.w + ' ' + meta.h + '" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + altText + '">'
       + '<defs><pattern id="' + patId + '" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
       + '<rect width="12" height="12" fill="rgba(20,20,19,0.45)"/>'
       + '<line x1="0" y1="0" x2="0" y2="12" stroke="rgba(255,255,255,0.55)" stroke-width="3"/>'
       + '</pattern></defs>'
+      + '<image class="opz-sat-img" href="' + imgUrl + '" x="0" y="0" width="' + meta.w + '" height="' + meta.h + '" preserveAspectRatio="none"/>'
       + pathsHtml + '<g>' + dotsHtml + '</g></svg>';
   }
 
@@ -181,7 +183,8 @@
         scrub: 0.35,
         onUpdate: function (self) {
           var p = self.progress;
-          if (stage) stage.style.transform = 'scale(' + (1 + p * 0.16).toFixed(4) + ')';
+          var zAmt = window.innerWidth < 768 ? 0.06 : 0.16;
+          if (stage) stage.style.transform = 'scale(' + (1 + p * zAmt).toFixed(4) + ')';
           if (barEl) barEl.style.width = (p * 100).toFixed(1) + '%';
 
           // 0.05 -> 0.36: draw polygon outline
@@ -248,8 +251,7 @@
         return '<div class="opz-track ' + s.cls + '">'
           + '  <div class="opz-sticky">'
           + '    <div class="opz-stage">'
-          + '      <img class="opz-img" src="' + ASSET_BASE + sat.img + '" alt="Satélite de ' + s.hud + '">'
-          + buildSVG(sat, idx)
+          + buildSVG(sat, idx, 'Satélite de ' + s.hud)
           + '    </div>'
           + '    <div class="opz-vig"></div>'
           + '    <div class="opz-hud">'
@@ -267,6 +269,21 @@
           + '  </div>'
           + '</div>';
       }).join('');
+
+      function updateViewBoxes() {
+        var isMob = window.innerWidth < 768;
+        wrap.querySelectorAll('.opz-svg').forEach(function (svg) {
+          var mw = svg.getAttribute('data-w') || '1400';
+          var mh = svg.getAttribute('data-h') || '840';
+          // On portrait mobile, center viewBox at x=896 (centroid of all 4 polygons) with full 840px height
+          svg.setAttribute('viewBox', isMob ? '646 0 500 840' : ('0 0 ' + mw + ' ' + mh));
+        });
+        wrap.querySelectorAll('.opz-stage').forEach(function (stEl) {
+          stEl.style.transformOrigin = isMob ? '50% 50%' : '62% 50%';
+        });
+      }
+      updateViewBoxes();
+      window.addEventListener('resize', updateViewBoxes);
 
       ensureGSAP(function () { wireGSAP(wrap); });
     });

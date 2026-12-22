@@ -58,8 +58,10 @@
       '.opdc-credit{width:auto!important;font-size:11.5px;font-weight:700;color:#5C5B56;text-align:right;white-space:nowrap;}',
 
       '@media (max-width:767px){',
-      '  .opdc-top{padding:68px 14px 0;flex-direction:column;gap:8px;}',
-      '  .opdc-clock{text-align:left;}',
+      '  .opdc-top{padding:68px 14px 0;flex-direction:column;align-items:flex-start;gap:8px;}',
+      '  .opdc-clock{text-align:left;padding-left:10px;display:flex;align-items:baseline;gap:10px;}',
+      '  .opdc-year{font-size:36px;}',
+      '  .opdc-ylbl{margin-top:0;font-size:12.5px;}',
       '  .opdc-bot{padding:0 14px 12px;flex-direction:column;align-items:stretch;gap:6px;}',
       '  .opdc-cap{max-width:100%;padding:9px 12px;}',
       '  .opdc-credit{text-align:left;font-size:10.5px;}',
@@ -272,10 +274,14 @@
         ctx.beginPath(); ctx.arc(curMx, tlY, 6, 0, 6.283); ctx.fill();
 
         // Scale trees strictly to fit inside availTreeH (tallest lobe reaches ~235 * sc)
-        var baseSc = Math.min(W < 768 ? 0.54 : 0.78, (availTreeH * 0.88) / 235);
+        var narrow = W < 640;
+        var baseSc = Math.min(narrow ? 0.72 : (W < 768 ? 0.62 : 0.78), (availTreeH * 0.86) / 235);
+        var activeGrove = narrow
+          ? [GROVE[0], GROVE[1], GROVE[3], GROVE[5], GROVE[7], GROVE[9], GROVE[10]]
+          : GROVE;
 
-        // Draw all 11 trees balanced strictly inside [tlL .. tlR]!
-        GROVE.forEach(function (tr) {
+        // Draw grove balanced strictly inside [tlL .. tlR]!
+        activeGrove.forEach(function (tr) {
           var tx = tlL + ((tr.xf - 0.08) / 0.84) * (tlR - tlL);
           var ty = groundY + tr.dy;
           var sc = tr.sc * baseSc;
