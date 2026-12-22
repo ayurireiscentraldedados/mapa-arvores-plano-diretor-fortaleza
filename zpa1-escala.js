@@ -134,33 +134,34 @@
 
       function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
 
-      function drawPitch(px, py, pw, ph, alpha) {
+      function drawPitch(px, py, pw, ph, alpha, showLabel) {
         if (alpha <= 0.02) return;
         ctx.save();
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = 'rgba(22, 163, 74, 0.08)';
+        // Bold stadium-green pitch with crisp white markings so it is IMPOSSIBLE to miss!
+        ctx.fillStyle = 'rgba(21, 128, 61, 0.84)';
         ctx.fillRect(px, py, pw, ph);
-        ctx.strokeStyle = '#15803D';
-        ctx.lineWidth = 1.6;
-        ctx.setLineDash([5, 4]);
-        ctx.strokeRect(px, py, pw, ph);
-        ctx.setLineDash([]);
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(px + 2, py + 2, pw - 4, ph - 4);
         // Center line & circle
         ctx.beginPath();
-        ctx.moveTo(px + pw / 2, py); ctx.lineTo(px + pw / 2, py + ph);
+        ctx.moveTo(px + pw / 2, py + 2); ctx.lineTo(px + pw / 2, py + ph - 2);
         ctx.stroke();
         ctx.beginPath();
-        ctx.arc(px + pw / 2, py + ph / 2, ph * 0.14, 0, 6.283);
+        ctx.arc(px + pw / 2, py + ph / 2, Math.min(pw, ph) * 0.16, 0, 6.283);
         ctx.stroke();
         // Penalty boxes
-        var bw = pw * 0.15, bh = ph * 0.56;
-        ctx.strokeRect(px, py + (ph - bh) / 2, bw, bh);
-        ctx.strokeRect(px + pw - bw, py + (ph - bh) / 2, bw, bh);
+        var bw = pw * 0.16, bh = ph * 0.56;
+        ctx.strokeRect(px + 2, py + (ph - bh) / 2, bw, bh);
+        ctx.strokeRect(px + pw - bw - 2, py + (ph - bh) / 2, bw, bh);
 
-        ctx.fillStyle = '#15803D';
-        ctx.font = '800 12px "Roboto Condensed", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('1 campo de futebol oficial (105m × 68m = 7.140 m²)', px + pw / 2, py - 10);
+        if (showLabel) {
+          ctx.fillStyle = '#141413';
+          ctx.font = '800 13px "Roboto Condensed", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('1 campo de futebol oficial (105m × 68m = 7.140 m²)', px + pw / 2, py - 10);
+        }
         ctx.restore();
       }
 
@@ -180,34 +181,26 @@
         var mob = W < 768;
         var padX = mob ? 16 : Math.max(36, (W - 1080) / 2);
         var usableW = W - padX * 2;
-        var topY = mob ? 176 : 186;
-        var botY = H - (mob ? 148 : 150);
-        var usableH = Math.max(140, botY - topY);
+        var topY = mob ? 164 : 172;
+        var botY = H - (mob ? 172 : 176);
+        var usableH = Math.max(120, botY - topY);
 
-        // Compute true 1:1 meters-to-pixels scale so all 4 polygons fit side-by-side!
+        // Compute true 1:1 meters-to-pixels scale so all 4 polygons fit side-by-side with plenty of bottom margin!
         var totalMetersW = 0, maxMetersH = 0;
         SHAPES.forEach(function (s) { totalMetersW += s.w_m; if (s.h_m > maxMetersH) maxMetersH = s.h_m; });
         var gapPx = mob ? 14 : 34;
-        var ppm = Math.min((usableW - gapPx * 3) / totalMetersW, (usableH - 46) / Math.max(maxMetersH, 105));
+        var ppm = Math.min((usableW - gapPx * 3) / totalMetersW, (usableH - 36) / Math.max(maxMetersH, 105));
 
         // Phase 1 (0 -> 0.30): Polygons + 153 real crowns appear in 1:1 scale
-        // Phase 2 (0.32 -> 0.66): Official soccer pitch (105m x 68m) slides in for physical reference
-        var pitchAlpha = clamp01((p - 0.30) / 0.16) * (1 - clamp01((p - 0.72) / 0.12));
+        // Phase 2 (0.32 -> 0.70): Bold stadium-green soccer pitches appear ON TOP in exact 1:1 scale!
+        var pitchAlpha = clamp01((p - 0.30) / 0.14) * (1 - clamp01((p - 0.72) / 0.12));
         // Phase 3 (0.72 -> 1.0): Mayor's veto highlights Cajazeiras green vs 3 remaining lots in terracotta
         var vetoP = clamp01((p - 0.72) / 0.16);
 
-        // Compute centered horizontal starting X
         var drawnW = totalMetersW * ppm + gapPx * 3;
-        var curX = (W - drawnW) / 2;
-        var midY = topY + usableH * 0.48;
-
-        // Draw soccer pitch behind Cajazeiras / center-left during Phase 2
-        if (pitchAlpha > 0.02) {
-          var pw = 105 * ppm, ph = 68 * ppm;
-          var slideX = curX + (SHAPES[0].w_m * ppm - pw) * 0.5;
-          var slideY = midY - ph / 2;
-          drawPitch(slideX, slideY, pw, ph, pitchAlpha);
-        }
+        var startX = (W - drawnW) / 2;
+        var curX = startX;
+        var midY = topY + usableH * 0.44;
 
         // Draw each of the 4 real polygons + their exact real tree crowns!
         SHAPES.forEach(function (s, idx) {
@@ -222,7 +215,6 @@
             : (s.pct >= 30 ? 'rgba(22, 163, 74, 0.14)' : 'rgba(200, 64, 32, 0.12)');
           var strokeCol = isSaved ? '#15803D' : (vetoP > 0.35 ? '#C84020' : '#141413');
 
-          // Polygon rings
           ctx.fillStyle = fillCol;
           ctx.strokeStyle = strokeCol;
           ctx.lineWidth = isSaved ? 2.6 : 2;
@@ -238,9 +230,9 @@
             ctx.stroke();
           });
 
-          // Exact real tree crowns inside the polygon!
           var crownCol = isSaved ? '#15803D' : (vetoP > 0.35 ? '#C84020' : '#15803D');
           ctx.fillStyle = crownCol;
+          ctx.globalAlpha = 1 - pitchAlpha * 0.55;
           s.crowns.forEach(function (c) {
             var cx = ox + c[0] * ppm;
             var cy = oy + c[1] * ppm;
@@ -249,26 +241,39 @@
             ctx.arc(cx, cy, cr, 0, 6.283);
             ctx.fill();
           });
+          ctx.globalAlpha = 1;
 
-          // Labels cleanly anchored below each real polygon
+          // Labels cleanly anchored below each real polygon (guaranteed above bottom caption!)
           var lx = ox + sw / 2;
-          var ly = midY + Math.max(sh / 2, 42) + 18;
+          var ly = midY + sh / 2 + 12;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
           ctx.fillStyle = '#141413';
-          ctx.font = '800 ' + (mob ? '11.5px' : '14px') + ' "Roboto Condensed", sans-serif';
+          ctx.font = '800 ' + (mob ? '11px' : '13.5px') + ' "Roboto Condensed", sans-serif';
           ctx.fillText(mob && idx === 1 ? 'Mondubim (BB)' : mob && idx === 2 ? 'Mondubim (OM)' : mob && idx === 3 ? 'Itaperi' : s.name, lx, ly);
 
           ctx.fillStyle = isSaved ? '#15803D' : '#C84020';
-          ctx.font = '800 ' + (mob ? '11px' : '13px') + ' "Roboto Condensed", sans-serif';
-          ctx.fillText(s.arv + ' árvores · ' + String(s.pct).replace('.', ',') + '% verde', lx, ly + 17);
+          ctx.font = '800 ' + (mob ? '10.5px' : '12.5px') + ' "Roboto Condensed", sans-serif';
+          ctx.fillText(s.arv + ' árvores · ' + String(s.pct).replace('.', ',') + '% verde', lx, ly + 15);
 
           ctx.fillStyle = '#6B6860';
-          ctx.font = '600 ' + (mob ? '10px' : '12px') + ' "Roboto Condensed", sans-serif';
-          ctx.fillText(s.m2.toLocaleString('pt-BR') + ' m²' + (isSaved ? ' · Veto anunciado' : ''), lx, ly + 33);
+          ctx.font = '600 ' + (mob ? '10px' : '11.5px') + ' "Roboto Condensed", sans-serif';
+          ctx.fillText(s.m2.toLocaleString('pt-BR') + ' m²' + (isSaved ? ' · Veto anunciado' : ''), lx, ly + 29);
 
           curX += sw + gapPx;
         });
+
+        // Draw 3 bold stadium-green official soccer pitches ON TOP of Cajazeiras during Phase 2!
+        if (pitchAlpha > 0.02) {
+          var pw = 105 * ppm, ph = 68 * ppm;
+          var pGap = 6;
+          var total3W = pw * 3 + pGap * 2;
+          var pStartX = startX + (SHAPES[0].w_m * ppm - total3W) / 2;
+          var pY = midY - ph / 2;
+          for (var f = 0; f < 3; f++) {
+            drawPitch(pStartX + f * (pw + pGap), pY, pw, ph, pitchAlpha, f === 1);
+          }
+        }
 
         // Update top-right scale pill & bottom editorial caption
         if (p < 0.32) {
@@ -281,8 +286,8 @@
           elMet.textContent = '6,5 campos';
           elMetS.textContent = '46.199 m² (2,0 campos verdes)';
           elCap.className = 'ope-cap green';
-          elCapT.textContent = 'Comparado a um campo de futebol oficial';
-          elCapP.innerHTML = 'O retângulo tracejado tem o tamanho real de um campo oficial (<strong>7.140 m²</strong>). Só o terreno de Cajazeiras equivale a mais de <strong>3 campos inteiros</strong>.';
+          elCapT.textContent = 'Comparado a campos de futebol oficiais';
+          elCapP.innerHTML = 'Cada retângulo verde tem o tamanho real de um campo oficial (<strong>105m × 68m = 7.140 m²</strong>). Só Cajazeiras equivale a mais de <strong>3 campos inteiros</strong>; os quatro terrenos somam <strong>6,5 campos</strong>.';
         } else {
           elMet.textContent = '47 árvores';
           elMetS.textContent = 'Seguem sem ZPA 1 após o veto';

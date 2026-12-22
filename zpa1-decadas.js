@@ -49,26 +49,20 @@
       '.opdc-year.grow{color:#15803D;}',
       '.opdc-ylbl{font-size:13px;font-weight:700;color:#5C5B56;margin-top:4px;}',
 
-      '.opdc-bot{position:relative;z-index:3;width:100%;max-width:1120px;margin:0 auto;padding:0 32px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none;}',
-      '.opdc-cap{width:auto!important;max-width:520px;background:rgba(255,255,255,0.96);border-left:4px solid #15803D;padding:11px 16px;}',
+      '.opdc-bot{position:relative;z-index:3;width:100%;max-width:1120px;margin:0 auto;padding:0 32px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none;}',
+      '.opdc-cap{width:auto!important;max-width:540px;background:rgba(255,255,255,0.96);border-left:4px solid #15803D;padding:10px 15px;}',
       '.opdc-cap.cut{border-left-color:#C84020;}',
-      '.opdc-cap-t{font-size:17px;font-weight:800;color:#141413;line-height:1.14;margin-bottom:3px;}',
-      '.opdc-cap-p{font-size:14.5px;color:#2D2C29;line-height:1.4;}',
+      '.opdc-cap-t{font-size:16.5px;font-weight:800;color:#141413;line-height:1.14;margin-bottom:3px;}',
+      '.opdc-cap-p{font-size:14px;color:#2D2C29;line-height:1.38;}',
       '.opdc-cap-p strong{color:#141413;font-weight:800;}',
-
-      '.opdc-gauge{width:auto!important;min-width:200px;background:rgba(255,255,255,0.94);padding:10px 14px;border-left:2px solid #141413;}',
-      '.opdc-g-row{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#2D2C29;margin-bottom:4px;}',
-      '.opdc-g-row b{font-variant-numeric:tabular-nums;}',
-      '.opdc-g-bar{width:100%;height:5px;background:#E5E2D9;border-radius:3px;overflow:hidden;margin-bottom:8px;}',
-      '.opdc-g-bar:last-child{margin-bottom:0;}',
-      '.opdc-g-fill{height:100%;background:#15803D;}',
+      '.opdc-credit{width:auto!important;font-size:11.5px;font-weight:700;color:#6B6860;text-align:right;}',
 
       '@media (max-width:767px){',
       '  .opdc-top{padding:68px 14px 0;flex-direction:column;gap:8px;}',
       '  .opdc-clock{text-align:left;}',
-      '  .opdc-bot{padding:0 14px 14px;flex-direction:column;align-items:stretch;gap:8px;}',
+      '  .opdc-bot{padding:0 14px 12px;flex-direction:column;align-items:stretch;gap:6px;}',
       '  .opdc-cap{max-width:100%;padding:9px 12px;}',
-      '  .opdc-gauge{min-width:0;}',
+      '  .opdc-credit{text-align:left;font-size:10.5px;}',
       '}'
     ].join('');
     document.head.appendChild(st);
@@ -114,15 +108,10 @@
         + '    </div>'
         + '    <div class="opdc-bot">'
         + '      <div class="opdc-cap" id="opdcCap">'
-        + '        <div class="opdc-cap-t" id="opdcCapT">Sombra e drenagem já prontas</div>'
-        + '        <div class="opdc-cap-p" id="opdcCapP">Uma árvore adulta retém água da chuva no solo, abriga fauna e reduz o calor no entorno imediato.</div>'
+        + '        <div class="opdc-cap-t" id="opdcCapT">Mata adulta já formada</div>'
+        + '        <div class="opdc-cap-p" id="opdcCapP">As árvores adultas dos terrenos de ZPA 1 retêm água da chuva no solo, abrigam fauna e aliviam o calor no entorno.</div>'
         + '      </div>'
-        + '      <div class="opdc-gauge">'
-        + '        <div class="opdc-g-row"><span>Sombra e resfriamento</span><b id="opdcShade">100%</b></div>'
-        + '        <div class="opdc-g-bar"><div class="opdc-g-fill" id="opdcShadeB" style="width:100%"></div></div>'
-        + '        <div class="opdc-g-row"><span>Infiltração de água</span><b id="opdcWater">100%</b></div>'
-        + '        <div class="opdc-g-bar"><div class="opdc-g-fill" id="opdcWaterB" style="width:100%"></div></div>'
-        + '      </div>'
+        + '      <div class="opdc-credit">Fonte: Entrevista com Juliana Borges (CRBio-05) e dados LAI/Seuma · Ilustração: Ayuri Reis · Central de Dados O POVO+</div>'
         + '    </div>'
         + '  </div>'
         + '</div>';
@@ -134,10 +123,21 @@
       var elCap = wrap.querySelector('#opdcCap');
       var elCapT = wrap.querySelector('#opdcCapT');
       var elCapP = wrap.querySelector('#opdcCapP');
-      var elSh = wrap.querySelector('#opdcShade');
-      var elShB = wrap.querySelector('#opdcShadeB');
-      var elWa = wrap.querySelector('#opdcWater');
-      var elWaB = wrap.querySelector('#opdcWaterB');
+
+      // 11 organic grove trees across the horizon (varied size, position, and subtle growth timing!)
+      var GROVE = [
+        { xf: 0.11, sc: 0.72, dy: -6, lag: 0.06, dir: -1 },
+        { xf: 0.19, sc: 0.88, dy: 2, lag: 0.02, dir: 1 },
+        { xf: 0.27, sc: 0.68, dy: -10, lag: 0.08, dir: -1 },
+        { xf: 0.35, sc: 0.96, dy: 4, lag: 0.00, dir: 1 },
+        { xf: 0.43, sc: 0.80, dy: -4, lag: 0.05, dir: -1 },
+        { xf: 0.50, sc: 1.04, dy: 6, lag: 0.01, dir: 1 },
+        { xf: 0.58, sc: 0.78, dy: -7, lag: 0.07, dir: -1 },
+        { xf: 0.66, sc: 0.94, dy: 3, lag: 0.02, dir: 1 },
+        { xf: 0.74, sc: 0.72, dy: -9, lag: 0.06, dir: -1 },
+        { xf: 0.82, sc: 0.86, dy: 2, lag: 0.03, dir: 1 },
+        { xf: 0.89, sc: 0.70, dy: -5, lag: 0.08, dir: -1 }
+      ];
 
       var W = 1200, H = 680, dpr = 1, curP = 0;
 
@@ -234,90 +234,84 @@
         ctx.fillStyle = 'rgb(' + skyR + ',' + skyG + ',' + skyB + ')';
         ctx.fillRect(0, 0, W, H);
 
-        var groundY = H * 0.62;
+        var groundY = H * 0.58;
         ctx.fillStyle = heatFactor > 0.55 ? '#E6DEC8' : '#DCEAD9';
         ctx.fillRect(0, groundY, W, H - groundY);
         ctx.strokeStyle = 'rgba(20,20,19,0.16)';
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(W, groundY); ctx.stroke();
 
-        // Timeline ticks along the horizon (2026 -> 2056)
+        // Timeline bar safely above the bottom caption (NEVER overlaps text!)
         var tlL = W < 768 ? 24 : Math.max(48, (W - 1040) / 2);
         var tlR = W - tlL;
-        var tlY = groundY + 40;
-        ctx.strokeStyle = 'rgba(20,20,19,0.22)';
+        var tlY = groundY + 34;
+        ctx.strokeStyle = 'rgba(20,20,19,0.24)';
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(tlL, tlY); ctx.lineTo(tlR, tlY); ctx.stroke();
 
         var marks = [2026, 2030, 2036, 2042, 2048, 2056];
         ctx.font = '700 12px "Roboto Condensed", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#5C5B56';
+        ctx.fillStyle = '#45433E';
         marks.forEach(function (yr) {
           var mx = tlL + ((yr - 2026) / 30) * (tlR - tlL);
           ctx.beginPath(); ctx.moveTo(mx, tlY - 5); ctx.lineTo(mx, tlY + 5); ctx.stroke();
-          ctx.fillText(String(yr), mx, tlY + 18);
+          ctx.fillText(String(yr), mx, tlY + 17);
         });
         var curYear = p < 0.28 ? 2026 : Math.round(2027 + growT * 29);
         var curMx = tlL + ((curYear - 2026) / 30) * (tlR - tlL);
         ctx.fillStyle = p < 0.16 ? '#15803D' : (p < 0.36 ? '#C84020' : '#15803D');
         ctx.beginPath(); ctx.arc(curMx, tlY, 6, 0, 6.283); ctx.fill();
 
-        var treeX = W * 0.5;
-        var maxSc = Math.min(W < 768 ? 0.78 : 1.06, H / 720);
+        var baseSc = Math.min(W < 768 ? 0.56 : 0.76, H / 900);
 
-        // Ground shade pool (shrinks immediately when cut, recovers slowly over 30 years!)
-        var shadeR = (138 * maxSc) * (servicePct / 100);
-        if (shadeR > 4) {
-          ctx.fillStyle = 'rgba(21, 128, 61, 0.18)';
-          ctx.beginPath();
-          ctx.ellipse(treeX, groundY + 6, shadeR, shadeR * 0.16, 0, 0, 6.283);
-          ctx.fill();
-        }
+        // Draw all 11 trees in the grove!
+        GROVE.forEach(function (tr) {
+          var tx = W * tr.xf;
+          var ty = groundY + tr.dy;
+          var sc = tr.sc * baseSc;
 
-        // Adult tree (standing then felled)
-        if (p < 0.30) {
-          if (cutT > 0.05) {
-            ctx.fillStyle = '#5C4028';
-            ctx.fillRect(treeX - 10 * maxSc, groundY - 14 * maxSc, 20 * maxSc, 16 * maxSc);
+          // Ground shade pool
+          var shadeR = (96 * sc) * (servicePct / 100);
+          if (shadeR > 3) {
+            ctx.fillStyle = 'rgba(21, 128, 61, 0.14)';
+            ctx.beginPath();
+            ctx.ellipse(tx, ty + 4, shadeR, shadeR * 0.16, 0, 0, 6.283);
+            ctx.fill();
           }
-          drawOrganicTree(treeX, groundY, maxSc, cutT, 1 - cutT * 0.95);
-        } else {
-          // Old stump stays quietly to the left while the 2027 sapling grows slowly beside it!
-          ctx.fillStyle = '#6B4F35';
-          ctx.fillRect(treeX - 58 * maxSc, groundY - 12 * maxSc, 18 * maxSc, 14 * maxSc);
-          ctx.fillStyle = '#5C5B56';
-          ctx.font = '700 11px "Roboto Condensed", sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('Árvore cortada em 2026', treeX - 49 * maxSc, groundY + 16);
 
-          // Growing sapling (starts tiny 0.12 -> reaches 1.0 over 30 years!)
-          var sapSc = lerp(0.14, 1.0, Math.pow(growT, 1.15)) * maxSc;
-          drawOrganicTree(treeX + 26 * maxSc, groundY, sapSc, 0, 1);
-        }
+          if (p < 0.30) {
+            var localCut = clamp01((cutT - tr.lag * 0.5) / 0.85);
+            if (localCut > 0.05) {
+              ctx.fillStyle = '#5C4028';
+              ctx.fillRect(tx - 8 * sc, ty - 10 * sc, 16 * sc, 12 * sc);
+            }
+            drawOrganicTree(tx, ty, sc, localCut * tr.dir, 1 - localCut * 0.96);
+          } else {
+            // Cut stump beside each growing 2027 sapling
+            ctx.fillStyle = '#6B4F35';
+            ctx.fillRect(tx - 24 * sc, ty - 8 * sc, 12 * sc, 10 * sc);
+            var localGrow = clamp01((growT - tr.lag * 0.6) / (1 - tr.lag * 0.6));
+            var sapSc = lerp(0.14, 1.0, Math.pow(localGrow, 1.15)) * sc;
+            drawOrganicTree(tx + 10 * sc, ty, sapSc, 0, 1);
+          }
+        });
 
-        // Update clock, gauges, and grounded journalistic captions
+        // Update clock and grounded journalistic captions (no shadow/water gauge box!)
         elYear.textContent = curYear;
-        elSh.textContent = servicePct + '%';
-        elShB.style.width = servicePct + '%';
-        elWa.textContent = servicePct + '%';
-        elWaB.style.width = servicePct + '%';
-        var barCol = servicePct < 45 ? '#C84020' : '#15803D';
-        elShB.style.backgroundColor = barCol;
-        elWaB.style.backgroundColor = barCol;
 
         if (p < 0.16) {
           elYear.className = 'opdc-year grow';
-          elYLbl.textContent = 'Árvore adulta preservada';
+          elYLbl.textContent = 'Mata adulta preservada';
           elCap.className = 'opdc-cap';
-          elCapT.textContent = 'Sombra e drenagem já prontas';
-          elCapP.innerHTML = 'Uma árvore adulta nos terrenos de ZPA 1 já segura a água da chuva no solo, abriga fauna e reduz o calor no entorno.';
+          elCapT.textContent = 'Mata adulta já formada';
+          elCapP.innerHTML = 'As árvores adultas dos terrenos de ZPA 1 seguram a água da chuva no solo, abrigam fauna e aliviam o calor no entorno.';
         } else if (p < 0.34) {
           elYear.className = 'opdc-year cut';
-          elYLbl.textContent = 'Corte em 1 dia · Nova muda plantada';
+          elYLbl.textContent = 'Corte em 1 dia · Mudas plantadas';
           elCap.className = 'opdc-cap cut';
-          elCapT.textContent = 'O corte é imediato; a sombra desaparece na hora';
-          elCapP.innerHTML = 'Entre 2022 e 2025, Fortaleza autorizou a derrubada de <strong>6.683 árvores (5 por dia)</strong>. Uma muda recém-plantada entrega quase zero sombra nos primeiros anos.';
+          elCapT.textContent = 'O corte é imediato; o verde desaparece na hora';
+          elCapP.innerHTML = 'Entre 2022 e 2025, Fortaleza autorizou a derrubada de <strong>6.683 árvores (5 por dia)</strong>. Mudas recém-plantadas levam anos para formar copa.';
         } else if (curYear < 2046) {
           elYear.className = 'opdc-year';
           elYLbl.textContent = (curYear - 2026) + ' anos após o corte';
@@ -328,7 +322,7 @@
           elYear.className = 'opdc-year grow';
           elYLbl.textContent = (curYear - 2026) + ' anos após o corte';
           elCap.className = 'opdc-cap';
-          elCapT.textContent = 'Só em 2056 a copa volta ao tamanho original';
+          elCapT.textContent = 'Só em 2056 o bosque volta ao porte original';
           elCapP.innerHTML = 'Como resume a especialista: <strong>“só os filhos das crianças de hoje vão ver algum benefício, porque a geração de hoje só vai ver o malefício.”</strong>';
         }
       }
