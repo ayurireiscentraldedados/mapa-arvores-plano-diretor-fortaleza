@@ -287,37 +287,62 @@
         if (pitchSceneAlpha > 0.02) {
           ctx.save();
           ctx.globalAlpha = pitchSceneAlpha;
-          // Reveal pitches progressively from left to right as user scrolls through Stage 2!
-          var revealP = clamp01((p - 0.34) / 0.24);
+          // Reveal all 6.5 pitches crisply before the middle of Stage 2
+          var revealP = clamp01((p - 0.34) / 0.14);
           var colsP = mob ? 3 : 4;
           var rowsP = mob ? 3 : 2;
           var pGapX = mob ? 10 : 18;
           var pGapY = mob ? 12 : 16;
           var maxGridW = Math.min(usableW, 980);
           var cellW = (maxGridW - pGapX * (colsP - 1)) / colsP;
-          var cellH = Math.min(cellW * (68 / 105), (usableH - 36 - pGapY * (rowsP - 1)) / rowsP);
+          var cellH = Math.min(cellW * (68 / 105), (usableH - 40 - pGapY * (rowsP - 1)) / rowsP);
           cellW = cellH * (105 / 68);
           var gridW = cellW * colsP + pGapX * (colsP - 1);
           var gridH = cellH * rowsP + pGapY * (rowsP - 1);
           var gx0 = (W - gridW) / 2;
-          var gy0 = topY + (usableH - gridH) / 2 + 12;
+          var gy0 = topY + (usableH - gridH) / 2 + 16;
 
-          // Clean bracket header above the pitches
-          ctx.textBaseline = 'bottom';
+          // Single centered non-overlapping legend line above the pitches!
+          var legY = gy0 - 14;
+          ctx.textBaseline = 'middle';
+          ctx.font = '800 ' + (mob ? '11.5px' : '13.5px') + ' "Roboto Condensed", sans-serif';
+          var seg1 = '2,0 campos verdes (14.574 m²)';
+          var seg2 = '4,5 ocupados (31.625 m²)';
+          var seg3 = 'Total: 6,5 campos';
+          var w1 = ctx.measureText(seg1).width;
+          var w2 = ctx.measureText(seg2).width;
+          var w3 = ctx.measureText(seg3).width;
+          var gapL = mob ? 12 : 22;
+          var totalLegW = (12 + 6 + w1) + gapL + (12 + 6 + w2) + (mob ? 0 : (gapL + w3));
+          var lx0 = (W - totalLegW) / 2;
+
+          // Green swatch + text
+          ctx.fillStyle = '#16A34A';
+          ctx.fillRect(lx0, legY - 5, 11, 11);
           ctx.textAlign = 'left';
           ctx.fillStyle = '#15803D';
-          ctx.font = '800 ' + (mob ? '12px' : '14px') + ' "Roboto Condensed", sans-serif';
-          ctx.fillText('2,0 campos de área verde (14.574 m² · 153 árvores)', gx0, gy0 - 10);
+          ctx.fillText(seg1, lx0 + 16, legY + 1);
 
-          ctx.textAlign = 'right';
-          ctx.fillStyle = '#5C5B56';
-          ctx.font = '700 ' + (mob ? '11.5px' : '13.5px') + ' "Roboto Condensed", sans-serif';
-          ctx.fillText('+ 4,5 campos já ocupados (31.625 m²) = 6,5 campos no total', gx0 + gridW, gy0 - 10);
+          // Gray swatch + text
+          var lx2 = lx0 + 16 + w1 + gapL;
+          ctx.fillStyle = '#D5D2C8';
+          ctx.fillRect(lx2, legY - 5, 11, 11);
+          ctx.strokeStyle = '#9E9B90';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(lx2, legY - 5, 11, 11);
+          ctx.fillStyle = '#45433E';
+          ctx.fillText(seg2, lx2 + 16, legY + 1);
+
+          if (!mob) {
+            var lx3 = lx2 + 16 + w2 + gapL;
+            ctx.fillStyle = '#141413';
+            ctx.fillText(seg3, lx3, legY + 1);
+          }
 
           // Draw 6 full pitches + 0.5 pitch = 6.5 pitches total!
           var totalSlots = [1, 1, 1, 1, 1, 1, 0.5];
           for (var k = 0; k < totalSlots.length; k++) {
-            var slotVis = clamp01((revealP * 7 - k * 0.75) / 1.2);
+            var slotVis = clamp01((revealP * 7 - k * 0.65) / 1.0);
             if (slotVis <= 0.02) continue;
             var r = Math.floor(k / colsP);
             var c = k % colsP;
@@ -327,15 +352,15 @@
             ctx.globalAlpha = pitchSceneAlpha * slotVis;
             drawCleanPitch(px, py, cellW, cellH, k < 2, totalSlots[k]);
 
-            // Label inside/below each group
+            // Label inside each pitch
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.font = '800 ' + (mob ? '11px' : '12.5px') + ' "Roboto Condensed", sans-serif';
-            ctx.fillStyle = k < 2 ? '#FFFFFF' : '#5C5B56';
+            ctx.font = '800 ' + (mob ? '10.5px' : '12px') + ' "Roboto Condensed", sans-serif';
+            ctx.fillStyle = k < 2 ? '#FFFFFF' : '#3B3A36';
             if (k < 2) {
               ctx.fillText('ÁREA VERDE #' + (k + 1), px + cellW / 2, py + cellH / 2);
             } else if (k < 6) {
-              ctx.fillText('ÁREA OCUPADA #' + (k - 1), px + cellW / 2, py + cellH / 2);
+              ctx.fillText('OCUPADA #' + (k - 1), px + cellW / 2, py + cellH / 2);
             } else {
               ctx.fillText('+0,5', px + (cellW * 0.5) / 2, py + cellH / 2);
             }
