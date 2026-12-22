@@ -49,8 +49,10 @@
       '.opz-hud{position:absolute;top:82px;left:28px;right:28px;width:auto!important;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none;}',
       '.opz-pill{width:auto!important;background:#141413;border:1px solid rgba(255,255,255,0.22);border-radius:3px;padding:6px 12px;color:#FFFFFF;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;}',
       '.opz-pill b{color:#4ADE80;margin-right:8px;}',
+      '.opz-track.alt .opz-pill b{color:#FB923C;}',
       '.opz-cnt{width:auto!important;background:#141413;border:1px solid rgba(255,255,255,0.22);border-radius:3px;padding:6px 14px;color:#FFFFFF;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.04em;}',
       '.opz-cnt em{font-style:normal;color:#4ADE80;font-size:16px;margin-right:5px;}',
+      '.opz-track.alt .opz-cnt em{color:#FB923C;}',
       '.opz-card-wrap{position:absolute;inset:0;width:100%;height:100%;z-index:3;display:flex;align-items:center;justify-content:flex-start;padding:0 28px;pointer-events:none;}',
       '.opz-card{pointer-events:auto;width:100%;max-width:400px;background:#FFFFFF;color:#141413;border:1.5px solid #141413;border-top:5px solid #16A34A;border-radius:4px;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,0.52);}',
       '.opz-card.alt{border-top-color:#D94826;}',
@@ -218,7 +220,7 @@
 
       wrap.innerHTML = SCENES.map(function (s) {
         var sat = SAT_DATA[s.key];
-        return '<div class="opz-track">'
+        return '<div class="opz-track ' + s.cls + '">'
           + '  <div class="opz-sticky">'
           + '    <div class="opz-stage">'
           + '      <img class="opz-img" src="' + ASSET_BASE + sat.img + '" alt="Satélite de ' + s.hud + '">'

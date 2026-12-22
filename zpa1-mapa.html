@@ -20,7 +20,9 @@
   .pill:hover{border-color:#141413;}
   .pill.on{background:#141413;color:#FFFFFF;border-color:#141413;}
   .pill b{color:#16A34A;margin-left:4px;}
+  .pill.alt b{color:#D94826;}
   .pill.on b{color:#4ADE80;}
+  .pill.alt.on b{color:#FB923C;}
   .fs-btn{border:1px solid #D5D2C8;background:#FFFFFF;width:32px;height:32px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#141413;}
   .fs-btn:hover{background:#F6F5F1;border-color:#141413;}
   #mapWrap{position:relative;flex:1;width:100%;min-height:300px;}
@@ -44,7 +46,7 @@
   .c-btn.pri{background:#141413;color:#FFFFFF;}
   .c-btn.pri.on{background:#15803D;border-color:#15803D;}
   .c-btn.sec{background:#FFFFFF;color:#141413;}
-  .credit{position:absolute;bottom:8px;right:8px;z-index:440;background:rgba(255,255,255,0.92);padding:3px 8px;border-radius:3px;font-size:11px;font-weight:700;color:#141413;pointer-events:none;}
+  .credit{position:absolute;bottom:10px;right:52px;z-index:440;background:rgba(255,255,255,0.92);padding:3px 8px;border-radius:3px;font-size:11px;font-weight:700;color:#141413;pointer-events:none;}
   .legend{position:absolute;bottom:10px;left:10px;z-index:440;background:#FFFFFF;border:1px solid #141413;border-radius:4px;padding:6px 10px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:12px;box-shadow:0 4px 12px rgba(0,0,0,0.22);}
   .legend span{display:inline-flex;align-items:center;gap:5px;}
   .dot-y{width:10px;height:10px;border-radius:50%;background:#FACC15;border:1.5px solid #141413;display:inline-block;}
@@ -132,7 +134,7 @@ map.fitBounds(allBounds.pad(0.18));
 var pillsEl = document.getElementById('pills');
 POLYS.forEach(function (p) {
   var b = document.createElement('button');
-  b.className = 'pill';
+  b.className = 'pill' + (p.arv < 20 ? ' alt' : '');
   b.dataset.id = p.id;
   b.innerHTML = p.title.split('·')[0].trim() + (p.id === 46 ? ' (Benjamim)' : p.id === 90 ? ' (Osmani)' : '') + '<b>' + p.arv + '</b>';
   b.onclick = function () { focusPoly(p.id); };
@@ -155,7 +157,7 @@ function focusPoly(id) {
   var p = POLYS.find(function (x) { return x.id === id; });
   if (!p) return;
   document.querySelectorAll('.pill').forEach(function (el) { el.classList.toggle('on', parseInt(el.dataset.id, 10) === id); });
-  map.flyToBounds(p.bb, { padding: [55, 55], maxZoom: 19, duration: 0.9 });
+  map.flyToBounds(p.bb, { paddingTopLeft: [40, 40], paddingBottomRight: [window.innerWidth > 680 ? 345 : 40, 50], maxZoom: 19, duration: 0.9 });
   document.getElementById('cTags').innerHTML = '<span class="c-tag">Proteção ambiental · PLC 0035/2026</span>' + (p.veto ? '<span class="c-tag veto">Alvo de veto</span>' : '');
   document.getElementById('cTitle').textContent = p.title;
   document.getElementById('cLoc').textContent = p.loc + ' · ' + p.disp;
