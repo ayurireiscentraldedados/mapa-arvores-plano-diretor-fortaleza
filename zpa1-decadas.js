@@ -40,8 +40,8 @@
       '.opdc-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}',
 
       '.opdc-top{position:relative;z-index:3;width:100%;max-width:1120px;margin:0 auto;padding:84px 32px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;pointer-events:none;}',
-      '.opdc-h{font-size:clamp(25px,3.2vw,38px);font-weight:800;line-height:1.04;color:#141413;max-width:540px;}',
-      '.opdc-sub{font-size:clamp(14px,1.4vw,15.5px);color:#5C5B56;margin-top:5px;max-width:490px;line-height:1.36;}',
+      '.opdc-h{font-size:clamp(24px,3vw,36px);font-weight:800;line-height:1.04;color:#141413;max-width:440px;}',
+      '.opdc-sub{font-size:clamp(13.5px,1.35vw,15px);color:#5C5B56;margin-top:5px;max-width:360px;line-height:1.36;}',
 
       '.opdc-clock{width:auto!important;text-align:right;}',
       '.opdc-year{font-size:clamp(42px,5.4vw,66px);font-weight:800;line-height:0.9;color:#141413;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;}',
@@ -234,7 +234,7 @@
         ctx.fillStyle = 'rgb(' + skyR + ',' + skyG + ',' + skyB + ')';
         ctx.fillRect(0, 0, W, H);
 
-        var groundY = H * 0.67;
+        var groundY = H * 0.62;
         ctx.fillStyle = heatFactor > 0.55 ? '#E6DEC8' : '#DCEAD9';
         ctx.fillRect(0, groundY, W, H - groundY);
         ctx.strokeStyle = 'rgba(20,20,19,0.16)';
@@ -244,7 +244,7 @@
         // Timeline ticks along the horizon (2026 -> 2056)
         var tlL = W < 768 ? 24 : Math.max(48, (W - 1040) / 2);
         var tlR = W - tlL;
-        var tlY = groundY + 62;
+        var tlY = groundY + 40;
         ctx.strokeStyle = 'rgba(20,20,19,0.22)';
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(tlL, tlY); ctx.lineTo(tlR, tlY); ctx.stroke();
@@ -264,7 +264,7 @@
         ctx.beginPath(); ctx.arc(curMx, tlY, 6, 0, 6.283); ctx.fill();
 
         var treeX = W * 0.5;
-        var maxSc = W < 768 ? 0.82 : 1.12;
+        var maxSc = Math.min(W < 768 ? 0.78 : 1.06, H / 720);
 
         // Ground shade pool (shrinks immediately when cut, recovers slowly over 30 years!)
         var shadeR = (138 * maxSc) * (servicePct / 100);

@@ -160,7 +160,7 @@
         ctx.fillStyle = '#15803D';
         ctx.font = '800 12px "Roboto Condensed", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('1 campo de futebol oficial (105m × 68m = 7.140 m²)', px + pw / 2, py + ph + 16);
+        ctx.fillText('1 campo de futebol oficial (105m × 68m = 7.140 m²)', px + pw / 2, py - 10);
         ctx.restore();
       }
 
@@ -180,9 +180,9 @@
         var mob = W < 768;
         var padX = mob ? 16 : Math.max(36, (W - 1080) / 2);
         var usableW = W - padX * 2;
-        var topY = mob ? 185 : 210;
-        var botY = H - (mob ? 135 : 130);
-        var usableH = Math.max(150, botY - topY);
+        var topY = mob ? 176 : 186;
+        var botY = H - (mob ? 148 : 150);
+        var usableH = Math.max(140, botY - topY);
 
         // Compute true 1:1 meters-to-pixels scale so all 4 polygons fit side-by-side!
         var totalMetersW = 0, maxMetersH = 0;
