@@ -234,17 +234,25 @@
         ctx.fillStyle = 'rgb(' + skyR + ',' + skyG + ',' + skyB + ')';
         ctx.fillRect(0, 0, W, H);
 
-        var groundY = H * 0.58;
+        // Measure REAL rendered header & footer bounds so trees and timeline NEVER overlap text!
+        var stR = cv.getBoundingClientRect();
+        var topEl = wrap.querySelector('.opdc-top');
+        var botEl = wrap.querySelector('.opdc-bot');
+        var safeTop = (topEl ? (topEl.getBoundingClientRect().bottom - stR.top) : 180) + 18;
+        var safeBot = (botEl ? (botEl.getBoundingClientRect().top - stR.top) : (H - 120)) - 14;
+        var tlY = safeBot - 22;
+        var groundY = tlY - 30;
+        var availTreeH = Math.max(85, groundY - safeTop);
+
         ctx.fillStyle = heatFactor > 0.55 ? '#E6DEC8' : '#DCEAD9';
         ctx.fillRect(0, groundY, W, H - groundY);
         ctx.strokeStyle = 'rgba(20,20,19,0.16)';
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(W, groundY); ctx.stroke();
 
-        // Timeline bar safely above the bottom caption (NEVER overlaps text!)
+        // Timeline bar safely locked between groundY and safeBot (mathematically impossible to clip!)
         var tlL = W < 768 ? 24 : Math.max(48, (W - 1040) / 2);
         var tlR = W - tlL;
-        var tlY = groundY + 34;
         ctx.strokeStyle = 'rgba(20,20,19,0.24)';
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(tlL, tlY); ctx.lineTo(tlR, tlY); ctx.stroke();
@@ -263,7 +271,8 @@
         ctx.fillStyle = p < 0.16 ? '#15803D' : (p < 0.36 ? '#C84020' : '#15803D');
         ctx.beginPath(); ctx.arc(curMx, tlY, 6, 0, 6.283); ctx.fill();
 
-        var baseSc = Math.min(W < 768 ? 0.56 : 0.76, H / 900);
+        // Scale trees strictly to fit inside availTreeH (tallest lobe reaches ~235 * sc)
+        var baseSc = Math.min(W < 768 ? 0.54 : 0.78, (availTreeH * 0.88) / 235);
 
         // Draw all 11 trees in the grove!
         GROVE.forEach(function (tr) {

@@ -157,10 +157,17 @@
         ctx.strokeRect(px + pw - bw - 2, py + (ph - bh) / 2, bw, bh);
 
         if (showLabel) {
-          ctx.fillStyle = '#141413';
-          ctx.font = '800 13px "Roboto Condensed", sans-serif';
+          var lbl = '3 campos de futebol oficiais (cada um = 105m × 68m = 7.140 m²)';
+          ctx.font = '800 12.5px "Roboto Condensed", sans-serif';
+          var tw = ctx.measureText(lbl).width + 14;
+          var lx = px + pw / 2;
+          var ly = py - 24;
+          ctx.fillStyle = 'rgba(255,255,255,0.95)';
+          ctx.fillRect(lx - tw / 2, ly - 13, tw, 18);
+          ctx.fillStyle = '#15803D';
           ctx.textAlign = 'center';
-          ctx.fillText('1 campo de futebol oficial (105m × 68m = 7.140 m²)', px + pw / 2, py - 10);
+          ctx.textBaseline = 'alphabetic';
+          ctx.fillText(lbl, lx, ly);
         }
         ctx.restore();
       }
@@ -181,26 +188,28 @@
         var mob = W < 768;
         var padX = mob ? 16 : Math.max(36, (W - 1080) / 2);
         var usableW = W - padX * 2;
-        var topY = mob ? 164 : 172;
-        var botY = H - (mob ? 172 : 176);
-        var usableH = Math.max(120, botY - topY);
+        // Measure REAL rendered header & footer bounds so polygons NEVER touch any text!
+        var stR = cv.getBoundingClientRect();
+        var topEl = wrap.querySelector('.ope-top');
+        var botEl = wrap.querySelector('.ope-bot');
+        var topY = (topEl ? (topEl.getBoundingClientRect().bottom - stR.top) : 190) + 28;
+        var botSafe = (botEl ? (botEl.getBoundingClientRect().top - stR.top) : (H - 120)) - 14;
+        var labelBandH = 48; // 3 lines of labels below each polygon
+        var usableH = Math.max(96, botSafe - topY - labelBandH);
 
-        // Compute true 1:1 meters-to-pixels scale so all 4 polygons fit side-by-side with plenty of bottom margin!
+        // Compute true 1:1 meters-to-pixels scale guaranteed to fit strictly inside [topY .. botSafe - labelBandH]!
         var totalMetersW = 0, maxMetersH = 0;
         SHAPES.forEach(function (s) { totalMetersW += s.w_m; if (s.h_m > maxMetersH) maxMetersH = s.h_m; });
         var gapPx = mob ? 14 : 34;
-        var ppm = Math.min((usableW - gapPx * 3) / totalMetersW, (usableH - 36) / Math.max(maxMetersH, 105));
+        var ppm = Math.min((usableW - gapPx * 3) / totalMetersW, usableH / Math.max(maxMetersH, 105));
 
-        // Phase 1 (0 -> 0.30): Polygons + 153 real crowns appear in 1:1 scale
-        // Phase 2 (0.32 -> 0.70): Bold stadium-green soccer pitches appear ON TOP in exact 1:1 scale!
         var pitchAlpha = clamp01((p - 0.30) / 0.14) * (1 - clamp01((p - 0.72) / 0.12));
-        // Phase 3 (0.72 -> 1.0): Mayor's veto highlights Cajazeiras green vs 3 remaining lots in terracotta
         var vetoP = clamp01((p - 0.72) / 0.16);
 
         var drawnW = totalMetersW * ppm + gapPx * 3;
         var startX = (W - drawnW) / 2;
         var curX = startX;
-        var midY = topY + usableH * 0.44;
+        var midY = topY + usableH * 0.5;
 
         // Draw each of the 4 real polygons + their exact real tree crowns!
         SHAPES.forEach(function (s, idx) {
