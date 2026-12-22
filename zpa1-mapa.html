@@ -12,14 +12,13 @@
   html,body{width:100%;height:100%;overflow:hidden;background:#0F1411;color:#141413;}
   #app{position:relative;width:100%;height:100%;display:flex;flex-direction:column;}
 
-  .topbar{background:#FFFFFF;border-bottom:1.5px solid #141413;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:600;}
+  .topbar{background:#FFFFFF;border-top:1px solid #DFDDD5;border-bottom:1px solid #DFDDD5;padding:9px 2px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:600;}
   .tb-l{display:flex;align-items:center;gap:10px;min-width:0;}
-  .tb-l img{height:15px;width:auto;display:block;flex-shrink:0;}
-  .tb-t{font-size:15.5px;font-weight:800;color:#141413;border-left:1px solid #DFDDD5;padding-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tb-t{font-size:17px;font-weight:800;color:#141413;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .tb-r{display:flex;align-items:center;gap:8px;flex-shrink:0;}
-  .xray-btn{border:1.5px solid #141413;background:#FFFFFF;color:#141413;padding:5px 11px;border-radius:4px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s;}
+  .xray-btn{border:1px solid #141413;background:#FFFFFF;color:#141413;padding:5px 11px;border-radius:3px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s;}
   .xray-btn.on{background:#141413;color:#FACC15;}
-  .fs-btn{border:1px solid #D5D2C8;background:#FFFFFF;width:31px;height:31px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#141413;}
+  .fs-btn{border:1px solid #DFDDD5;background:#FFFFFF;width:30px;height:30px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#141413;}
   .fs-btn:hover{background:#F6F5F1;border-color:#141413;}
 
   #mapWrap{position:relative;flex:1;width:100%;min-height:280px;overflow:hidden;}
@@ -53,18 +52,19 @@
   .c-btn{width:100%;padding:7px;border-radius:4px;font-size:12.5px;font-weight:800;cursor:pointer;border:1px solid #141413;background:#FFFFFF;color:#141413;}
   .c-btn:hover{background:#F6F5F1;}
 
-  /* BOTTOM SATELLITE DOCK (4 VISUAL CARDS) */
-  .dock{background:#141413;border-top:1.5px solid #2A302C;padding:8px 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;z-index:600;}
-  .dcard{position:relative;display:flex;align-items:center;gap:9px;background:#1E2420;border:1.5px solid #2F3832;border-radius:5px;padding:6px 8px;cursor:pointer;text-align:left;color:#FFFFFF;transition:all .16s;overflow:hidden;}
-  .dcard:hover{border-color:#9CA39E;background:#262E29;}
-  .dcard.on{border-color:#FACC15;background:#232B26;box-shadow:0 0 0 1px #FACC15;}
-  .dcard img{width:50px;height:42px;object-fit:cover;border-radius:3px;flex-shrink:0;border:1px solid rgba(255,255,255,0.18);}
+  /* BOTTOM SATELLITE DOCK (SEAMLESS EDITORIAL STRIP ON WHITE PAPER!) */
+  .dock{background:#FFFFFF;border-top:1px solid #DFDDD5;border-bottom:1px solid #DFDDD5;padding:8px 2px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;z-index:600;}
+  .dcard{position:relative;display:flex;align-items:center;gap:9px;background:#F7F5EE;border:1px solid #E5E2D9;border-radius:3px;padding:6px 8px;cursor:pointer;text-align:left;color:#141413;transition:all .16s;overflow:hidden;}
+  .dcard:hover{border-color:#141413;background:#FFFFFF;}
+  .dcard.on{border-color:#141413;background:#FFFFFF;box-shadow:inset 3px 0 0 #15803D;}
+  .dcard.alt.on{box-shadow:inset 3px 0 0 #C84020;}
+  .dcard img{width:48px;height:40px;object-fit:cover;border-radius:2px;flex-shrink:0;}
   .dinfo{min-width:0;flex:1;}
-  .dname{font-size:13px;font-weight:800;line-height:1.1;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .dmeta{font-size:11px;color:#C4C9C5;margin-top:2px;display:flex;align-items:center;gap:6px;}
-  .dmeta b{color:#4ADE80;font-size:12.5px;}
-  .dcard.alt .dmeta b{color:#FB923C;}
-  .dveto{font-size:9px;font-weight:800;text-transform:uppercase;background:#FACC15;color:#141413;padding:1px 4px;border-radius:2px;}
+  .dname{font-size:13px;font-weight:800;line-height:1.1;color:#141413;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .dmeta{font-size:11px;color:#5C5B56;margin-top:2px;display:flex;align-items:center;gap:6px;}
+  .dmeta b{color:#15803D;font-size:12.5px;}
+  .dcard.alt .dmeta b{color:#C84020;}
+  .dveto{font-size:9px;font-weight:800;text-transform:uppercase;background:#FEF3C7;color:#92400E;padding:1px 4px;border-radius:2px;}
 
   .credit{position:absolute;bottom:10px;right:52px;z-index:510;background:rgba(255,255,255,0.92);padding:3px 8px;border-radius:3px;font-size:11px;font-weight:700;color:#141413;pointer-events:none;}
 
@@ -81,8 +81,7 @@
 <div id="app">
   <div class="topbar">
     <div class="tb-l">
-      <img src="data:image/png;base64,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" alt="Central de Dados O POVO+">
-      <div class="tb-t">Raio-X por satélite: as 4 áreas de ZPA 1 no PLC nº 0035/2026</div>
+      <div class="tb-t">Explore as 4 áreas de ZPA 1 com a cortina Raio-X</div>
     </div>
     <div class="tb-r">
       <button class="xray-btn" id="btnXray" type="button">⇆ Cortina Raio-X</button>
