@@ -1,0 +1,315 @@
+(function () {
+  if (window.__OPOVO_ZPA1_ESCALA) return;
+  window.__OPOVO_ZPA1_ESCALA = true;
+
+  var SHAPES = [{"id":21,"name":"Cajazeiras","loc":"BR-116","trans":"De ZPA 1 para ZOQ 2","veto":true,"w_m":406.8,"h_m":85.5,"m2":24169,"veg_m2":9608,"pct":39.8,"arv":106,"rings":[[[19.7,8.2],[32.5,2.9],[54.0,0.0],[122.6,4.5],[154.8,4.6],[172.6,6.6],[198.2,2.4],[246.7,1.1],[264.7,2.5],[272.0,10.7],[277.7,11.2],[289.5,7.4],[291.6,6.9],[294.0,6.2],[300.2,5.3],[302.9,5.3],[306.1,5.3],[309.6,5.6],[309.2,10.5],[320.9,8.0],[323.7,8.8],[325.9,9.5],[333.3,12.4],[333.8,12.4],[348.3,12.7],[354.5,13.5],[356.5,13.9],[359.4,14.8],[360.8,15.3],[365.2,17.1],[369.2,19.4],[379.0,25.3],[383.5,26.3],[392.2,29.7],[399.4,35.7],[404.4,43.7],[406.8,52.7],[406.2,62.1],[402.8,70.9],[396.8,78.1],[388.9,83.2],[379.8,85.5],[370.3,84.9],[362.2,83.0],[359.8,82.4],[356.3,81.1],[354.8,80.4],[351.0,78.5],[341.2,72.6],[332.0,72.4],[326.9,72.1],[323.6,71.8],[320.6,71.2],[315.1,69.7],[305.6,66.0],[304.3,65.7],[295.2,68.7],[292.9,69.3],[289.0,70.2],[283.9,71.0],[279.4,71.2],[274.9,71.2],[256.1,69.7],[253.5,69.2],[229.9,65.1],[227.1,66.2],[222.6,67.6],[221.1,67.8],[215.5,68.4],[213.0,68.4],[204.3,67.2],[195.8,64.8],[194.0,64.6],[187.5,65.9],[173.9,66.7],[150.7,64.6],[119.6,64.6],[90.4,60.3],[66.2,59.0],[49.9,61.0],[46.9,62.0],[38.7,64.9],[22.7,70.3],[6.9,78.0],[0.0,80.9]]],"crowns":[[19.3,12.7,7.3],[250.4,5.0,5.6],[133.7,11.6,5.3],[319.2,26.0,5.9],[222.6,31.5,7.3],[308.1,18.2,7.6],[100.4,51.4,7.2],[368.1,79.1,5.4],[39.3,62.5,4.8],[378.1,66.9,5.5],[141.5,37.0,5.3],[217.0,54.7,5.4],[264.8,12.7,3.7],[230.4,7.2,4.7],[120.4,34.8,3.8],[248.1,35.9,9.4],[81.5,47.0,6.6],[182.6,43.7,4.3],[277.0,18.2,7.9],[398.1,70.2,5.4],[207.0,49.2,4.6],[355.9,47.0,5.7],[192.6,22.7,4.8],[215.9,21.6,4.7],[136.0,42.6,3.2],[252.6,55.8,6.5],[312.6,49.2,4.2],[290.3,30.4,6.1],[345.9,59.2,3.6],[161.5,50.3,3.6],[198.2,27.1,2.9],[107.1,41.5,4.5],[239.3,14.9,7.4],[42.7,40.4,3.8],[22.7,70.2,3.5],[170.4,38.1,5.5],[34.9,43.7,4.3],[373.7,51.4,3.7],[233.7,50.3,4.7],[56.0,48.1,6.5],[112.6,60.3,5.0],[67.1,32.6,3.0],[317.0,9.4,4.0],[293.7,9.4,2.8],[41.5,32.6,2.7],[175.9,61.4,6.1],[357.0,64.7,5.2],[368.1,62.5,3.7],[267.0,38.1,3.8],[202.6,61.4,3.5],[293.7,19.4,4.0],[161.5,64.7,4.8],[183.7,35.9,4.1],[19.3,23.8,2.6],[375.9,44.8,4.0],[229.3,10.5,3.3],[287.0,52.5,5.1],[201.5,41.5,5.3],[281.5,41.5,8.0],[77.1,56.9,3.7],[292.6,58.1,3.9],[2.7,75.7,2.5],[283.7,27.1,3.9],[228.1,18.2,3.2],[140.4,55.8,5.4],[289.2,64.7,4.6],[132.6,49.2,3.7],[222.6,5.0,3.2],[340.3,68.0,4.7],[330.3,60.3,5.4],[264.8,3.9,2.5],[204.8,18.2,3.0],[106.0,62.5,3.6],[14.9,34.8,3.5],[168.2,51.4,6.1],[353.7,38.1,4.5],[311.5,37.0,4.4],[392.5,33.7,5.7],[67.1,59.2,3.7],[263.7,48.1,3.5],[229.3,54.7,4.3],[302.6,53.6,2.5],[233.7,40.4,2.9],[318.1,55.8,4.1],[248.1,24.9,4.1],[191.5,28.2,2.5],[127.1,60.3,4.4],[214.8,10.5,2.7],[24.9,9.4,4.4],[300.3,60.3,3.6],[264.8,56.9,3.0],[155.9,32.6,3.8],[83.7,59.2,3.5],[119.3,53.6,3.6],[403.6,61.4,4.6],[254.8,12.7,2.9],[387.0,58.1,3.4],[287.0,12.7,4.1],[370.3,70.2,3.3],[189.3,55.8,3.0],[222.6,61.4,3.7],[223.7,10.5,4.7],[185.9,52.5,3.0],[17.1,69.1,2.5],[228.1,42.6,3.7],[107.1,11.6,2.5]]},{"id":46,"name":"Mondubim (Benjamim Brasil)","loc":"Av. Benjamim Brasil","trans":"De ZPA 1 para ZCE 2","veto":false,"w_m":144.1,"h_m":178.8,"m2":8875,"veg_m2":4325,"pct":48.7,"arv":35,"rings":[[[121.7,54.5],[29.8,178.8],[0.0,156.9],[17.5,112.8],[22.8,114.9],[23.1,114.4],[25.2,111.0],[27.4,108.3],[29.7,105.5],[36.5,98.3],[37.1,97.7],[37.7,97.0],[41.2,91.0],[44.0,87.0],[45.0,85.8],[47.8,82.6],[47.9,82.4],[48.7,81.6],[49.2,80.7],[52.8,75.1],[52.9,75.0],[57.2,68.1],[57.3,67.9],[57.5,67.2],[59.2,63.5],[60.8,60.3],[61.5,58.9],[62.9,55.0],[63.5,53.5],[64.5,51.5],[65.1,50.4],[67.1,47.3],[69.8,43.6],[70.6,42.3],[72.4,40.1],[73.6,38.7],[74.9,37.4],[76.9,35.4],[77.2,34.8],[78.9,32.1],[79.6,31.1],[84.1,26.0],[84.2,25.9],[84.6,24.9],[85.0,24.3],[86.9,20.6],[89.0,14.9],[94.9,7.6],[102.7,2.4],[111.7,0.0],[121.2,0.4],[130.0,3.8],[137.3,9.6],[142.4,17.5],[144.1,23.8]]],"crowns":[[75.2,90.0,5.7],[101.9,17.0,6.2],[117.4,9.3,6.6],[23.0,160.8,10.9],[26.3,143.1,9.0],[97.4,29.2,4.0],[35.2,165.2,5.0],[90.7,90.0,3.4],[60.8,108.8,5.5],[78.5,53.5,8.3],[129.6,15.9,3.5],[39.7,137.6,7.5],[31.9,112.1,3.9],[57.4,130.9,3.8],[9.7,144.2,5.7],[50.8,127.6,3.2],[129.6,40.2,4.1],[123.0,42.5,4.4],[73.0,107.7,6.4],[57.4,123.2,4.0],[17.4,134.2,3.6],[56.3,91.1,3.3],[31.9,156.4,3.7],[7.4,153.0,3.9],[26.3,122.1,5.1],[46.3,146.4,3.6],[119.6,49.1,4.2],[64.1,122.1,3.7],[88.5,92.2,3.0],[57.4,135.3,3.3],[43.0,125.4,4.1],[34.1,102.2,5.2],[30.8,134.2,3.9],[43.0,101.1,3.6],[51.9,113.2,3.7]]},{"id":90,"name":"Mondubim (Osmani Machado)","loc":"A\u00e7ude Osmani Machado","trans":"De ZPA 1 para ZUS 2","veto":false,"w_m":212.8,"h_m":157.6,"m2":11145,"veg_m2":292,"pct":2.6,"arv":6,"rings":[[[169.9,0.0],[171.6,0.6],[170.9,2.5],[203.2,13.3],[200.5,20.9],[212.8,25.9],[206.6,44.7],[181.2,49.0],[167.8,90.4],[173.1,92.1],[169.8,102.7],[155.9,130.3],[158.4,133.8],[158.2,142.3],[155.6,145.8],[134.1,140.5],[131.1,145.0],[127.6,148.1],[118.1,157.6],[0.0,116.2],[0.2,116.0],[0.2,116.0],[2.0,114.2],[2.2,114.0],[4.0,112.5],[4.2,112.2],[7.1,110.2],[7.6,110.0],[10.7,108.4],[11.0,108.3],[13.6,107.1],[14.0,107.0],[16.9,106.2],[17.4,106.0],[19.9,105.5],[20.5,105.4],[21.7,105.3],[22.7,105.2],[23.7,105.0],[24.8,104.9],[26.2,104.8],[26.9,104.8],[28.9,104.8],[29.8,104.8],[32.0,105.0],[32.5,105.0],[34.5,105.4],[35.1,105.5],[36.3,105.7],[38.1,106.0],[38.2,106.0],[40.0,106.5],[40.1,106.5],[41.2,106.7],[41.3,106.8],[42.9,107.1],[43.1,107.1],[45.1,107.7],[45.3,107.7],[48.0,108.4],[48.2,108.5],[49.8,108.8],[49.9,108.9],[51.6,109.4],[51.9,109.4],[52.8,109.6],[52.9,109.7],[55.3,110.2],[55.6,110.4],[58.0,111.0],[58.4,111.1],[60.0,111.7],[60.6,111.9],[62.3,112.3],[63.2,112.7],[64.8,113.2],[65.4,113.4],[65.8,113.7],[67.0,111.8],[74.0,100.0],[90.4,85.8],[94.1,81.3],[97.4,79.1],[105.1,75.5],[110.7,72.5],[116.1,69.2],[121.6,65.6],[126.5,62.1],[131.7,58.9],[136.4,54.4],[140.4,49.5],[145.0,45.2],[149.4,41.0],[153.8,36.7],[155.3,33.6],[156.4,30.9],[159.2,25.5],[162.1,20.0],[164.7,14.3],[167.5,8.5],[169.3,2.7]]],"crowns":[[148.6,77.0,4.2],[154.2,69.2,3.4],[151.9,81.4,3.6],[118.6,109.0,2.8],[124.2,113.4,3.0],[118.6,103.5,2.5]]},{"id":92,"name":"Itaperi / Passar\u00e9","loc":"Av. Silas Munguba","trans":"De ZPA 1 para ZCE 2","veto":false,"w_m":98.9,"h_m":51.1,"m2":2010,"veg_m2":349,"pct":17.4,"arv":6,"rings":[[[98.9,0.0],[60.8,51.1],[0.0,4.8],[23.4,11.3],[37.7,9.4],[56.2,9.8],[79.1,1.2],[94.4,0.9]]],"crowns":[[69.1,32.5,2.5],[92.4,3.8,2.5],[85.7,12.6,2.5],[80.2,20.3,2.5],[76.9,24.8,2.5],[73.5,29.2,2.5]]}];
+
+  function loadScript(src, cb) {
+    var s = document.createElement('script');
+    s.src = src; s.async = false; s.onload = cb; s.onerror = cb;
+    document.head.appendChild(s);
+  }
+
+  function ensureGSAP(cb) {
+    if (window.gsap && window.ScrollTrigger) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+      return cb();
+    }
+    loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js', function () {
+      loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js', function () {
+        if (window.gsap && window.ScrollTrigger) window.gsap.registerPlugin(window.ScrollTrigger);
+        cb();
+      });
+    });
+  }
+
+  function injectCSS() {
+    if (!document.getElementById('ope-fnt')) {
+      var lk = document.createElement('link');
+      lk.id = 'ope-fnt'; lk.rel = 'stylesheet';
+      lk.href = 'https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700;800&display=swap';
+      document.head.appendChild(lk);
+    }
+    if (document.getElementById('ope-css')) return;
+    var st = document.createElement('style');
+    st.id = 'ope-css';
+    st.textContent = [
+      '.ope-root{position:relative;width:100%;margin:24px 0;background:#FFFFFF;color:#141413;font-family:"Roboto Condensed",Arial,sans-serif;box-sizing:border-box;overflow-x:clip;}',
+      '.ope-root *{box-sizing:border-box;font-family:"Roboto Condensed",Arial,sans-serif;}',
+      '[data-opovo-zpa1-escala] div{width:auto;}',
+      '.ope-track{position:relative;width:100%;height:260vh;min-height:1650px;background:#FFFFFF;}',
+      '.ope-sticky{position:sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#FFFFFF;border-top:1px solid #E5E2D9;border-bottom:1px solid #E5E2D9;}',
+      '.ope-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}',
+
+      '.ope-top{position:relative;z-index:3;width:100%;max-width:1120px;margin:0 auto;padding:84px 32px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;pointer-events:none;}',
+      '.ope-h{font-size:clamp(24px,3vw,36px);font-weight:800;line-height:1.04;color:#141413;max-width:560px;}',
+      '.ope-sub{font-size:clamp(14px,1.4vw,15.5px);color:#5C5B56;margin-top:4px;max-width:520px;line-height:1.36;}',
+      '.ope-scale-pill{width:auto!important;text-align:right;font-size:13px;font-weight:700;color:#45433E;border-left:2px solid #141413;padding-left:12px;}',
+      '.ope-scale-pill b{display:block;font-size:20px;font-weight:800;color:#141413;line-height:1.05;}',
+
+      '.ope-bot{position:relative;z-index:3;width:100%;max-width:1120px;margin:0 auto;padding:0 32px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none;}',
+      '.ope-cap{width:auto!important;max-width:540px;background:rgba(255,255,255,0.96);border-left:4px solid #141413;padding:10px 15px;}',
+      '.ope-cap.green{border-left-color:#15803D;}',
+      '.ope-cap.warn{border-left-color:#C84020;}',
+      '.ope-cap-t{font-size:16.5px;font-weight:800;color:#141413;line-height:1.14;margin-bottom:3px;}',
+      '.ope-cap-p{font-size:14.5px;color:#2D2C29;line-height:1.38;}',
+      '.ope-cap-p strong{color:#141413;font-weight:800;}',
+      '.ope-credit{width:auto!important;font-size:11.5px;font-weight:700;color:#6B6860;text-align:right;}',
+
+      '@media (max-width:767px){',
+      '  .ope-top{padding:68px 14px 0;flex-direction:column;align-items:flex-start;gap:8px;}',
+      '  .ope-scale-pill{text-align:left;border-left:2px solid #141413;padding-left:8px;font-size:11.5px;}',
+      '  .ope-scale-pill b{font-size:16px;}',
+      '  .ope-bot{padding:0 14px 14px;flex-direction:column;align-items:stretch;gap:6px;}',
+      '  .ope-cap{max-width:100%;padding:9px 12px;}',
+      '  .ope-credit{text-align:left;font-size:10.5px;}',
+      '}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+
+  function boot() {
+    injectCSS();
+    document.querySelectorAll('[data-opovo-zpa1-escala]').forEach(function (wrap) {
+      wrap.classList.add('ope-root');
+      var par = wrap.parentElement;
+      if (par && par.classList.contains('c-embed')) {
+        par.style.setProperty('display', 'block', 'important');
+        par.style.setProperty('width', '100%', 'important');
+        par.style.setProperty('max-width', '100%', 'important');
+      }
+      function alignFullBleed() {
+        wrap.style.setProperty('margin-left', '0px', 'important');
+        wrap.style.setProperty('width', '100%', 'important');
+        wrap.style.setProperty('max-width', 'none', 'important');
+        var cw = document.documentElement.clientWidth;
+        var rect = wrap.getBoundingClientRect();
+        wrap.style.setProperty('width', cw + 'px', 'important');
+        wrap.style.setProperty('flex', '0 0 ' + cw + 'px', 'important');
+        wrap.style.setProperty('margin-left', (-rect.left) + 'px', 'important');
+      }
+      alignFullBleed();
+      window.addEventListener('resize', alignFullBleed);
+      setTimeout(alignFullBleed, 300);
+
+      wrap.innerHTML = ''
+        + '<div class="ope-track">'
+        + '  <div class="ope-sticky">'
+        + '    <canvas class="ope-canvas"></canvas>'
+        + '    <div class="ope-top">'
+        + '      <div>'
+        + '        <div class="ope-h">Os quatro terrenos lado a lado, na mesma escala real</div>'
+        + '        <div class="ope-sub">Contorno geográfico exato de cada área de ZPA 1 e posição real das 153 copas identificadas por satélite.</div>'
+        + '      </div>'
+        + '      <div class="ope-scale-pill"><b id="opeMetric">46.199 m²</b><span id="opeMetricSub">Área total dos 4 recortes</span></div>'
+        + '    </div>'
+        + '    <div class="ope-bot">'
+        + '      <div class="ope-cap" id="opeCap">'
+        + '        <div class="ope-cap-t" id="opeCapT">Tamanho real comparado</div>'
+        + '        <div class="ope-cap-p" id="opeCapP">Cajazeiras sozinha ocupa mais da metade de toda a área (<strong>24.169 m²</strong>) e reúne <strong>106 das 153 árvores</strong>.</div>'
+        + '      </div>'
+        + '      <div class="ope-credit">Fonte: PLC nº 0035/2026 e auditoria por satélite · Gráfico: Ayuri Reis · Central de Dados O POVO+</div>'
+        + '    </div>'
+        + '  </div>'
+        + '</div>';
+
+      var cv = wrap.querySelector('.ope-canvas');
+      var ctx = cv.getContext('2d');
+      var elCap = wrap.querySelector('#opeCap');
+      var elCapT = wrap.querySelector('#opeCapT');
+      var elCapP = wrap.querySelector('#opeCapP');
+      var elMet = wrap.querySelector('#opeMetric');
+      var elMetS = wrap.querySelector('#opeMetricSub');
+
+      var W = 1200, H = 680, dpr = 1, curP = 0;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = cv.clientWidth || window.innerWidth;
+        H = cv.clientHeight || window.innerHeight;
+        cv.width = Math.round(W * dpr);
+        cv.height = Math.round(H * dpr);
+        draw(curP);
+      }
+
+      function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+
+      function drawPitch(px, py, pw, ph, alpha) {
+        if (alpha <= 0.02) return;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = 'rgba(22, 163, 74, 0.08)';
+        ctx.fillRect(px, py, pw, ph);
+        ctx.strokeStyle = '#15803D';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([5, 4]);
+        ctx.strokeRect(px, py, pw, ph);
+        ctx.setLineDash([]);
+        // Center line & circle
+        ctx.beginPath();
+        ctx.moveTo(px + pw / 2, py); ctx.lineTo(px + pw / 2, py + ph);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(px + pw / 2, py + ph / 2, ph * 0.14, 0, 6.283);
+        ctx.stroke();
+        // Penalty boxes
+        var bw = pw * 0.15, bh = ph * 0.56;
+        ctx.strokeRect(px, py + (ph - bh) / 2, bw, bh);
+        ctx.strokeRect(px + pw - bw, py + (ph - bh) / 2, bw, bh);
+
+        ctx.fillStyle = '#15803D';
+        ctx.font = '800 12px "Roboto Condensed", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('1 campo de futebol oficial (105m × 68m = 7.140 m²)', px + pw / 2, py + ph + 16);
+        ctx.restore();
+      }
+
+      function draw(p) {
+        curP = p;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+
+        // Subtle architectural drafting grid on white paper
+        ctx.strokeStyle = '#F2F0EA';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (var gx = 0; gx < W; gx += 40) { ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
+        for (var gy = 0; gy < H; gy += 40) { ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
+        ctx.stroke();
+
+        var mob = W < 768;
+        var padX = mob ? 16 : Math.max(36, (W - 1080) / 2);
+        var usableW = W - padX * 2;
+        var topY = mob ? 185 : 210;
+        var botY = H - (mob ? 135 : 130);
+        var usableH = Math.max(150, botY - topY);
+
+        // Compute true 1:1 meters-to-pixels scale so all 4 polygons fit side-by-side!
+        var totalMetersW = 0, maxMetersH = 0;
+        SHAPES.forEach(function (s) { totalMetersW += s.w_m; if (s.h_m > maxMetersH) maxMetersH = s.h_m; });
+        var gapPx = mob ? 14 : 34;
+        var ppm = Math.min((usableW - gapPx * 3) / totalMetersW, (usableH - 46) / Math.max(maxMetersH, 105));
+
+        // Phase 1 (0 -> 0.30): Polygons + 153 real crowns appear in 1:1 scale
+        // Phase 2 (0.32 -> 0.66): Official soccer pitch (105m x 68m) slides in for physical reference
+        var pitchAlpha = clamp01((p - 0.30) / 0.16) * (1 - clamp01((p - 0.72) / 0.12));
+        // Phase 3 (0.72 -> 1.0): Mayor's veto highlights Cajazeiras green vs 3 remaining lots in terracotta
+        var vetoP = clamp01((p - 0.72) / 0.16);
+
+        // Compute centered horizontal starting X
+        var drawnW = totalMetersW * ppm + gapPx * 3;
+        var curX = (W - drawnW) / 2;
+        var midY = topY + usableH * 0.48;
+
+        // Draw soccer pitch behind Cajazeiras / center-left during Phase 2
+        if (pitchAlpha > 0.02) {
+          var pw = 105 * ppm, ph = 68 * ppm;
+          var slideX = curX + (SHAPES[0].w_m * ppm - pw) * 0.5;
+          var slideY = midY - ph / 2;
+          drawPitch(slideX, slideY, pw, ph, pitchAlpha);
+        }
+
+        // Draw each of the 4 real polygons + their exact real tree crowns!
+        SHAPES.forEach(function (s, idx) {
+          var sw = s.w_m * ppm;
+          var sh = s.h_m * ppm;
+          var ox = curX;
+          var oy = midY - sh / 2;
+
+          var isSaved = s.veto && vetoP > 0.35;
+          var fillCol = isSaved
+            ? 'rgba(21, 128, 61, 0.22)'
+            : (s.pct >= 30 ? 'rgba(22, 163, 74, 0.14)' : 'rgba(200, 64, 32, 0.12)');
+          var strokeCol = isSaved ? '#15803D' : (vetoP > 0.35 ? '#C84020' : '#141413');
+
+          // Polygon rings
+          ctx.fillStyle = fillCol;
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = isSaved ? 2.6 : 2;
+          s.rings.forEach(function (ring) {
+            ctx.beginPath();
+            for (var k = 0; k < ring.length; k++) {
+              var rx = ox + ring[k][0] * ppm;
+              var ry = oy + ring[k][1] * ppm;
+              if (k === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          });
+
+          // Exact real tree crowns inside the polygon!
+          var crownCol = isSaved ? '#15803D' : (vetoP > 0.35 ? '#C84020' : '#15803D');
+          ctx.fillStyle = crownCol;
+          s.crowns.forEach(function (c) {
+            var cx = ox + c[0] * ppm;
+            var cy = oy + c[1] * ppm;
+            var cr = Math.max(2.2, c[2] * ppm);
+            ctx.beginPath();
+            ctx.arc(cx, cy, cr, 0, 6.283);
+            ctx.fill();
+          });
+
+          // Labels cleanly anchored below each real polygon
+          var lx = ox + sw / 2;
+          var ly = midY + Math.max(sh / 2, 42) + 18;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillStyle = '#141413';
+          ctx.font = '800 ' + (mob ? '11.5px' : '14px') + ' "Roboto Condensed", sans-serif';
+          ctx.fillText(mob && idx === 1 ? 'Mondubim (BB)' : mob && idx === 2 ? 'Mondubim (OM)' : mob && idx === 3 ? 'Itaperi' : s.name, lx, ly);
+
+          ctx.fillStyle = isSaved ? '#15803D' : '#C84020';
+          ctx.font = '800 ' + (mob ? '11px' : '13px') + ' "Roboto Condensed", sans-serif';
+          ctx.fillText(s.arv + ' árvores · ' + String(s.pct).replace('.', ',') + '% verde', lx, ly + 17);
+
+          ctx.fillStyle = '#6B6860';
+          ctx.font = '600 ' + (mob ? '10px' : '12px') + ' "Roboto Condensed", sans-serif';
+          ctx.fillText(s.m2.toLocaleString('pt-BR') + ' m²' + (isSaved ? ' · Veto anunciado' : ''), lx, ly + 33);
+
+          curX += sw + gapPx;
+        });
+
+        // Update top-right scale pill & bottom editorial caption
+        if (p < 0.32) {
+          elMet.textContent = '46.199 m²';
+          elMetS.textContent = 'Área total · 153 árvores';
+          elCap.className = 'ope-cap';
+          elCapT.textContent = 'A diferença física entre os quatro terrenos';
+          elCapP.innerHTML = 'Na mesma escala, <strong>Cajazeiras (24.169 m²)</strong> é doze vezes maior que o trecho do <strong>Itaperi/Passaré (2.010 m²)</strong> e concentra quase 70% de todas as árvores.';
+        } else if (p < 0.72) {
+          elMet.textContent = '6,5 campos';
+          elMetS.textContent = '46.199 m² (2,0 campos verdes)';
+          elCap.className = 'ope-cap green';
+          elCapT.textContent = 'Comparado a um campo de futebol oficial';
+          elCapP.innerHTML = 'O retângulo tracejado tem o tamanho real de um campo oficial (<strong>7.140 m²</strong>). Só o terreno de Cajazeiras equivale a mais de <strong>3 campos inteiros</strong>.';
+        } else {
+          elMet.textContent = '47 árvores';
+          elMetS.textContent = 'Seguem sem ZPA 1 após o veto';
+          elCap.className = 'ope-cap warn';
+          elCapT.textContent = 'O que o veto protege e o que continua sem ZPA 1';
+          elCapP.innerHTML = 'Com o veto anunciado em <strong>Cajazeiras (106 árvores)</strong>, os outros três recortes somam <strong>22.030 m²</strong> e <strong>47 árvores</strong> fora da proteção ambiental.';
+        }
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      ensureGSAP(function () {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced || !window.ScrollTrigger) { draw(0.5); return; }
+        window.ScrollTrigger.create({
+          trigger: wrap.querySelector('.ope-track'),
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.35,
+          onUpdate: function (self) { draw(self.progress); }
+        });
+        setTimeout(function () { window.ScrollTrigger.refresh(); }, 450);
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

@@ -1,0 +1,356 @@
+(function () {
+  if (window.__OPOVO_ZPA1_DECADAS) return;
+  window.__OPOVO_ZPA1_DECADAS = true;
+
+  function loadScript(src, cb) {
+    var s = document.createElement('script');
+    s.src = src; s.async = false; s.onload = cb; s.onerror = cb;
+    document.head.appendChild(s);
+  }
+
+  function ensureGSAP(cb) {
+    if (window.gsap && window.ScrollTrigger) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+      return cb();
+    }
+    loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js', function () {
+      loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js', function () {
+        if (window.gsap && window.ScrollTrigger) window.gsap.registerPlugin(window.ScrollTrigger);
+        cb();
+      });
+    });
+  }
+
+  function injectCSS() {
+    if (!document.getElementById('opdc-fnt')) {
+      var lk = document.createElement('link');
+      lk.id = 'opdc-fnt'; lk.rel = 'stylesheet';
+      lk.href = 'https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700;800&display=swap';
+      document.head.appendChild(lk);
+    }
+    if (document.getElementById('opdc-css')) return;
+    var st = document.createElement('style');
+    st.id = 'opdc-css';
+    st.textContent = [
+      '.opdc-root{position:relative;width:100%;margin:24px 0;background:#FFFFFF;color:#141413;font-family:"Roboto Condensed",Arial,sans-serif;box-sizing:border-box;overflow-x:clip;}',
+      '.opdc-root *{box-sizing:border-box;font-family:"Roboto Condensed",Arial,sans-serif;}',
+      '[data-opovo-zpa1-decadas] div{width:auto;}',
+      '.opdc-track{position:relative;width:100%;height:300vh;min-height:1850px;}',
+      '.opdc-sticky{position:sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#FAF9F5;border-top:1px solid #E5E2D9;border-bottom:1px solid #E5E2D9;}',
+      '.opdc-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}',
+
+      '.opdc-top{position:relative;z-index:3;width:100%;max-width:1120px;margin:0 auto;padding:84px 32px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;pointer-events:none;}',
+      '.opdc-h{font-size:clamp(25px,3.2vw,38px);font-weight:800;line-height:1.04;color:#141413;max-width:540px;}',
+      '.opdc-sub{font-size:clamp(14px,1.4vw,15.5px);color:#5C5B56;margin-top:5px;max-width:490px;line-height:1.36;}',
+
+      '.opdc-clock{width:auto!important;text-align:right;}',
+      '.opdc-year{font-size:clamp(42px,5.4vw,66px);font-weight:800;line-height:0.9;color:#141413;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;}',
+      '.opdc-year.cut{color:#C84020;}',
+      '.opdc-year.grow{color:#15803D;}',
+      '.opdc-ylbl{font-size:13px;font-weight:700;color:#5C5B56;margin-top:4px;}',
+
+      '.opdc-bot{position:relative;z-index:3;width:100%;max-width:1120px;margin:0 auto;padding:0 32px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none;}',
+      '.opdc-cap{width:auto!important;max-width:520px;background:rgba(255,255,255,0.96);border-left:4px solid #15803D;padding:11px 16px;}',
+      '.opdc-cap.cut{border-left-color:#C84020;}',
+      '.opdc-cap-t{font-size:17px;font-weight:800;color:#141413;line-height:1.14;margin-bottom:3px;}',
+      '.opdc-cap-p{font-size:14.5px;color:#2D2C29;line-height:1.4;}',
+      '.opdc-cap-p strong{color:#141413;font-weight:800;}',
+
+      '.opdc-gauge{width:auto!important;min-width:200px;background:rgba(255,255,255,0.94);padding:10px 14px;border-left:2px solid #141413;}',
+      '.opdc-g-row{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#2D2C29;margin-bottom:4px;}',
+      '.opdc-g-row b{font-variant-numeric:tabular-nums;}',
+      '.opdc-g-bar{width:100%;height:5px;background:#E5E2D9;border-radius:3px;overflow:hidden;margin-bottom:8px;}',
+      '.opdc-g-bar:last-child{margin-bottom:0;}',
+      '.opdc-g-fill{height:100%;background:#15803D;}',
+
+      '@media (max-width:767px){',
+      '  .opdc-top{padding:68px 14px 0;flex-direction:column;gap:8px;}',
+      '  .opdc-clock{text-align:left;}',
+      '  .opdc-bot{padding:0 14px 14px;flex-direction:column;align-items:stretch;gap:8px;}',
+      '  .opdc-cap{max-width:100%;padding:9px 12px;}',
+      '  .opdc-gauge{min-width:0;}',
+      '}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+
+  function boot() {
+    injectCSS();
+    document.querySelectorAll('[data-opovo-zpa1-decadas]').forEach(function (wrap) {
+      wrap.classList.add('opdc-root');
+      var par = wrap.parentElement;
+      if (par && par.classList.contains('c-embed')) {
+        par.style.setProperty('display', 'block', 'important');
+        par.style.setProperty('width', '100%', 'important');
+        par.style.setProperty('max-width', '100%', 'important');
+      }
+      function alignFullBleed() {
+        wrap.style.setProperty('margin-left', '0px', 'important');
+        wrap.style.setProperty('width', '100%', 'important');
+        wrap.style.setProperty('max-width', 'none', 'important');
+        var cw = document.documentElement.clientWidth;
+        var rect = wrap.getBoundingClientRect();
+        wrap.style.setProperty('width', cw + 'px', 'important');
+        wrap.style.setProperty('flex', '0 0 ' + cw + 'px', 'important');
+        wrap.style.setProperty('margin-left', (-rect.left) + 'px', 'important');
+      }
+      alignFullBleed();
+      window.addEventListener('resize', alignFullBleed);
+      setTimeout(alignFullBleed, 300);
+
+      wrap.innerHTML = ''
+        + '<div class="opdc-track">'
+        + '  <div class="opdc-sticky">'
+        + '    <canvas class="opdc-canvas"></canvas>'
+        + '    <div class="opdc-top">'
+        + '      <div>'
+        + '        <div class="opdc-h">Derrubar leva um dia. Recuperar leva décadas.</div>'
+        + '        <div class="opdc-sub">Por que plantar mudas novas não substitui no curto prazo as árvores adultas que já existem nos terrenos de ZPA 1.</div>'
+        + '      </div>'
+        + '      <div class="opdc-clock">'
+        + '        <div class="opdc-year" id="opdcYear">2026</div>'
+        + '        <div class="opdc-ylbl" id="opdcYLbl">Árvore adulta preservada</div>'
+        + '      </div>'
+        + '    </div>'
+        + '    <div class="opdc-bot">'
+        + '      <div class="opdc-cap" id="opdcCap">'
+        + '        <div class="opdc-cap-t" id="opdcCapT">Sombra e drenagem já prontas</div>'
+        + '        <div class="opdc-cap-p" id="opdcCapP">Uma árvore adulta retém água da chuva no solo, abriga fauna e reduz o calor no entorno imediato.</div>'
+        + '      </div>'
+        + '      <div class="opdc-gauge">'
+        + '        <div class="opdc-g-row"><span>Sombra e resfriamento</span><b id="opdcShade">100%</b></div>'
+        + '        <div class="opdc-g-bar"><div class="opdc-g-fill" id="opdcShadeB" style="width:100%"></div></div>'
+        + '        <div class="opdc-g-row"><span>Infiltração de água</span><b id="opdcWater">100%</b></div>'
+        + '        <div class="opdc-g-bar"><div class="opdc-g-fill" id="opdcWaterB" style="width:100%"></div></div>'
+        + '      </div>'
+        + '    </div>'
+        + '  </div>'
+        + '</div>';
+
+      var cv = wrap.querySelector('.opdc-canvas');
+      var ctx = cv.getContext('2d');
+      var elYear = wrap.querySelector('#opdcYear');
+      var elYLbl = wrap.querySelector('#opdcYLbl');
+      var elCap = wrap.querySelector('#opdcCap');
+      var elCapT = wrap.querySelector('#opdcCapT');
+      var elCapP = wrap.querySelector('#opdcCapP');
+      var elSh = wrap.querySelector('#opdcShade');
+      var elShB = wrap.querySelector('#opdcShadeB');
+      var elWa = wrap.querySelector('#opdcWater');
+      var elWaB = wrap.querySelector('#opdcWaterB');
+
+      var W = 1200, H = 680, dpr = 1, curP = 0;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = cv.clientWidth || window.innerWidth;
+        H = cv.clientHeight || window.innerHeight;
+        cv.width = Math.round(W * dpr);
+        cv.height = Math.round(H * dpr);
+        draw(curP);
+      }
+
+      function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+
+      function drawOrganicTree(cx, groundY, scale, fallT, alpha) {
+        if (alpha <= 0.02 || scale <= 0.04) return;
+        ctx.save();
+        ctx.translate(cx, groundY);
+        ctx.rotate(fallT * 1.45);
+        ctx.globalAlpha = alpha;
+
+        var h = 155 * scale;
+        var w = 16 * scale;
+
+        // Roots below ground (only when standing)
+        if (fallT < 0.2) {
+          ctx.strokeStyle = 'rgba(92, 64, 40, 0.32)';
+          ctx.lineWidth = Math.max(1.2, 3 * scale);
+          ctx.beginPath();
+          ctx.moveTo(0, 0); ctx.quadraticCurveTo(-28 * scale, 22 * scale, -64 * scale, 34 * scale);
+          ctx.moveTo(0, 0); ctx.quadraticCurveTo(24 * scale, 24 * scale, 60 * scale, 36 * scale);
+          ctx.moveTo(0, 0); ctx.quadraticCurveTo(-6 * scale, 28 * scale, -18 * scale, 48 * scale);
+          ctx.moveTo(0, 0); ctx.quadraticCurveTo(10 * scale, 26 * scale, 24 * scale, 46 * scale);
+          ctx.stroke();
+        }
+
+        // Tapered trunk + 3 main branches
+        ctx.fillStyle = '#5C4028';
+        ctx.beginPath();
+        ctx.moveTo(-w * 0.65, 2);
+        ctx.lineTo(-w * 0.34, -h * 0.72);
+        ctx.lineTo(w * 0.34, -h * 0.72);
+        ctx.lineTo(w * 0.65, 2);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = '#5C4028';
+        ctx.lineWidth = Math.max(1.5, 6 * scale);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, -h * 0.56); ctx.lineTo(-42 * scale, -h * 0.90);
+        ctx.moveTo(0, -h * 0.60); ctx.lineTo(40 * scale, -h * 0.88);
+        ctx.moveTo(0, -h * 0.65); ctx.lineTo(0, -h * 0.98);
+        ctx.stroke();
+
+        // Multi-lobed botanical canopy (rich natural layers)
+        var lobes = [
+          [-46, -0.92, 42, '#14532D'],
+          [44, -0.90, 40, '#14532D'],
+          [0, -1.16, 48, '#166534'],
+          [-26, -1.08, 44, '#15803D'],
+          [28, -1.06, 42, '#15803D'],
+          [0, -0.96, 46, '#16A34A']
+        ];
+        lobes.forEach(function (lb) {
+          ctx.fillStyle = lb[3];
+          ctx.beginPath();
+          ctx.arc(lb[0] * scale, lb[1] * h, lb[2] * scale, 0, 6.283);
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      function draw(p) {
+        curP = p;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Phases:
+        // 0.00 -> 0.16: Adult tree standing (2026)
+        // 0.16 -> 0.28: Cut happens fast (1 day!)
+        // 0.30 -> 0.96: New sapling grows slowly from 2027 to 2056 (30 years!)
+        var cutT = clamp01((p - 0.16) / 0.12);
+        var growT = clamp01((p - 0.30) / 0.66);
+
+        // Environmental recovery curve (slow in first 10 years, accelerates after year 15)
+        var servicePct = p < 0.16 ? 100 : (p < 0.30 ? Math.round((1 - cutT) * 100) : Math.round(Math.pow(growT, 1.45) * 100));
+        var heatFactor = 1 - servicePct / 100;
+
+        // Sky & ground warmth reflect shade loss
+        var skyR = Math.round(lerp(245, 246, heatFactor));
+        var skyG = Math.round(lerp(249, 237, heatFactor));
+        var skyB = Math.round(lerp(245, 224, heatFactor));
+        ctx.fillStyle = 'rgb(' + skyR + ',' + skyG + ',' + skyB + ')';
+        ctx.fillRect(0, 0, W, H);
+
+        var groundY = H * 0.67;
+        ctx.fillStyle = heatFactor > 0.55 ? '#E6DEC8' : '#DCEAD9';
+        ctx.fillRect(0, groundY, W, H - groundY);
+        ctx.strokeStyle = 'rgba(20,20,19,0.16)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(W, groundY); ctx.stroke();
+
+        // Timeline ticks along the horizon (2026 -> 2056)
+        var tlL = W < 768 ? 24 : Math.max(48, (W - 1040) / 2);
+        var tlR = W - tlL;
+        var tlY = groundY + 62;
+        ctx.strokeStyle = 'rgba(20,20,19,0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(tlL, tlY); ctx.lineTo(tlR, tlY); ctx.stroke();
+
+        var marks = [2026, 2030, 2036, 2042, 2048, 2056];
+        ctx.font = '700 12px "Roboto Condensed", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#5C5B56';
+        marks.forEach(function (yr) {
+          var mx = tlL + ((yr - 2026) / 30) * (tlR - tlL);
+          ctx.beginPath(); ctx.moveTo(mx, tlY - 5); ctx.lineTo(mx, tlY + 5); ctx.stroke();
+          ctx.fillText(String(yr), mx, tlY + 18);
+        });
+        var curYear = p < 0.28 ? 2026 : Math.round(2027 + growT * 29);
+        var curMx = tlL + ((curYear - 2026) / 30) * (tlR - tlL);
+        ctx.fillStyle = p < 0.16 ? '#15803D' : (p < 0.36 ? '#C84020' : '#15803D');
+        ctx.beginPath(); ctx.arc(curMx, tlY, 6, 0, 6.283); ctx.fill();
+
+        var treeX = W * 0.5;
+        var maxSc = W < 768 ? 0.82 : 1.12;
+
+        // Ground shade pool (shrinks immediately when cut, recovers slowly over 30 years!)
+        var shadeR = (138 * maxSc) * (servicePct / 100);
+        if (shadeR > 4) {
+          ctx.fillStyle = 'rgba(21, 128, 61, 0.18)';
+          ctx.beginPath();
+          ctx.ellipse(treeX, groundY + 6, shadeR, shadeR * 0.16, 0, 0, 6.283);
+          ctx.fill();
+        }
+
+        // Adult tree (standing then felled)
+        if (p < 0.30) {
+          if (cutT > 0.05) {
+            ctx.fillStyle = '#5C4028';
+            ctx.fillRect(treeX - 10 * maxSc, groundY - 14 * maxSc, 20 * maxSc, 16 * maxSc);
+          }
+          drawOrganicTree(treeX, groundY, maxSc, cutT, 1 - cutT * 0.95);
+        } else {
+          // Old stump stays quietly to the left while the 2027 sapling grows slowly beside it!
+          ctx.fillStyle = '#6B4F35';
+          ctx.fillRect(treeX - 58 * maxSc, groundY - 12 * maxSc, 18 * maxSc, 14 * maxSc);
+          ctx.fillStyle = '#5C5B56';
+          ctx.font = '700 11px "Roboto Condensed", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Árvore cortada em 2026', treeX - 49 * maxSc, groundY + 16);
+
+          // Growing sapling (starts tiny 0.12 -> reaches 1.0 over 30 years!)
+          var sapSc = lerp(0.14, 1.0, Math.pow(growT, 1.15)) * maxSc;
+          drawOrganicTree(treeX + 26 * maxSc, groundY, sapSc, 0, 1);
+        }
+
+        // Update clock, gauges, and grounded journalistic captions
+        elYear.textContent = curYear;
+        elSh.textContent = servicePct + '%';
+        elShB.style.width = servicePct + '%';
+        elWa.textContent = servicePct + '%';
+        elWaB.style.width = servicePct + '%';
+        var barCol = servicePct < 45 ? '#C84020' : '#15803D';
+        elShB.style.backgroundColor = barCol;
+        elWaB.style.backgroundColor = barCol;
+
+        if (p < 0.16) {
+          elYear.className = 'opdc-year grow';
+          elYLbl.textContent = 'Árvore adulta preservada';
+          elCap.className = 'opdc-cap';
+          elCapT.textContent = 'Sombra e drenagem já prontas';
+          elCapP.innerHTML = 'Uma árvore adulta nos terrenos de ZPA 1 já segura a água da chuva no solo, abriga fauna e reduz o calor no entorno.';
+        } else if (p < 0.34) {
+          elYear.className = 'opdc-year cut';
+          elYLbl.textContent = 'Corte em 1 dia · Nova muda plantada';
+          elCap.className = 'opdc-cap cut';
+          elCapT.textContent = 'O corte é imediato; a sombra desaparece na hora';
+          elCapP.innerHTML = 'Entre 2022 e 2025, Fortaleza autorizou a derrubada de <strong>6.683 árvores (5 por dia)</strong>. Uma muda recém-plantada entrega quase zero sombra nos primeiros anos.';
+        } else if (curYear < 2046) {
+          elYear.className = 'opdc-year';
+          elYLbl.textContent = (curYear - 2026) + ' anos após o corte';
+          elCap.className = 'opdc-cap cut';
+          elCapT.textContent = 'Uma geração inteira de espera';
+          elCapP.innerHTML = 'Mesmo com metas de plantio como o <strong>Refloresta Fortaleza</strong>, a bióloga Juliana Borges lembra que mudas levam décadas para recuperar o porte de uma mata adulta.';
+        } else {
+          elYear.className = 'opdc-year grow';
+          elYLbl.textContent = (curYear - 2026) + ' anos após o corte';
+          elCap.className = 'opdc-cap';
+          elCapT.textContent = 'Só em 2056 a copa volta ao tamanho original';
+          elCapP.innerHTML = 'Como resume a especialista: <strong>“só os filhos das crianças de hoje vão ver algum benefício, porque a geração de hoje só vai ver o malefício.”</strong>';
+        }
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      ensureGSAP(function () {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced || !window.ScrollTrigger) { draw(0.5); return; }
+        window.ScrollTrigger.create({
+          trigger: wrap.querySelector('.opdc-track'),
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.35,
+          onUpdate: function (self) { draw(self.progress); }
+        });
+        setTimeout(function () { window.ScrollTrigger.refresh(); }, 450);
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
