@@ -2,23 +2,54 @@
   if (window.__OPOVO_ZPA1_DECADAS) return;
   window.__OPOVO_ZPA1_DECADAS = true;
 
-  function loadScript(src, cb) {
-    var s = document.createElement('script');
-    s.src = src; s.async = false; s.onload = cb; s.onerror = cb;
-    document.head.appendChild(s);
+  function unlockStickyAncestors(el) {
+    var anc = el.parentElement;
+    while (anc && anc !== document.body && anc !== document.documentElement) {
+      var cs = window.getComputedStyle(anc);
+      if (cs.overflow === 'hidden' || cs.overflowY === 'hidden' || cs.overflowX === 'hidden') {
+        anc.style.setProperty('overflow-x', 'clip', 'important');
+        anc.style.setProperty('overflow-y', 'visible', 'important');
+      }
+      anc = anc.parentElement;
+    }
   }
 
-  function ensureGSAP(cb) {
-    if (window.gsap && window.ScrollTrigger) {
-      window.gsap.registerPlugin(window.ScrollTrigger);
-      return cb();
+  function bindNativeScroll(trackEl, onProgress) {
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var curP = -1, tgtP = 0, rafId = 0;
+
+    function measure() {
+      var rect = trackEl.getBoundingClientRect();
+      var maxS = Math.max(1, trackEl.offsetHeight - window.innerHeight);
+      var p = -rect.top / maxS;
+      tgtP = p < 0 ? 0 : (p > 1 ? 1 : p);
     }
-    loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js', function () {
-      loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js', function () {
-        if (window.gsap && window.ScrollTrigger) window.gsap.registerPlugin(window.ScrollTrigger);
-        cb();
-      });
-    });
+
+    function tick() {
+      rafId = 0;
+      measure();
+      if (curP < 0 || reduced) {
+        curP = tgtP;
+      } else {
+        curP += (tgtP - curP) * 0.22;
+        if (Math.abs(tgtP - curP) < 0.0008) curP = tgtP;
+      }
+      onProgress(curP);
+      if (!reduced && Math.abs(tgtP - curP) >= 0.0008) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    function schedule() {
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    window.addEventListener('orientationchange', schedule, { passive: true });
+    tick();
+    setTimeout(schedule, 300);
+    setTimeout(schedule, 1200);
   }
 
   function injectCSS() {
@@ -512,19 +543,10 @@
 
       resize();
       window.addEventListener('resize', resize);
+      unlockStickyAncestors(wrap);
+      setTimeout(function () { unlockStickyAncestors(wrap); }, 450);
 
-      ensureGSAP(function () {
-        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduced || !window.ScrollTrigger) { draw(0.5); return; }
-        window.ScrollTrigger.create({
-          trigger: wrap.querySelector('.opdc-track'),
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.35,
-          onUpdate: function (self) { draw(self.progress); }
-        });
-        setTimeout(function () { window.ScrollTrigger.refresh(); }, 450);
-      });
+      bindNativeScroll(wrap.querySelector('.opdc-track'), function (p) { draw(p); });
     });
   }
 

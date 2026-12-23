@@ -7,23 +7,54 @@
   var IS_LOCAL = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   var ASSET_BASE = IS_LOCAL ? "./" : REMOTE_BASE;
 
-  function loadScript(src, cb) {
-    var s = document.createElement('script');
-    s.src = src; s.async = false; s.onload = cb; s.onerror = cb;
-    document.head.appendChild(s);
+  function unlockStickyAncestors(el) {
+    var anc = el.parentElement;
+    while (anc && anc !== document.body && anc !== document.documentElement) {
+      var cs = window.getComputedStyle(anc);
+      if (cs.overflow === 'hidden' || cs.overflowY === 'hidden' || cs.overflowX === 'hidden') {
+        anc.style.setProperty('overflow-x', 'clip', 'important');
+        anc.style.setProperty('overflow-y', 'visible', 'important');
+      }
+      anc = anc.parentElement;
+    }
   }
 
-  function ensureGSAP(cb) {
-    if (window.gsap && window.ScrollTrigger) {
-      window.gsap.registerPlugin(window.ScrollTrigger);
-      return cb();
+  function bindNativeScroll(trackEl, onProgress) {
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var curP = -1, tgtP = 0, rafId = 0;
+
+    function measure() {
+      var rect = trackEl.getBoundingClientRect();
+      var maxS = Math.max(1, trackEl.offsetHeight - window.innerHeight);
+      var p = -rect.top / maxS;
+      tgtP = p < 0 ? 0 : (p > 1 ? 1 : p);
     }
-    loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js', function () {
-      loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js', function () {
-        if (window.gsap && window.ScrollTrigger) window.gsap.registerPlugin(window.ScrollTrigger);
-        cb();
-      });
-    });
+
+    function tick() {
+      rafId = 0;
+      measure();
+      if (curP < 0 || reduced) {
+        curP = tgtP;
+      } else {
+        curP += (tgtP - curP) * 0.22;
+        if (Math.abs(tgtP - curP) < 0.0008) curP = tgtP;
+      }
+      onProgress(curP);
+      if (!reduced && Math.abs(tgtP - curP) >= 0.0008) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    function schedule() {
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    window.addEventListener('orientationchange', schedule, { passive: true });
+    tick();
+    setTimeout(schedule, 300);
+    setTimeout(schedule, 1200);
   }
 
   function injectCSS() {
@@ -143,31 +174,10 @@
       + pathsHtml + '<g>' + dotsHtml + '</g></svg>';
   }
 
-  function wireGSAP(wrap) {
+  function wireScroll(wrap) {
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var tracks = wrap.querySelectorAll('.opz-track');
 
-    tracks.forEach(function (track) {
-      track.querySelectorAll('.opz-poly-line, .opz-poly-acc').forEach(function (p) {
-        var len = p.getTotalLength ? p.getTotalLength() : 2000;
-        p.style.strokeDasharray = len;
-        p.style.strokeDashoffset = reduced ? 0 : len;
-        p.dataset.len = len;
-      });
-    });
-
-    if (reduced || !window.gsap || !window.ScrollTrigger) {
-      tracks.forEach(function (track, idx) {
-        track.querySelectorAll('.opz-poly-fill').forEach(function (p) { p.setAttribute('fill-opacity', '0.20'); });
-        track.querySelectorAll('.opz-poly-line, .opz-poly-acc').forEach(function (p) { p.style.strokeDashoffset = 0; });
-        track.querySelectorAll('.opz-crown').forEach(function (c) { c.setAttribute('opacity', '0.96'); });
-        var cnt = track.querySelector('.opz-cnt em');
-        if (cnt) cnt.textContent = SCENES[idx].target;
-      });
-      return;
-    }
-
-    var ST = window.ScrollTrigger;
     tracks.forEach(function (track, idx) {
       var meta = SCENES[idx];
       var stage = track.querySelector('.opz-stage');
@@ -181,50 +191,48 @@
       var pEl = track.querySelector('.opz-p');
       var totalC = crowns.length;
 
-      ST.create({
-        trigger: track,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.35,
-        onUpdate: function (self) {
-          var p = self.progress;
-          var zAmt = window.innerWidth < 768 ? 0.06 : 0.16;
-          if (stage) stage.style.transform = 'scale(' + (1 + p * zAmt).toFixed(4) + ')';
-          if (barEl) barEl.style.width = (p * 100).toFixed(1) + '%';
+      lines.forEach(function (p) {
+        var len = p.getTotalLength ? p.getTotalLength() : 2000;
+        p.style.strokeDasharray = len;
+        p.style.strokeDashoffset = len;
+        p.dataset.len = len;
+      });
 
-          // 0.05 -> 0.36: draw polygon outline
-          var lp = Math.min(1, Math.max(0, (p - 0.05) / 0.31));
-          lines.forEach(function (el) {
-            var len = parseFloat(el.dataset.len) || 2000;
-            el.style.strokeDashoffset = (len * (1 - lp)).toFixed(1);
-          });
-          var fp = Math.min(0.20, Math.max(0, (p - 0.22) / 0.25 * 0.20));
-          fills.forEach(function (el) { el.setAttribute('fill-opacity', fp.toFixed(3)); });
+      bindNativeScroll(track, function (p) {
+        var zAmt = reduced ? 0 : (window.innerWidth < 768 ? 0.06 : 0.16);
+        if (stage) stage.style.transform = 'scale(' + (1 + p * zAmt).toFixed(4) + ')';
+        if (barEl) barEl.style.width = (p * 100).toFixed(1) + '%';
 
-          // 0.25 -> 0.65: illuminate real audited crowns
-          var cp = Math.min(1, Math.max(0, (p - 0.25) / 0.40));
-          var lit = Math.round(cp * totalC);
-          for (var i = 0; i < totalC; i++) crowns[i].setAttribute('opacity', i < lit ? '1' : '0');
-          if (cntEl) cntEl.textContent = Math.round(cp * meta.target);
+        // 0.05 -> 0.36: draw polygon outline
+        var lp = Math.min(1, Math.max(0, (p - 0.05) / 0.31));
+        lines.forEach(function (el) {
+          var len = parseFloat(el.dataset.len) || 2000;
+          el.style.strokeDashoffset = (len * (1 - lp)).toFixed(1);
+        });
+        var fp = Math.min(0.20, Math.max(0, (p - 0.22) / 0.25 * 0.20));
+        fills.forEach(function (el) { el.setAttribute('fill-opacity', fp.toFixed(3)); });
 
-          // 0.68 -> 0.94: refined architectural lot overlay sweeps over the polygon
-          var hp = Math.min(0.88, Math.max(0, (p - 0.68) / 0.24 * 0.88));
-          hatches.forEach(function (el) { el.setAttribute('fill-opacity', hp.toFixed(3)); });
+        // 0.25 -> 0.65: illuminate real audited crowns
+        var cp = Math.min(1, Math.max(0, (p - 0.25) / 0.40));
+        var lit = Math.round(cp * totalC);
+        for (var i = 0; i < totalC; i++) crowns[i].setAttribute('opacity', i < lit ? '1' : '0');
+        if (cntEl) cntEl.textContent = Math.round(cp * meta.target);
 
-          if (phaseEl && pEl) {
-            if (p < 0.66) {
-              phaseEl.textContent = 'O que existe hoje no terreno';
-              pEl.innerHTML = meta.p1;
-            } else {
-              phaseEl.textContent = 'O que muda com o projeto';
-              pEl.innerHTML = meta.p2;
-            }
+        // 0.68 -> 0.94: refined architectural lot overlay sweeps over the polygon
+        var hp = Math.min(0.88, Math.max(0, (p - 0.68) / 0.24 * 0.88));
+        hatches.forEach(function (el) { el.setAttribute('fill-opacity', hp.toFixed(3)); });
+
+        if (phaseEl && pEl) {
+          if (p < 0.66) {
+            phaseEl.textContent = 'O que existe hoje no terreno';
+            pEl.innerHTML = meta.p1;
+          } else {
+            phaseEl.textContent = 'O que muda com o projeto';
+            pEl.innerHTML = meta.p2;
           }
         }
       });
     });
-
-    setTimeout(function () { ST.refresh(); }, 450);
   }
 
   function boot() {
@@ -289,8 +297,10 @@
       }
       updateViewBoxes();
       window.addEventListener('resize', updateViewBoxes);
+      unlockStickyAncestors(wrap);
+      setTimeout(function () { unlockStickyAncestors(wrap); }, 450);
 
-      ensureGSAP(function () { wireGSAP(wrap); });
+      wireScroll(wrap);
     });
   }
 
