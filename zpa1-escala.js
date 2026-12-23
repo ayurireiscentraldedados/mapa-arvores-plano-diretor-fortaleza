@@ -375,13 +375,14 @@
           var pGapX = mob ? 10 : 18;
           var pGapY = mob ? 12 : 16;
           var maxGridW = Math.min(usableW, 980);
+          var pitchAvailH = Math.max(120, botSafe - topY - 28);
           var cellW = (maxGridW - pGapX * (colsP - 1)) / colsP;
-          var cellH = Math.min(cellW * (68 / 105), (usableH - 40 - pGapY * (rowsP - 1)) / rowsP);
+          var cellH = Math.min(cellW * (68 / 105), (pitchAvailH - pGapY * (rowsP - 1)) / rowsP);
           cellW = cellH * (105 / 68);
           var gridW = cellW * colsP + pGapX * (colsP - 1);
           var gridH = cellH * rowsP + pGapY * (rowsP - 1);
           var gx0 = (W - gridW) / 2;
-          var gy0 = topY + (usableH - gridH) / 2 + 16;
+          var gy0 = topY + 26 + (pitchAvailH - gridH) / 2;
 
           // Single centered non-overlapping legend line above the pitches!
           var legY = gy0 - 14;
@@ -433,10 +434,11 @@
             ctx.globalAlpha = pitchSceneAlpha * slotVis;
             drawCleanPitch(px, py, cellW, cellH, k < 2, totalSlots[k]);
 
-            // Label inside each pitch
+            // Label inside each pitch (scaled cleanly to cellW so it never touches borders)
+            var pFont = Math.min(mob ? 10.5 : 12, Math.max(8.5, cellW * 0.115));
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.font = '800 ' + (mob ? '10.5px' : '12px') + ' "Roboto Condensed", sans-serif';
+            ctx.font = '800 ' + pFont.toFixed(1) + 'px "Roboto Condensed", sans-serif';
             ctx.fillStyle = k < 2 ? '#FFFFFF' : '#3B3A36';
             if (k < 2) {
               ctx.fillText('ÁREA VERDE #' + (k + 1), px + cellW / 2, py + cellH / 2);
