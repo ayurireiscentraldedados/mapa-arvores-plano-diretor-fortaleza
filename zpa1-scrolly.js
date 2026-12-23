@@ -40,7 +40,9 @@
       '.opz-root{position:relative;width:100%;margin:32px 0;font-family:"Roboto Condensed",Arial,sans-serif;color:#141413;box-sizing:border-box;background:#0B0F0C;overflow-x:clip;}',
       '.opz-root *{box-sizing:border-box;font-family:"Roboto Condensed",Arial,sans-serif;}',
       '[data-opovo-zpa1-scrolly] div{width:auto;}',
-      '.opz-track{position:relative;width:100%;height:260vh;min-height:1600px;background:#0B0F0C;border-top:1px solid #1E2722;}',
+      '.opz-fade-t{position:absolute;top:0;left:0;right:0;height:56px;background:linear-gradient(180deg,#FFFFFF 0%,rgba(11,15,12,0) 100%);z-index:6;pointer-events:none;}',
+      '.opz-fade-b{position:absolute;bottom:0;left:0;right:0;height:56px;background:linear-gradient(0deg,#FFFFFF 0%,rgba(11,15,12,0) 100%);z-index:6;pointer-events:none;}',
+      '.opz-track{position:relative;width:100%;height:190vh;min-height:1180px;background:#0B0F0C;border-top:1px solid #1E2722;}',
       '.opz-sticky{position:sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;background:#0B0F0C;}',
       '.opz-stage{position:absolute;inset:0;width:100%;height:100%;will-change:transform;transform-origin:62% 50%;}',
       '.opz-svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;}',
@@ -63,7 +65,14 @@
       '.opz-p{font-size:14.5px;line-height:1.42;color:#2D2C29;margin-bottom:10px;}',
       '.opz-p strong{color:#141413;font-weight:800;}',
       '.opz-zone{font-size:12px;font-weight:700;background:#F6F5F1;border:1px solid #E2E0D8;border-radius:3px;padding:5px 9px;color:#141413;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;}',
-      '.opz-bar{width:100%;height:3px;background:#E2E0D8;margin-top:10px;overflow:hidden;border-radius:2px;}',
+      '.opz-nav{width:100%!important;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;padding-top:7px;border-top:1px solid #E5E2D9;}',
+      '.opz-dots{width:auto!important;display:flex;gap:5px;align-items:center;}',
+      '.opz-dot{border:1px solid #D5D2C8;background:#F6F5F1;color:#45433E;font-size:11.5px;font-weight:800;width:24px;height:22px;padding:0;border-radius:3px;cursor:pointer;line-height:20px;text-align:center;}',
+      '.opz-dot.on{background:#15803D;border-color:#15803D;color:#FFFFFF;}',
+      '.opz-track.alt .opz-dot.on{background:#C84020;border-color:#C84020;}',
+      '.opz-skip{border:0;background:transparent;color:#5C5B56;font-size:11.5px;font-weight:700;padding:2px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:2px;}',
+      '.opz-skip:hover{color:#141413;}',
+      '.opz-bar{width:100%!important;height:3px;background:#E2E0D8;margin-top:8px;overflow:hidden;border-radius:2px;}',
       '.opz-bar-fill{height:100%;width:0%;background:#16A34A;}',
       '.opz-track.alt .opz-bar-fill{background:#D94826;}',
       '.opz-credit{position:absolute;bottom:10px;right:16px;z-index:4;width:auto!important;background:rgba(255,255,255,0.92);color:#141413;padding:3px 8px;border-radius:3px;font-size:11px;font-weight:700;pointer-events:none;}',
@@ -246,8 +255,11 @@
       window.addEventListener('resize', alignFullBleed);
       setTimeout(alignFullBleed, 300);
 
-      wrap.innerHTML = SCENES.map(function (s, idx) {
+      wrap.innerHTML = '<div class="opz-fade-t"></div><div class="opz-fade-b"></div>' + SCENES.map(function (s, idx) {
         var sat = SAT_DATA[s.key];
+        var dotsHtml = SCENES.map(function (_, j) {
+          return '<button type="button" class="opz-dot' + (j === idx ? ' on' : '') + '" data-scene="' + j + '" aria-label="Ir para terreno ' + (j + 1) + '">' + (j + 1) + '</button>';
+        }).join('');
         return '<div class="opz-track ' + s.cls + '">'
           + '  <div class="opz-sticky">'
           + '    <div class="opz-stage">'
@@ -263,12 +275,31 @@
           + '      <div class="opz-h">' + s.h + '</div>'
           + '      <div class="opz-p">' + s.p1 + '</div>'
           + '      <div class="opz-zone"><span>' + s.zone + '</span><span>' + s.stat + '</span></div>'
+          + '      <div class="opz-nav"><div class="opz-dots">' + dotsHtml + '</div><button type="button" class="opz-skip">Pular mapa ↓</button></div>'
           + '      <div class="opz-bar"><div class="opz-bar-fill"></div></div>'
           + '    </div>'
           + '    <div class="opz-credit">Mapa: Ayuri Reis · Central de Dados O POVO+ | © Google</div>'
           + '  </div>'
           + '</div>';
       }).join('');
+
+      var allTracks = wrap.querySelectorAll('.opz-track');
+      wrap.querySelectorAll('.opz-dot').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var ti = parseInt(btn.getAttribute('data-scene'), 10);
+          var tEl = allTracks[ti];
+          if (!tEl) return;
+          var topY = tEl.getBoundingClientRect().top + window.scrollY;
+          var maxS = Math.max(1, tEl.offsetHeight - window.innerHeight);
+          window.scrollTo({ top: topY + maxS * 0.48, behavior: 'smooth' });
+        });
+      });
+      wrap.querySelectorAll('.opz-skip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var endY = wrap.getBoundingClientRect().top + window.scrollY + wrap.offsetHeight - 40;
+          window.scrollTo({ top: endY, behavior: 'smooth' });
+        });
+      });
 
       function updateViewBoxes() {
         var isMob = window.innerWidth < 768;

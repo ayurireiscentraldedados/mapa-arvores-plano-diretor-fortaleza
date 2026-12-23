@@ -37,7 +37,7 @@
       '.ope-root{position:relative;width:100%;margin:24px 0;background:#FFFFFF;color:#141413;font-family:"Roboto Condensed",Arial,sans-serif;box-sizing:border-box;overflow-x:clip;}',
       '.ope-root *{box-sizing:border-box;font-family:"Roboto Condensed",Arial,sans-serif;}',
       '[data-opovo-zpa1-escala] div{width:auto;}',
-      '.ope-track{position:relative;width:100%;height:330vh;min-height:2050px;background:#FFFFFF;}',
+      '.ope-track{position:relative;width:100%;height:260vh;min-height:1620px;background:#FFFFFF;}',
       '.ope-sticky{position:sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#FFFFFF;border-top:1px solid #E5E2D9;border-bottom:1px solid #E5E2D9;}',
       '.ope-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}',
 
@@ -48,12 +48,20 @@
       '.ope-scale-pill b{display:block;font-size:20px;font-weight:800;color:#141413;line-height:1.05;}',
 
       '.ope-bot{position:relative;z-index:3;width:100%!important;max-width:1080px;margin:0 auto;padding:0 32px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none;}',
-      '.ope-cap{width:auto!important;max-width:540px;background:rgba(255,255,255,0.96);border-left:4px solid #141413;padding:10px 15px;}',
+      '.ope-cap{width:auto!important;max-width:540px;background:rgba(255,255,255,0.96);border-left:4px solid #141413;padding:10px 15px 9px;pointer-events:auto;}',
       '.ope-cap.green{border-left-color:#15803D;}',
       '.ope-cap.warn{border-left-color:#C84020;}',
       '.ope-cap-t{font-size:16.5px;font-weight:800;color:#141413;line-height:1.14;margin-bottom:3px;}',
       '.ope-cap-p{font-size:14.5px;color:#2D2C29;line-height:1.38;}',
       '.ope-cap-p strong{color:#141413;font-weight:800;}',
+      '.ope-nav{width:100%!important;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding-top:6px;border-top:1px solid #E5E2D9;flex-wrap:wrap;}',
+      '.ope-steps{width:auto!important;display:flex;gap:5px;flex-wrap:wrap;}',
+      '.ope-step{border:1px solid #D5D2C8;background:#F6F5F1;color:#45433E;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:3px;cursor:pointer;line-height:1.2;}',
+      '.ope-step.on{background:#141413;border-color:#141413;color:#FFFFFF;}',
+      '.ope-skip{border:0;background:transparent;color:#5C5B56;font-size:11.5px;font-weight:700;padding:2px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:2px;}',
+      '.ope-skip:hover{color:#141413;}',
+      '.ope-bar{width:100%!important;height:3px;background:#E5E2D9;border-radius:2px;overflow:hidden;margin-top:7px;}',
+      '.ope-bar-f{height:100%;width:0%;background:#141413;}',
       '.ope-credit{width:auto!important;font-size:11.5px;font-weight:700;color:#6B6860;text-align:right;}',
 
       '@media (max-width:767px){',
@@ -107,6 +115,15 @@
         + '      <div class="ope-cap" id="opeCap">'
         + '        <div class="ope-cap-t" id="opeCapT">Tamanho real comparado</div>'
         + '        <div class="ope-cap-p" id="opeCapP">Cajazeiras sozinha ocupa mais da metade de toda a área (<strong>24.169 m²</strong>) e reúne <strong>106 das 153 árvores</strong>.</div>'
+        + '        <div class="ope-nav">'
+        + '          <div class="ope-steps">'
+        + '            <button type="button" class="ope-step on" data-p="0.14">1. Terrenos</button>'
+        + '            <button type="button" class="ope-step" data-p="0.52">2. 6,5 campos</button>'
+        + '            <button type="button" class="ope-step" data-p="0.88">3. Veto</button>'
+        + '          </div>'
+        + '          <button type="button" class="ope-skip">Pular ↓</button>'
+        + '        </div>'
+        + '        <div class="ope-bar"><div class="ope-bar-f" id="opeBar"></div></div>'
         + '      </div>'
         + '      <div class="ope-credit">Fonte: PLC nº 0035/2026 e auditoria por satélite · Gráfico: Ayuri Reis · Central de Dados O POVO+</div>'
         + '    </div>'
@@ -120,6 +137,25 @@
       var elCapP = wrap.querySelector('#opeCapP');
       var elMet = wrap.querySelector('#opeMetric');
       var elMetS = wrap.querySelector('#opeMetricSub');
+      var elBar = wrap.querySelector('#opeBar');
+      var stepBtns = wrap.querySelectorAll('.ope-step');
+      var trackEl = wrap.querySelector('.ope-track');
+
+      stepBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetP = parseFloat(btn.getAttribute('data-p')) || 0;
+          var topY = trackEl.getBoundingClientRect().top + window.scrollY;
+          var maxS = Math.max(1, trackEl.offsetHeight - window.innerHeight);
+          window.scrollTo({ top: topY + targetP * maxS, behavior: 'smooth' });
+        });
+      });
+      var skipBtn = wrap.querySelector('.ope-skip');
+      if (skipBtn) {
+        skipBtn.addEventListener('click', function () {
+          var endY = trackEl.getBoundingClientRect().top + window.scrollY + trackEl.offsetHeight - 40;
+          window.scrollTo({ top: endY, behavior: 'smooth' });
+        });
+      }
 
       var W = 1200, H = 680, dpr = 1, curP = 0;
 
@@ -414,7 +450,10 @@
           ctx.restore();
         }
 
-        // Update top-right scale pill & bottom editorial caption
+        // Update top-right scale pill, progress bar & bottom editorial caption
+        if (elBar) elBar.style.width = (p * 100).toFixed(1) + '%';
+        var activeStage = p < 0.32 ? 0 : (p < 0.70 ? 1 : 2);
+        stepBtns.forEach(function (b, bi) { b.classList.toggle('on', bi === activeStage); });
         if (p < 0.32) {
           elMet.textContent = '46.199 m²';
           elMetS.textContent = 'Área total · 153 árvores';

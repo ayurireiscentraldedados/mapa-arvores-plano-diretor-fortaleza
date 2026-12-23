@@ -37,7 +37,7 @@
       '[data-opovo-zpa1-desmate] div{width:auto;}',
       '.opdm-fade-t{position:absolute;top:0;left:0;right:0;height:72px;background:linear-gradient(180deg,#FFFFFF 0%,rgba(255,255,255,0) 100%);z-index:2;pointer-events:none;}',
       '.opdm-fade-b{position:absolute;bottom:0;left:0;right:0;height:72px;background:linear-gradient(0deg,#FFFFFF 0%,rgba(255,255,255,0) 100%);z-index:2;pointer-events:none;}',
-      '.opdm-track{position:relative;width:100%;height:310vh;min-height:1950px;}',
+      '.opdm-track{position:relative;width:100%;height:240vh;min-height:1500px;}',
       '.opdm-sticky{position:sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#F4F7F4;transition:background-color .25s linear;}',
       '.opdm-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}',
 
@@ -53,15 +53,19 @@
       '.opdm-m span{display:block;font-size:12px;font-weight:700;color:#5C5B56;margin-top:3px;}',
 
       '.opdm-bottom{position:relative;z-index:3;width:100%!important;max-width:1080px;margin:0 auto;padding:0 32px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none;}',
-      '.opdm-caption{width:auto!important;max-width:520px;background:rgba(255,255,255,0.96);border-left:4px solid #15803D;padding:12px 16px;}',
+      '.opdm-caption{width:auto!important;max-width:540px;background:rgba(255,255,255,0.96);border-left:4px solid #15803D;padding:12px 16px 10px;pointer-events:auto;}',
       '.opdm-caption.danger{border-left-color:#C84020;}',
       '.opdm-caption.veto{border-left-color:#D97706;}',
       '.opdm-cap-t{font-size:17px;font-weight:800;color:#141413;line-height:1.15;margin-bottom:3px;}',
       '.opdm-cap-p{font-size:14.5px;color:#2D2C29;line-height:1.4;}',
       '.opdm-cap-p strong{color:#141413;font-weight:800;}',
-      '.opdm-prog-wrap{width:auto!important;text-align:right;}',
-      '.opdm-prog-lbl{font-size:12px;font-weight:700;color:#45433E;margin-bottom:5px;}',
-      '.opdm-bar{width:150px;height:4px;background:rgba(20,20,19,0.14);border-radius:2px;overflow:hidden;margin-left:auto;}',
+      '.opdm-nav{width:100%!important;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;padding-top:7px;border-top:1px solid #E5E2D9;flex-wrap:wrap;}',
+      '.opdm-steps{width:auto!important;display:flex;gap:5px;flex-wrap:wrap;}',
+      '.opdm-step{border:1px solid #D5D2C8;background:#F6F5F1;color:#45433E;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:3px;cursor:pointer;line-height:1.2;transition:all .15s;}',
+      '.opdm-step.on{background:#141413;border-color:#141413;color:#FFFFFF;}',
+      '.opdm-skip{border:0;background:transparent;color:#5C5B56;font-size:11.5px;font-weight:700;padding:3px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:2px;}',
+      '.opdm-skip:hover{color:#141413;}',
+      '.opdm-bar{width:100%!important;height:3px;background:rgba(20,20,19,0.12);border-radius:2px;overflow:hidden;margin-top:8px;}',
       '.opdm-bar-f{height:100%;width:0%;background:#141413;}',
 
       '@media (max-width:767px){',
@@ -70,10 +74,10 @@
       '  .opdm-metrics{width:100%!important;justify-content:space-between;padding:8px 12px;}',
       '  .opdm-m{text-align:left;padding-left:10px;}',
       '  .opdm-m b{font-size:22px;}',
-      '  .opdm-bottom{padding:0 14px 16px;flex-direction:column;align-items:stretch;gap:8px;}',
-      '  .opdm-caption{max-width:100%;padding:11px 13px;}',
+      '  .opdm-bottom{padding:0 14px 14px;flex-direction:column;align-items:stretch;gap:8px;}',
+      '  .opdm-caption{max-width:100%;padding:10px 12px 9px;}',
       '  .opdm-cap-t{font-size:14.5px;}.opdm-cap-p{font-size:13px;}',
-      '  .opdm-prog-wrap{display:none;}',
+      '  .opdm-step{font-size:11px;padding:3px 7px;}',
       '}'
     ].join('');
     document.head.appendChild(st);
@@ -133,9 +137,14 @@
         + '      <div class="opdm-caption" id="opdmCap">'
         + '        <div class="opdm-cap-t" id="opdmCapT">O que está de pé hoje</div>'
         + '        <div class="opdm-cap-p" id="opdmCapP">Imagens de satélite identificaram 153 árvores nos quatro terrenos: <strong>106 em Cajazeiras</strong>, <strong>41 no Mondubim</strong> e <strong>6 no Itaperi/Passaré</strong>.</div>'
-        + '      </div>'
-        + '      <div class="opdm-prog-wrap">'
-        + '        <div class="opdm-prog-lbl">Continue rolando ↓</div>'
+        + '        <div class="opdm-nav">'
+        + '          <div class="opdm-steps">'
+        + '            <button type="button" class="opdm-step on" data-p="0.04">1. Hoje</button>'
+        + '            <button type="button" class="opdm-step" data-p="0.52">2. Sem ZPA 1</button>'
+        + '            <button type="button" class="opdm-step" data-p="0.94">3. Veto</button>'
+        + '          </div>'
+        + '          <button type="button" class="opdm-skip">Pular ↓</button>'
+        + '        </div>'
         + '        <div class="opdm-bar"><div class="opdm-bar-f" id="opdmBar"></div></div>'
         + '      </div>'
         + '    </div>'
@@ -151,6 +160,24 @@
       var elCapT = wrap.querySelector('#opdmCapT');
       var elCapP = wrap.querySelector('#opdmCapP');
       var elBar = wrap.querySelector('#opdmBar');
+      var stepBtns = wrap.querySelectorAll('.opdm-step');
+      var trackEl = wrap.querySelector('.opdm-track');
+
+      stepBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetP = parseFloat(btn.getAttribute('data-p')) || 0;
+          var topY = trackEl.getBoundingClientRect().top + window.scrollY;
+          var maxScroll = Math.max(1, trackEl.offsetHeight - window.innerHeight);
+          window.scrollTo({ top: topY + targetP * maxScroll, behavior: 'smooth' });
+        });
+      });
+      var skipBtn = wrap.querySelector('.opdm-skip');
+      if (skipBtn) {
+        skipBtn.addEventListener('click', function () {
+          var endY = trackEl.getBoundingClientRect().top + window.scrollY + trackEl.offsetHeight - 50;
+          window.scrollTo({ top: endY, behavior: 'smooth' });
+        });
+      }
 
       // Build 153 trees with organic natural jitter (no mechanical grid rows!)
       var rand = mulberry32(202612);
@@ -347,6 +374,8 @@
         }
 
         if (elCap) {
+          var activeIdx = p < 0.14 ? 0 : (p < 0.76 ? 1 : 2);
+          stepBtns.forEach(function (b, bi) { b.classList.toggle('on', bi === activeIdx); });
           if (p < 0.14) {
             elCap.className = 'opdm-caption';
             elCapT.textContent = 'O que está de pé hoje';

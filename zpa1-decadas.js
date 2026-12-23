@@ -35,7 +35,7 @@
       '.opdc-root{position:relative;width:100%;margin:24px 0;background:#FFFFFF;color:#141413;font-family:"Roboto Condensed",Arial,sans-serif;box-sizing:border-box;overflow-x:clip;}',
       '.opdc-root *{box-sizing:border-box;font-family:"Roboto Condensed",Arial,sans-serif;}',
       '[data-opovo-zpa1-decadas] div{width:auto;}',
-      '.opdc-track{position:relative;width:100%;height:300vh;min-height:1850px;}',
+      '.opdc-track{position:relative;width:100%;height:230vh;min-height:1450px;}',
       '.opdc-sticky{position:sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#FAF9F5;border-top:1px solid #E5E2D9;border-bottom:1px solid #E5E2D9;}',
       '.opdc-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}',
 
@@ -50,11 +50,19 @@
       '.opdc-ylbl{font-size:13px;font-weight:700;color:#45433E;margin-top:5px;white-space:nowrap;}',
 
       '.opdc-bot{position:relative;z-index:3;width:100%!important;max-width:1080px;margin:0 auto;padding:0 32px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;pointer-events:none;}',
-      '.opdc-cap{width:auto!important;max-width:520px;background:rgba(255,255,255,0.96);border-left:4px solid #15803D;padding:10px 15px;}',
+      '.opdc-cap{width:auto!important;max-width:520px;background:rgba(255,255,255,0.96);border-left:4px solid #15803D;padding:10px 15px 9px;pointer-events:auto;}',
       '.opdc-cap.cut{border-left-color:#C84020;}',
       '.opdc-cap-t{font-size:16.5px;font-weight:800;color:#141413;line-height:1.14;margin-bottom:3px;}',
       '.opdc-cap-p{font-size:14px;color:#2D2C29;line-height:1.38;}',
       '.opdc-cap-p strong{color:#141413;font-weight:800;}',
+      '.opdc-nav{width:100%!important;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding-top:6px;border-top:1px solid #E5E2D9;flex-wrap:wrap;}',
+      '.opdc-steps{width:auto!important;display:flex;gap:5px;flex-wrap:wrap;}',
+      '.opdc-step{border:1px solid #D5D2C8;background:#F6F5F1;color:#45433E;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:3px;cursor:pointer;line-height:1.2;}',
+      '.opdc-step.on{background:#141413;border-color:#141413;color:#FFFFFF;}',
+      '.opdc-skip{border:0;background:transparent;color:#5C5B56;font-size:11.5px;font-weight:700;padding:2px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:2px;}',
+      '.opdc-skip:hover{color:#141413;}',
+      '.opdc-bar{width:100%!important;height:3px;background:#E5E2D9;border-radius:2px;overflow:hidden;margin-top:7px;}',
+      '.opdc-bar-f{height:100%;width:0%;background:#141413;}',
       '.opdc-credit{width:auto!important;font-size:11.5px;font-weight:700;color:#5C5B56;text-align:right;white-space:nowrap;}',
 
       '@media (max-width:767px){',
@@ -112,6 +120,15 @@
         + '      <div class="opdc-cap" id="opdcCap">'
         + '        <div class="opdc-cap-t" id="opdcCapT">Mata adulta já formada</div>'
         + '        <div class="opdc-cap-p" id="opdcCapP">As árvores adultas dos terrenos de ZPA 1 retêm água da chuva no solo, abrigam fauna e aliviam o calor no entorno.</div>'
+        + '        <div class="opdc-nav">'
+        + '          <div class="opdc-steps">'
+        + '            <button type="button" class="opdc-step on" data-p="0.06">2026</button>'
+        + '            <button type="button" class="opdc-step" data-p="0.26">Corte (1 dia)</button>'
+        + '            <button type="button" class="opdc-step" data-p="0.92">2056 (30 anos)</button>'
+        + '          </div>'
+        + '          <button type="button" class="opdc-skip">Pular ↓</button>'
+        + '        </div>'
+        + '        <div class="opdc-bar"><div class="opdc-bar-f" id="opdcBar"></div></div>'
         + '      </div>'
         + '      <div class="opdc-credit">Fonte: Juliana Borges (CRBio-05) e LAI/Seuma · Central de Dados O POVO+</div>'
         + '    </div>'
@@ -125,6 +142,25 @@
       var elCap = wrap.querySelector('#opdcCap');
       var elCapT = wrap.querySelector('#opdcCapT');
       var elCapP = wrap.querySelector('#opdcCapP');
+      var elBar = wrap.querySelector('#opdcBar');
+      var stepBtns = wrap.querySelectorAll('.opdc-step');
+      var trackEl = wrap.querySelector('.opdc-track');
+
+      stepBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetP = parseFloat(btn.getAttribute('data-p')) || 0;
+          var topY = trackEl.getBoundingClientRect().top + window.scrollY;
+          var maxS = Math.max(1, trackEl.offsetHeight - window.innerHeight);
+          window.scrollTo({ top: topY + targetP * maxS, behavior: 'smooth' });
+        });
+      });
+      var skipBtn = wrap.querySelector('.opdc-skip');
+      if (skipBtn) {
+        skipBtn.addEventListener('click', function () {
+          var endY = trackEl.getBoundingClientRect().top + window.scrollY + trackEl.offsetHeight - 40;
+          window.scrollTo({ top: endY, behavior: 'smooth' });
+        });
+      }
 
       // 11 organic grove trees across the horizon (varied size, position, and subtle growth timing!)
       var GROVE = [
@@ -312,8 +348,11 @@
           }
         });
 
-        // Update clock and grounded journalistic captions (no shadow/water gauge box!)
+        // Update clock, progress bar and grounded journalistic captions
         elYear.textContent = curYear;
+        if (elBar) elBar.style.width = (p * 100).toFixed(1) + '%';
+        var dcStage = p < 0.16 ? 0 : (curYear < 2046 ? 1 : 2);
+        stepBtns.forEach(function (b, bi) { b.classList.toggle('on', bi === dcStage); });
 
         if (p < 0.16) {
           elYear.className = 'opdc-year grow';
