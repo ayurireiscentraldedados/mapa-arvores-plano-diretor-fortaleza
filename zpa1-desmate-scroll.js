@@ -53,20 +53,15 @@
       '.opdm-m span{display:block;font-size:12px;font-weight:700;color:#5C5B56;margin-top:3px;}',
 
       '.opdm-bottom{position:relative;z-index:3;width:100%!important;max-width:1080px;margin:0 auto;padding:0 32px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none;}',
-      '.opdm-caption{width:auto!important;max-width:540px;background:rgba(255,255,255,0.96);border-left:4px solid #15803D;padding:12px 16px 10px;pointer-events:auto;}',
+      '.opdm-caption{width:auto!important;max-width:540px;background:rgba(255,255,255,0.96);border-left:4px solid #15803D;padding:12px 16px 10px;pointer-events:none;}',
       '.opdm-caption.danger{border-left-color:#C84020;}',
       '.opdm-caption.veto{border-left-color:#D97706;}',
       '.opdm-cap-t{font-size:17px;font-weight:800;color:#141413;line-height:1.15;margin-bottom:3px;}',
       '.opdm-cap-p{font-size:14.5px;color:#2D2C29;line-height:1.4;}',
       '.opdm-cap-p strong{color:#141413;font-weight:800;}',
-      '.opdm-nav{width:100%!important;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;padding-top:7px;border-top:1px solid #E5E2D9;flex-wrap:wrap;}',
-      '.opdm-steps{width:auto!important;display:flex;gap:5px;flex-wrap:wrap;}',
-      '.opdm-step{border:1px solid #D5D2C8;background:#F6F5F1;color:#45433E;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:3px;cursor:pointer;line-height:1.2;transition:all .15s;}',
-      '.opdm-step.on{background:#141413;border-color:#141413;color:#FFFFFF;}',
-      '.opdm-skip{border:0;background:transparent;color:#5C5B56;font-size:11.5px;font-weight:700;padding:3px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:2px;}',
-      '.opdm-skip:hover{color:#141413;}',
-      '.opdm-bar{width:100%!important;height:3px;background:rgba(20,20,19,0.12);border-radius:2px;overflow:hidden;margin-top:8px;}',
+      '.opdm-bar{width:100%!important;height:2px;background:rgba(20,20,19,0.12);border-radius:1px;overflow:hidden;margin-top:10px;}',
       '.opdm-bar-f{height:100%;width:0%;background:#141413;}',
+      '.opdm-hint{width:auto!important;font-size:12px;font-weight:700;color:#2D2C29;background:rgba(255,255,255,0.88);padding:5px 10px;border-radius:2px;letter-spacing:0.01em;transition:opacity .25s ease;}',
 
       '@media (max-width:767px){',
       '  .opdm-top{padding:68px 14px 0;flex-direction:column;gap:10px;}',
@@ -77,7 +72,7 @@
       '  .opdm-bottom{padding:0 14px 14px;flex-direction:column;align-items:stretch;gap:8px;}',
       '  .opdm-caption{max-width:100%;padding:10px 12px 9px;}',
       '  .opdm-cap-t{font-size:14.5px;}.opdm-cap-p{font-size:13px;}',
-      '  .opdm-step{font-size:11px;padding:3px 7px;}',
+      '  .opdm-hint{display:none;}',
       '}'
     ].join('');
     document.head.appendChild(st);
@@ -125,7 +120,7 @@
         + '    <canvas class="opdm-canvas"></canvas>'
         + '    <div class="opdm-top">'
         + '      <div>'
-        + '        <div class="opdm-h">153 árvores que podem perder proteção em Fortaleza</div>'
+        + '        <div class="opdm-h">153 árvores na mira do concreto em Fortaleza</div>'
         + '        <div class="opdm-sub">As quatro áreas que a Prefeitura propôs retirar da Zona de Preservação Ambiental 1 (ZPA 1).</div>'
         + '      </div>'
         + '      <div class="opdm-metrics">'
@@ -136,17 +131,10 @@
         + '    <div class="opdm-bottom">'
         + '      <div class="opdm-caption" id="opdmCap">'
         + '        <div class="opdm-cap-t" id="opdmCapT">O que está de pé hoje</div>'
-        + '        <div class="opdm-cap-p" id="opdmCapP">Imagens de satélite identificaram 153 árvores nos quatro terrenos: <strong>106 em Cajazeiras</strong>, <strong>41 no Mondubim</strong> e <strong>6 no Itaperi/Passaré</strong>.</div>'
-        + '        <div class="opdm-nav">'
-        + '          <div class="opdm-steps">'
-        + '            <button type="button" class="opdm-step on" data-p="0.04">1. Hoje</button>'
-        + '            <button type="button" class="opdm-step" data-p="0.52">2. Sem ZPA 1</button>'
-        + '            <button type="button" class="opdm-step" data-p="0.94">3. Veto</button>'
-        + '          </div>'
-        + '          <button type="button" class="opdm-skip">Pular ↓</button>'
-        + '        </div>'
+        + '        <div class="opdm-cap-p" id="opdmCapP">Imagens de satélite mapearam 153 copas nos quatro terrenos: <strong>106 em Cajazeiras</strong>, <strong>41 no Mondubim</strong> e <strong>6 no Itaperi/Passaré</strong>.</div>'
         + '        <div class="opdm-bar"><div class="opdm-bar-f" id="opdmBar"></div></div>'
         + '      </div>'
+        + '      <div class="opdm-hint" id="opdmHint">Role para ver o avanço ↓</div>'
         + '    </div>'
         + '  </div>'
         + '</div>';
@@ -160,45 +148,142 @@
       var elCapT = wrap.querySelector('#opdmCapT');
       var elCapP = wrap.querySelector('#opdmCapP');
       var elBar = wrap.querySelector('#opdmBar');
-      var stepBtns = wrap.querySelectorAll('.opdm-step');
-      var trackEl = wrap.querySelector('.opdm-track');
+      var elHint = wrap.querySelector('#opdmHint');
 
-      stepBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var targetP = parseFloat(btn.getAttribute('data-p')) || 0;
-          var topY = trackEl.getBoundingClientRect().top + window.scrollY;
-          var maxScroll = Math.max(1, trackEl.offsetHeight - window.innerHeight);
-          window.scrollTo({ top: topY + targetP * maxScroll, behavior: 'smooth' });
-        });
-      });
-      var skipBtn = wrap.querySelector('.opdm-skip');
-      if (skipBtn) {
-        skipBtn.addEventListener('click', function () {
-          var endY = trackEl.getBoundingClientRect().top + window.scrollY + trackEl.offsetHeight - 50;
-          window.scrollTo({ top: endY, behavior: 'smooth' });
-        });
+      // Pre-render realistic terrain floor, concrete texture & 6 aerial botanical canopy sprites (60 fps!)
+      function makeNoisePattern(base, w, h, seed, isConcrete) {
+        var c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        var g = c.getContext('2d');
+        var r = mulberry32(seed);
+        g.fillStyle = base;
+        g.fillRect(0, 0, w, h);
+
+        if (!isConcrete) {
+          // Dappled moss & Fortaleza grass/soil variation
+          for (var m = 0; m < 26; m++) {
+            g.fillStyle = r() > 0.5 ? 'rgba(84,126,76,0.12)' : 'rgba(155,148,112,0.10)';
+            g.beginPath();
+            g.arc(r() * w, r() * h, 10 + r() * 24, 0, 6.283);
+            g.fill();
+          }
+          for (var s = 0; s < 520; s++) {
+            g.fillStyle = r() > 0.45 ? 'rgba(42,84,48,0.18)' : 'rgba(218,228,198,0.22)';
+            g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2);
+          }
+        } else {
+          // Mineral concrete aggregate & faint architectural slab joints
+          for (var p = 0; p < 18; p++) {
+            g.fillStyle = r() > 0.5 ? 'rgba(110,106,98,0.08)' : 'rgba(242,240,235,0.12)';
+            g.beginPath();
+            g.arc(r() * w, r() * h, 8 + r() * 20, 0, 6.283);
+            g.fill();
+          }
+          for (var a = 0; a < 620; a++) {
+            g.fillStyle = r() > 0.5 ? 'rgba(88,84,78,0.16)' : 'rgba(255,255,255,0.18)';
+            g.fillRect(r() * w, r() * h, 1.2, 1.2);
+          }
+          g.strokeStyle = 'rgba(92,88,80,0.18)';
+          g.lineWidth = 1;
+          g.beginPath();
+          g.moveTo(0, 0); g.lineTo(w, 0);
+          g.moveTo(0, 0); g.lineTo(0, h);
+          g.moveTo(w / 2, 0); g.lineTo(w / 2, h);
+          g.moveTo(0, h / 2); g.lineTo(w, h / 2);
+          g.stroke();
+        }
+        return ctx.createPattern(c, 'repeat');
       }
 
-      // Build 153 trees with organic natural jitter (no mechanical grid rows!)
+      function makeCrownSprite(seed) {
+        var c = document.createElement('canvas');
+        c.width = 64; c.height = 64;
+        var g = c.getContext('2d');
+        var r = mulberry32(seed);
+        var cx = 32, cy = 32;
+
+        // Soft directional ground shadow (bottom-right, matching sunlight from upper-left)
+        g.fillStyle = 'rgba(16,36,20,0.28)';
+        g.beginPath();
+        g.ellipse(cx + 4.5, cy + 5.5, 20, 17, 0.25, 0, 6.283);
+        g.fill();
+
+        // Deep irregular understory silhouette (16 overlapping scalloped puffs)
+        var baseAng = r() * 6.283;
+        g.fillStyle = '#0F3D22';
+        for (var k = 0; k < 14; k++) {
+          var ang = baseAng + (k / 14) * 6.283 + (r() - 0.5) * 0.28;
+          var dist = 7 + r() * 7;
+          var pr = 7 + r() * 4.5;
+          g.beginPath();
+          g.arc(cx + Math.cos(ang) * dist + 0.8, cy + Math.sin(ang) * dist + 1.2, pr, 0, 6.283);
+          g.fill();
+        }
+        // Rich dark mid-canopy
+        var darkTones = ['#14532D', '#166033', '#195E36'];
+        for (var d = 0; d < 12; d++) {
+          var ang2 = r() * 6.283;
+          var dist2 = r() * 11;
+          g.fillStyle = darkTones[d % darkTones.length];
+          g.beginPath();
+          g.arc(cx + Math.cos(ang2) * dist2, cy + Math.sin(ang2) * dist2, 6 + r() * 5, 0, 6.283);
+          g.fill();
+        }
+        // Mid-bright foliage clusters
+        var midTones = ['#1E6B38', '#2B7A43', '#388A4B'];
+        for (var m = 0; m < 10; m++) {
+          var ang3 = r() * 6.283;
+          var dist3 = r() * 9.5;
+          g.fillStyle = midTones[m % midTones.length];
+          g.beginPath();
+          g.arc(cx + Math.cos(ang3) * dist3 - 1.5, cy + Math.sin(ang3) * dist3 - 1.8, 5 + r() * 4.5, 0, 6.283);
+          g.fill();
+        }
+        // Upper-left sunlit Fortaleza leaf highlights + bright flecks
+        for (var h = 0; h < 7; h++) {
+          g.fillStyle = h < 4 ? 'rgba(101,168,90,0.88)' : 'rgba(134,196,112,0.75)';
+          g.beginPath();
+          g.arc(cx - 2 - r() * 9, cy - 2.5 - r() * 9, 2.8 + r() * 3.8, 0, 6.283);
+          g.fill();
+        }
+        for (var f = 0; f < 16; f++) {
+          g.fillStyle = 'rgba(187,232,162,0.48)';
+          g.beginPath();
+          g.arc(cx - 10 + r() * 18, cy - 11 + r() * 18, 0.9 + r() * 1.1, 0, 6.283);
+          g.fill();
+        }
+        return c;
+      }
+
+      var grassPat = makeNoisePattern('#C5D6BE', 160, 160, 44101, false);
+      var concPat = makeNoisePattern('#CBC7BD', 160, 160, 88203, true);
+      var crownSprites = [
+        makeCrownSprite(101), makeCrownSprite(207), makeCrownSprite(313),
+        makeCrownSprite(419), makeCrownSprite(523), makeCrownSprite(631)
+      ];
+
+      // Build 153 trees with organic aerial distribution (no mechanical grid rows!)
       var rand = mulberry32(202612);
       var trees = [];
       for (var i = 0; i < 153; i++) {
         var isCaj = i < 106;
-        var baseX = 0.02 + rand() * 0.96;
+        var baseX = 0.03 + rand() * 0.94;
         var depth = rand();
         var baseY = 0.54 + depth * 0.25;
-        var scale = 0.72 + depth * 0.44 + (rand() - 0.5) * 0.12;
-        var fallOrder = baseX * 0.85 + (1 - depth) * 0.15;
-        var fallDir = rand() > 0.5 ? 1 : -1;
-        var tones = ['#14532D', '#166534', '#15803D', '#1E7A45', '#236B40'];
-        var tone = tones[Math.floor(rand() * tones.length)];
+        var scale = 0.72 + depth * 0.44 + (rand() - 0.5) * 0.14;
+        var fallOrder = baseX * 0.86 + (1 - depth) * 0.14;
+        var rot = rand() * 6.283;
         trees.push({
           x: baseX, y: baseY, s: scale, isCaj: isCaj,
-          order: fallOrder, dir: fallDir, tone: tone,
-          kind: i % 3
+          order: fallOrder, rot: rot, spr: i % crownSprites.length,
+          chipA: rand() * 6.283
         });
       }
-      // Sort back-to-front by Y for natural depth overlapping
+      // Subtle dust motes along the active clearing frontier
+      var dustMotes = [];
+      for (var dm = 0; dm < 24; dm++) {
+        dustMotes.push({ yf: rand(), dx: (rand() - 0.5) * 24, r: 2 + rand() * 4.5, ph: rand() * 6.283 });
+      }
       trees.sort(function (a, b) { return a.y - b.y; });
 
       var W = 1200, H = 680, dpr = 1, curP = 0;
@@ -215,70 +300,75 @@
       function lerp(a, b, t) { return a + (b - a) * t; }
       function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
 
-      function drawTree(tx, ty, sc, fallT, relightT, tone, dir, kind) {
-        var trunkH = 26 * sc;
-        var r = 16 * sc;
-
-        // Ground shadow
-        ctx.fillStyle = fallT > 0.5 ? 'rgba(60,58,54,0.12)' : 'rgba(20,50,28,0.16)';
+      function drawAerialStump(tx, ty, sc, chipA) {
+        var sr = 4.2 * sc;
+        // Faint shadow on raw concrete
+        ctx.fillStyle = 'rgba(42,38,34,0.22)';
         ctx.beginPath();
-        ctx.ellipse(tx, ty + 2, r * 0.85, r * 0.24, 0, 0, 6.283);
+        ctx.ellipse(tx + 1.4, ty + 1.6, sr * 1.15, sr * 0.92, 0, 0, 6.283);
         ctx.fill();
+        // Dark bark outer ring
+        ctx.fillStyle = '#4E3622';
+        ctx.beginPath();
+        ctx.arc(tx, ty, sr * 1.05, 0, 6.283);
+        ctx.fill();
+        // Pale sapwood face
+        ctx.fillStyle = '#D9BC94';
+        ctx.beginPath();
+        ctx.arc(tx, ty, sr * 0.80, 0, 6.283);
+        ctx.fill();
+        // Heartwood ring
+        ctx.fillStyle = '#A87B4F';
+        ctx.beginPath();
+        ctx.arc(tx, ty, sr * 0.44, 0, 6.283);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(78,54,34,0.45)';
+        ctx.lineWidth = 0.7;
+        ctx.beginPath();
+        ctx.arc(tx, ty, sr * 0.62, 0, 6.283);
+        ctx.stroke();
+        // 2 tiny woodchips near cut stump
+        ctx.fillStyle = '#CFB086';
+        ctx.fillRect(tx + Math.cos(chipA) * (sr + 3), ty + Math.sin(chipA) * (sr + 3), 2.6 * sc, 1.3 * sc);
+        ctx.fillRect(tx + Math.cos(chipA + 2.1) * (sr + 4.5), ty + Math.sin(chipA + 2.1) * (sr + 4.5), 1.9 * sc, 1.2 * sc);
+      }
 
-        // Stump always stays when tree falls
-        if (fallT > 0.08) {
-          ctx.fillStyle = '#6B4F35';
-          ctx.fillRect(tx - 2.4 * sc, ty - 5 * sc, 4.8 * sc, 6 * sc);
+      function drawTree(tx, ty, sc, fallT, relightT, sprIdx, rot, chipA) {
+        var activeFall = fallT * (1 - relightT);
+
+        // Realistic aerial stump appears once frontier hits
+        if (fallT > 0.12) {
+          drawAerialStump(tx, ty, sc, chipA);
         }
 
-        // Fallen/standing body (fades cleanly into ground when cut, no ghostly floating blobs!)
-        var activeFall = fallT * (1 - relightT);
-        var alpha = 1 - Math.min(1, activeFall * 1.15);
+        // Brief ochre dust puff during the cut transition
+        if (activeFall > 0.12 && activeFall < 0.85) {
+          var puffA = Math.sin(((activeFall - 0.12) / 0.73) * Math.PI) * 0.34;
+          ctx.fillStyle = 'rgba(182,150,114,' + puffA.toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(tx, ty, (14 + activeFall * 14) * sc, 0, 6.283);
+          ctx.fill();
+        }
+
+        var alpha = 1 - Math.min(1, activeFall * 1.18);
         if (alpha <= 0.03) return;
 
+        var sprSize = (46 * sc) * (relightT > 0 ? lerp(0.55, 1.0, relightT) : lerp(1.0, 0.58, activeFall));
         ctx.save();
         ctx.translate(tx, ty);
-        ctx.rotate(activeFall * dir * 1.48);
         ctx.globalAlpha = alpha;
 
-        // Trunk
-        ctx.fillStyle = '#5C4028';
-        ctx.fillRect(-2.2 * sc, -trunkH, 4.4 * sc, trunkH);
-
-        // Canopy color shifts to warm amber-green if relit by veto
-        var fillCol = relightT > 0.15 ? '#15803D' : tone;
-        ctx.fillStyle = fillCol;
-
-        if (kind === 0) {
+        // Warm sunlit gold halo ring when relit by Cajazeiras veto
+        if (relightT > 0.2) {
+          ctx.strokeStyle = 'rgba(217,119,6,' + (relightT * 0.72).toFixed(2) + ')';
+          ctx.lineWidth = 2.0;
           ctx.beginPath();
-          ctx.arc(0, -trunkH - r * 0.45, r, 0, 6.283);
-          ctx.fill();
-          ctx.fillStyle = 'rgba(255,255,255,0.14)';
-          ctx.beginPath();
-          ctx.arc(-r * 0.3, -trunkH - r * 0.7, r * 0.45, 0, 6.283);
-          ctx.fill();
-        } else if (kind === 1) {
-          ctx.beginPath();
-          ctx.arc(-r * 0.42, -trunkH - r * 0.35, r * 0.78, 0, 6.283);
-          ctx.arc(r * 0.42, -trunkH - r * 0.4, r * 0.74, 0, 6.283);
-          ctx.arc(0, -trunkH - r * 0.85, r * 0.78, 0, 6.283);
-          ctx.fill();
-        } else {
-          // Slender northeastern native canopy
-          ctx.beginPath();
-          ctx.ellipse(0, -trunkH - r * 0.65, r * 0.72, r * 1.05, 0, 0, 6.283);
-          ctx.fill();
-        }
-
-        // Subtle gold halo ring when relit by Cajazeiras veto
-        if (relightT > 0.25) {
-          ctx.strokeStyle = 'rgba(217,119,6,' + (relightT * 0.85).toFixed(2) + ')';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(0, -trunkH - r * 0.5, r * 1.18, 0, 6.283);
+          ctx.arc(0, 0, sprSize * 0.44, 0, 6.283);
           ctx.stroke();
         }
 
+        ctx.rotate(rot + activeFall * 0.35);
+        ctx.drawImage(crownSprites[sprIdx], -sprSize / 2, -sprSize / 2, sprSize, sprSize);
         ctx.restore();
       }
 
@@ -286,77 +376,86 @@
         curP = p;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        // Phase 1 (0 -> 0.74): Deforestation wave sweeps across 153 trees
+        if (elHint) elHint.style.opacity = String(Math.max(0, 1 - p * 14).toFixed(2));
+
+        // Phase 1 (0 -> 0.74): Concrete clearing sweeps across 153 aerial crowns
         var cutP = clamp01((p - 0.06) / 0.66);
         // Phase 2 (0.78 -> 0.96): Mayor's veto restores the 106 Cajazeiras trees!
         var vetoP = clamp01((p - 0.78) / 0.16);
 
-        // Sky / heat background shifts from fresh green-white to hot concrete sand
+        // Soft upper atmosphere blending smoothly with article #FFFFFF top fade
         var heat = cutP * (1 - vetoP * 0.45);
-        var bgR = Math.round(lerp(235, 238, heat));
-        var bgG = Math.round(lerp(244, 231, heat));
-        var bgB = Math.round(lerp(236, 221, heat));
+        var bgR = Math.round(lerp(236, 239, heat));
+        var bgG = Math.round(lerp(243, 232, heat));
+        var bgB = Math.round(lerp(236, 222, heat));
         ctx.fillStyle = 'rgb(' + bgR + ',' + bgG + ',' + bgB + ')';
         ctx.fillRect(0, 0, W, H);
         sticky.style.backgroundColor = 'rgb(' + bgR + ',' + bgG + ',' + bgB + ')';
 
-        // Ground plane: lush green soil vs advancing concrete slab
+        // Ground plane with realistic moss/grass texture
         var stR = canvas.getBoundingClientRect();
         var topEl = wrap.querySelector('.opdm-top');
         var botEl = wrap.querySelector('.opdm-bottom');
         var mob = W < 768;
         var safeTop = (topEl ? (topEl.getBoundingClientRect().bottom - stR.top) : 180) + 14;
         var safeBot = (botEl ? (botEl.getBoundingClientRect().top - stR.top) : (H - 120)) - 12;
-        var groundY = mob ? (safeTop + Math.min(34, Math.max(12, (safeBot - safeTop) * 0.08))) : (H * 0.45);
-        ctx.fillStyle = '#D6E8D8';
+        var groundY = mob ? (safeTop + Math.min(28, Math.max(10, (safeBot - safeTop) * 0.06))) : Math.min(H * 0.36, safeTop + 20);
+        ctx.fillStyle = grassPat || '#C5D6BE';
         ctx.fillRect(0, groundY, W, H - groundY);
 
-        // Advancing concrete wave (left to right)
+        // Subtle horizon edge fade into upper background
+        var hg = ctx.createLinearGradient(0, groundY, 0, groundY + 38);
+        hg.addColorStop(0, 'rgb(' + bgR + ',' + bgG + ',' + bgB + ')');
+        hg.addColorStop(1, 'rgba(' + bgR + ',' + bgG + ',' + bgB + ',0)');
+        ctx.fillStyle = hg;
+        ctx.fillRect(0, groundY, W, 38);
+
+        // Advancing mineral concrete slab with scraped-earth frontier dust!
         var concW = W * cutP;
         if (concW > 2) {
-          ctx.fillStyle = '#D5D1C8';
+          ctx.fillStyle = concPat || '#CBC7BD';
           ctx.fillRect(0, groundY, concW, H - groundY);
-          // Subtle architectural concrete grid lines
-          ctx.strokeStyle = 'rgba(120,115,105,0.22)';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          for (var gx = 0; gx < concW; gx += 48) {
-            ctx.moveTo(gx, groundY);
-            ctx.lineTo(gx, H);
-          }
-          for (var gy = groundY; gy < H; gy += 36) {
-            ctx.moveTo(0, gy);
-            ctx.lineTo(concW, gy);
-          }
-          ctx.stroke();
 
-          // Red/terracotta demarcation frontier line
+          // Top edge fade on concrete too so no hard seam
+          ctx.fillStyle = hg;
+          ctx.fillRect(0, groundY, concW, 38);
+
+          // Realistic scraped-earth / ochre dust band along the clearing edge
           if (cutP < 0.99) {
-            ctx.strokeStyle = '#D94826';
-            ctx.lineWidth = 2.5;
-            ctx.setLineDash([7, 5]);
-            ctx.beginPath();
-            ctx.moveTo(concW, groundY - 12);
-            ctx.lineTo(concW, H);
-            ctx.stroke();
-            ctx.setLineDash([]);
+            var band = ctx.createLinearGradient(concW - 18, 0, concW + 14, 0);
+            band.addColorStop(0, 'rgba(168,125,86,0)');
+            band.addColorStop(0.55, 'rgba(168,125,86,0.44)');
+            band.addColorStop(1, 'rgba(168,125,86,0)');
+            ctx.fillStyle = band;
+            ctx.fillRect(concW - 18, groundY, 32, H - groundY);
+
+            // Subtle drifting dust motes along active frontier
+            for (var d = 0; d < dustMotes.length; d++) {
+              var m = dustMotes[d];
+              var my = groundY + m.yf * (H - groundY);
+              var mx = concW + m.dx + Math.sin(cutP * 14 + m.ph) * 6;
+              ctx.fillStyle = 'rgba(196,170,136,0.28)';
+              ctx.beginPath();
+              ctx.arc(mx, my, m.r, 0, 6.283);
+              ctx.fill();
+            }
           }
         }
 
-        // Draw all 153 trees
-        var padX = mob ? 18 : 48;
+        // Draw all 153 realistic aerial trees
+        var padX = mob ? 22 : Math.max(48, (W - 1080) / 2);
         var spanX = W - padX * 2;
-        var mobMinY = groundY + 28;
-        var mobMaxY = Math.max(mobMinY + 60, safeBot - 10);
+        var minY = groundY + 34;
+        var maxY = Math.max(minY + 60, safeBot - 16);
         var standingCount = 0;
         for (var i = 0; i < trees.length; i++) {
           var tr = trees[i];
           var tx = padX + tr.x * spanX;
-          var ty = mob ? (mobMinY + ((tr.y - 0.54) / 0.25) * (mobMaxY - mobMinY)) : (tr.y * H);
+          var ty = minY + ((tr.y - 0.54) / 0.25) * (maxY - minY);
           var localFall = clamp01((cutP * 1.18 - tr.order) / 0.16);
           var relight = tr.isCaj ? vetoP : 0;
           if (localFall < 0.5 || relight > 0.5) standingCount++;
-          drawTree(tx, ty, tr.s * (mob ? 0.78 : 1.0), localFall, relight, tr.tone, tr.dir, tr.kind);
+          drawTree(tx, ty, tr.s * (mob ? 0.88 : 1.08), localFall, relight, tr.spr, tr.rot, tr.chipA);
         }
 
         // Update live counters & editorial caption (exact 9.608 m² for Cajazeiras veto!)
@@ -374,20 +473,18 @@
         }
 
         if (elCap) {
-          var activeIdx = p < 0.14 ? 0 : (p < 0.76 ? 1 : 2);
-          stepBtns.forEach(function (b, bi) { b.classList.toggle('on', bi === activeIdx); });
           if (p < 0.14) {
             elCap.className = 'opdm-caption';
             elCapT.textContent = 'O que está de pé hoje';
-            elCapP.innerHTML = 'Imagens de satélite identificaram 153 árvores nos quatro terrenos: <strong>106 em Cajazeiras</strong>, <strong>41 no Mondubim</strong> e <strong>6 no Itaperi/Passaré</strong>.';
+            elCapP.innerHTML = 'Imagens de satélite mapearam 153 copas nos quatro terrenos: <strong>106 em Cajazeiras</strong>, <strong>41 no Mondubim</strong> e <strong>6 no Itaperi/Passaré</strong>.';
           } else if (p < 0.76) {
             elCap.className = 'opdm-caption danger';
             elCapT.textContent = 'Sem a ZPA 1, o concreto avança';
-            elCapP.innerHTML = 'A mudança abre <strong>46.199 m²</strong> para construções e deixa <strong>14.574 m² de vegetação</strong> sem proteção contra o corte.';
+            elCapP.innerHTML = 'A mudança libera <strong>46.199 m²</strong> para construções e retira a proteção de <strong>14.574 m² de vegetação viva</strong>.';
           } else {
             elCap.className = 'opdm-caption veto';
             elCapT.textContent = 'Mesmo com o veto, 47 árvores seguem ameaçadas';
-            elCapP.innerHTML = 'Após a aprovação na Câmara, a Prefeitura disse que vai vetar o trecho de <strong>Cajazeiras (106 árvores)</strong>. Os outros três terrenos continuam fora da ZPA 1.';
+            elCapP.innerHTML = 'Após a votação, a Prefeitura anunciou veto ao trecho de <strong>Cajazeiras (106 árvores)</strong>. Os outros três terrenos continuam fora da ZPA 1.';
           }
         }
       }

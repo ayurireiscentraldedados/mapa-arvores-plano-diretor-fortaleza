@@ -48,19 +48,13 @@
       '.ope-scale-pill b{display:block;font-size:20px;font-weight:800;color:#141413;line-height:1.05;}',
 
       '.ope-bot{position:relative;z-index:3;width:100%!important;max-width:1080px;margin:0 auto;padding:0 32px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none;}',
-      '.ope-cap{width:auto!important;max-width:540px;background:rgba(255,255,255,0.96);border-left:4px solid #141413;padding:10px 15px 9px;pointer-events:auto;}',
+      '.ope-cap{width:auto!important;max-width:540px;background:rgba(255,255,255,0.96);border-left:4px solid #141413;padding:10px 15px 9px;pointer-events:none;}',
       '.ope-cap.green{border-left-color:#15803D;}',
       '.ope-cap.warn{border-left-color:#C84020;}',
       '.ope-cap-t{font-size:16.5px;font-weight:800;color:#141413;line-height:1.14;margin-bottom:3px;}',
       '.ope-cap-p{font-size:14.5px;color:#2D2C29;line-height:1.38;}',
       '.ope-cap-p strong{color:#141413;font-weight:800;}',
-      '.ope-nav{width:100%!important;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding-top:6px;border-top:1px solid #E5E2D9;flex-wrap:wrap;}',
-      '.ope-steps{width:auto!important;display:flex;gap:5px;flex-wrap:wrap;}',
-      '.ope-step{border:1px solid #D5D2C8;background:#F6F5F1;color:#45433E;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:3px;cursor:pointer;line-height:1.2;}',
-      '.ope-step.on{background:#141413;border-color:#141413;color:#FFFFFF;}',
-      '.ope-skip{border:0;background:transparent;color:#5C5B56;font-size:11.5px;font-weight:700;padding:2px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:2px;}',
-      '.ope-skip:hover{color:#141413;}',
-      '.ope-bar{width:100%!important;height:3px;background:#E5E2D9;border-radius:2px;overflow:hidden;margin-top:7px;}',
+      '.ope-bar{width:100%!important;height:2px;background:#E5E2D9;border-radius:1px;overflow:hidden;margin-top:9px;}',
       '.ope-bar-f{height:100%;width:0%;background:#141413;}',
       '.ope-credit{width:auto!important;font-size:11.5px;font-weight:700;color:#6B6860;text-align:right;}',
 
@@ -115,14 +109,6 @@
         + '      <div class="ope-cap" id="opeCap">'
         + '        <div class="ope-cap-t" id="opeCapT">Tamanho real comparado</div>'
         + '        <div class="ope-cap-p" id="opeCapP">Cajazeiras sozinha ocupa mais da metade de toda a área (<strong>24.169 m²</strong>) e reúne <strong>106 das 153 árvores</strong>.</div>'
-        + '        <div class="ope-nav">'
-        + '          <div class="ope-steps">'
-        + '            <button type="button" class="ope-step on" data-p="0.14">1. Terrenos</button>'
-        + '            <button type="button" class="ope-step" data-p="0.52">2. 6,5 campos</button>'
-        + '            <button type="button" class="ope-step" data-p="0.88">3. Veto</button>'
-        + '          </div>'
-        + '          <button type="button" class="ope-skip">Pular ↓</button>'
-        + '        </div>'
         + '        <div class="ope-bar"><div class="ope-bar-f" id="opeBar"></div></div>'
         + '      </div>'
         + '      <div class="ope-credit">Fonte: PLC nº 0035/2026 e auditoria por satélite · Gráfico: Ayuri Reis · Central de Dados O POVO+</div>'
@@ -138,24 +124,6 @@
       var elMet = wrap.querySelector('#opeMetric');
       var elMetS = wrap.querySelector('#opeMetricSub');
       var elBar = wrap.querySelector('#opeBar');
-      var stepBtns = wrap.querySelectorAll('.ope-step');
-      var trackEl = wrap.querySelector('.ope-track');
-
-      stepBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var targetP = parseFloat(btn.getAttribute('data-p')) || 0;
-          var topY = trackEl.getBoundingClientRect().top + window.scrollY;
-          var maxS = Math.max(1, trackEl.offsetHeight - window.innerHeight);
-          window.scrollTo({ top: topY + targetP * maxS, behavior: 'smooth' });
-        });
-      });
-      var skipBtn = wrap.querySelector('.ope-skip');
-      if (skipBtn) {
-        skipBtn.addEventListener('click', function () {
-          var endY = trackEl.getBoundingClientRect().top + window.scrollY + trackEl.offsetHeight - 40;
-          window.scrollTo({ top: endY, behavior: 'smooth' });
-        });
-      }
 
       var W = 1200, H = 680, dpr = 1, curP = 0;
 
@@ -170,44 +138,130 @@
 
       function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
 
-      function drawCleanPitch(px, py, pw, ph, isGreen, fillFrac) {
+      function drawCleanPitch(px, py, pw, ph, isGreen, fillFrac, idxLabel) {
         // fillFrac (0..1) allows drawing 0.5 pitch cleanly!
         var fw = pw * fillFrac;
+
+        // Soft elevation drop shadow beneath each pitch card
+        ctx.save();
+        ctx.fillStyle = isGreen ? 'rgba(18,48,26,0.16)' : 'rgba(48,44,38,0.12)';
+        ctx.fillRect(px + 2, py + 3.5, fw, ph);
+        ctx.restore();
+
         ctx.save();
         ctx.beginPath();
         ctx.rect(px, py, fw, ph);
         ctx.clip();
 
-        ctx.fillStyle = isGreen ? '#16A34A' : '#E5E2D9';
-        ctx.fillRect(px, py, pw, ph);
-
-        // Subtle mowed grass stripes on green pitches
         if (isGreen) {
-          ctx.fillStyle = 'rgba(255,255,255,0.08)';
-          var stripeW = pw / 8;
-          for (var s = 0; s < 8; s += 2) ctx.fillRect(px + s * stripeW, py, stripeW, ph);
+          // 10 alternating sunlit/shaded stadium turf stripes
+          var stripeW = pw / 10;
+          for (var s = 0; s < 10; s++) {
+            ctx.fillStyle = s % 2 === 0 ? '#16803C' : '#1D9448';
+            ctx.fillRect(px + s * stripeW, py, stripeW + 0.6, ph);
+          }
+          // Subtle radial stadium lighting sheen
+          var sheen = ctx.createRadialGradient(px + pw * 0.42, py + ph * 0.35, 4, px + pw * 0.5, py + ph * 0.5, pw * 0.72);
+          sheen.addColorStop(0, 'rgba(255,255,255,0.14)');
+          sheen.addColorStop(1, 'rgba(8,36,18,0.16)');
+          ctx.fillStyle = sheen;
+          ctx.fillRect(px, py, pw, ph);
+        } else {
+          // Weathered mineral concrete base with subtle architectural slab lines
+          ctx.fillStyle = '#DDD9CF';
+          ctx.fillRect(px, py, pw, ph);
+          ctx.strokeStyle = 'rgba(118,113,104,0.22)';
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          for (var sx = px + pw / 5; sx < px + pw - 2; sx += pw / 5) {
+            ctx.moveTo(sx, py); ctx.lineTo(sx, py + ph);
+          }
+          ctx.moveTo(px, py + ph / 2); ctx.lineTo(px + pw, py + ph / 2);
+          ctx.stroke();
         }
 
-        ctx.strokeStyle = isGreen ? 'rgba(255,255,255,0.92)' : '#B8B4A9';
-        ctx.lineWidth = 1.8;
-        ctx.strokeRect(px + 2, py + 2, pw - 4, ph - 4);
-        // Center line & circle
+        // Authentic FIFA pitch chalk markings
+        var pad = Math.max(2.5, Math.min(pw, ph) * 0.045);
+        var ix = px + pad, iy = py + pad, iw = pw - pad * 2, ih = ph - pad * 2;
+        ctx.strokeStyle = isGreen ? 'rgba(255,255,255,0.92)' : 'rgba(116,111,102,0.58)';
+        ctx.fillStyle = isGreen ? 'rgba(255,255,255,0.92)' : 'rgba(116,111,102,0.58)';
+        ctx.lineWidth = isGreen ? 1.35 : 1.1;
+
+        // Touchlines & halfway line
+        ctx.strokeRect(ix, iy, iw, ih);
         ctx.beginPath();
-        ctx.moveTo(px + pw / 2, py + 2); ctx.lineTo(px + pw / 2, py + ph - 2);
+        ctx.moveTo(ix + iw / 2, iy); ctx.lineTo(ix + iw / 2, iy + ih);
+        ctx.stroke();
+
+        // Center circle & spot
+        var cr = ih * 0.145;
+        ctx.beginPath();
+        ctx.arc(ix + iw / 2, iy + ih / 2, cr, 0, 6.283);
         ctx.stroke();
         ctx.beginPath();
-        ctx.arc(px + pw / 2, py + ph / 2, Math.min(pw, ph) * 0.16, 0, 6.283);
+        ctx.arc(ix + iw / 2, iy + ih / 2, Math.max(1.2, cr * 0.12), 0, 6.283);
+        ctx.fill();
+
+        // Penalty boxes, 6-yard goal boxes, penalty spots & arcs
+        var pbw = iw * 0.157, pbh = ih * 0.59;
+        var gbw = iw * 0.055, gbh = ih * 0.27;
+        var penOff = iw * 0.105;
+        ctx.strokeRect(ix, iy + (ih - pbh) / 2, pbw, pbh);
+        ctx.strokeRect(ix + iw - pbw, iy + (ih - pbh) / 2, pbw, pbh);
+        ctx.strokeRect(ix, iy + (ih - gbh) / 2, gbw, gbh);
+        ctx.strokeRect(ix + iw - gbw, iy + (ih - gbh) / 2, gbw, gbh);
+
+        ctx.beginPath();
+        ctx.arc(ix + penOff, iy + ih / 2, Math.max(1, cr * 0.09), 0, 6.283);
+        ctx.arc(ix + iw - penOff, iy + ih / 2, Math.max(1, cr * 0.09), 0, 6.283);
+        ctx.fill();
+
+        // Penalty arcs ("D")
+        ctx.beginPath();
+        ctx.arc(ix + penOff, iy + ih / 2, cr, -0.92, 0.92);
         ctx.stroke();
-        // Penalty boxes
-        var bw = pw * 0.16, bh = ph * 0.56;
-        ctx.strokeRect(px + 2, py + (ph - bh) / 2, bw, bh);
-        ctx.strokeRect(px + pw - bw - 2, py + (ph - bh) / 2, bw, bh);
+        ctx.beginPath();
+        ctx.arc(ix + iw - penOff, iy + ih / 2, cr, Math.PI - 0.92, Math.PI + 0.92);
+        ctx.stroke();
+
+        // Corner quarter-arcs
+        var cR = Math.max(2, ih * 0.04);
+        ctx.beginPath();
+        ctx.arc(ix, iy, cR, 0, Math.PI / 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(ix + iw, iy, cR, Math.PI / 2, Math.PI);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(ix + iw, iy + ih, cR, Math.PI, Math.PI * 1.5);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(ix, iy + ih, cR, Math.PI * 1.5, Math.PI * 2);
+        ctx.stroke();
+
+        // Goal-frame ticks outside touchlines
+        var gh = ih * 0.11;
+        ctx.fillRect(ix - 2, iy + (ih - gh) / 2, 2, gh);
+        ctx.fillRect(ix + iw, iy + (ih - gh) / 2, 2, gh);
+
+        // Quiet corner index mark (keeps center circle clean!)
+        if (idxLabel) {
+          ctx.font = '800 ' + Math.max(8.5, Math.min(11, ph * 0.16)).toFixed(1) + 'px "Roboto Condensed", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          var tw = ctx.measureText(idxLabel).width;
+          ctx.fillStyle = isGreen ? 'rgba(11,54,24,0.72)' : 'rgba(255,255,255,0.82)';
+          ctx.fillRect(px + 4, py + 4, tw + 7, Math.max(12, ph * 0.18));
+          ctx.fillStyle = isGreen ? '#FFFFFF' : '#5C5B56';
+          ctx.fillText(idxLabel, px + 7.5, py + 5.5);
+        }
+
         ctx.restore();
 
-        // Crisp outer frame for half-pitch cut edge
+        // Dashed cut edge for the half-pitch
         if (fillFrac < 0.99) {
-          ctx.strokeStyle = '#9E9B90';
-          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#7E7B72';
+          ctx.lineWidth = 1.4;
           ctx.setLineDash([4, 3]);
           ctx.beginPath();
           ctx.moveTo(px + fw, py); ctx.lineTo(px + fw, py + ph);
@@ -216,17 +270,51 @@
         }
       }
 
+      function drawScaleBar(x, y, ppmVal) {
+        var barW = 100 * ppmVal;
+        if (barW < 28) return;
+        var h = 5;
+        ctx.save();
+        ctx.fillStyle = '#141413';
+        ctx.fillRect(x, y, barW / 2, h);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(x + barW / 2, y, barW / 2, h);
+        ctx.strokeStyle = '#141413';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x, y, barW, h);
+        ctx.fillStyle = '#45433E';
+        ctx.font = '700 10.5px "Roboto Condensed", sans-serif';
+        ctx.textBaseline = 'top';
+        ctx.textAlign = 'left';
+        ctx.fillText('0', x, y + 7);
+        ctx.textAlign = 'center';
+        ctx.fillText('50', x + barW / 2, y + 7);
+        ctx.textAlign = 'right';
+        ctx.fillText('100 m', x + barW, y + 7);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#6B6860';
+        ctx.font = '700 9.5px "Roboto Condensed", sans-serif';
+        ctx.fillText('ESCALA 1:1', x, y - 12);
+        ctx.restore();
+      }
+
       function draw(p) {
         curP = p;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, W, H);
 
-        // Subtle architectural drafting grid on white paper
-        ctx.strokeStyle = '#F2F0EA';
+        // Subtle print-atlas drafting grid on white paper (minor + 200px major rules)
+        ctx.strokeStyle = '#F3F1EB';
         ctx.lineWidth = 1;
         ctx.beginPath();
         for (var gx = 0; gx < W; gx += 40) { ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
         for (var gy = 0; gy < H; gy += 40) { ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
+        ctx.stroke();
+        ctx.strokeStyle = '#EAE6DC';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (var mx = 0; mx < W; mx += 200) { ctx.moveTo(mx, 0); ctx.lineTo(mx, H); }
+        for (var my = 0; my < H; my += 200) { ctx.moveTo(0, my); ctx.lineTo(W, my); }
         ctx.stroke();
 
         var mob = W < 768;
@@ -263,9 +351,11 @@
               : (s.pct >= 30 ? 'rgba(22, 163, 74, 0.14)' : 'rgba(200, 64, 32, 0.12)');
             var strokeCol = isSaved ? '#15803D' : (vetoP > 0.35 ? '#C84020' : '#141413');
 
-            ctx.fillStyle = fillCol;
-            ctx.strokeStyle = strokeCol;
-            ctx.lineWidth = isSaved ? 2.6 : 2;
+            ctx.save();
+            ctx.shadowColor = 'rgba(20,20,19,0.11)';
+            ctx.shadowBlur = 10;
+            ctx.shadowOffsetY = 4;
+            ctx.fillStyle = isSaved ? '#E7F3EA' : (s.pct >= 30 ? '#EDF6EF' : '#F9ECE8');
             s.rings.forEach(function (ring) {
               ctx.beginPath();
               for (var k = 0; k < ring.length; k++) {
@@ -275,17 +365,45 @@
               }
               ctx.closePath();
               ctx.fill();
+            });
+            ctx.restore();
+
+            ctx.fillStyle = fillCol;
+            ctx.strokeStyle = strokeCol;
+            ctx.lineWidth = isSaved ? 2.5 : 1.9;
+            s.rings.forEach(function (ring) {
+              ctx.beginPath();
+              for (var k = 0; k < ring.length; k++) {
+                var rx = ox + ring[k][0] * ppmVal;
+                var ry = oy + ring[k][1] * ppmVal;
+                if (k === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
+              }
+              ctx.closePath();
               ctx.stroke();
             });
 
-            ctx.fillStyle = isSaved ? '#15803D' : (vetoP > 0.35 ? '#C84020' : '#15803D');
+            // Miniature realistic botanical shading for every real audited crown
+            var isRisk = vetoP > 0.35 && !isSaved;
             s.crowns.forEach(function (c) {
               var cx = ox + c[0] * ppmVal;
               var cy = oy + c[1] * ppmVal;
-              var cr = Math.max(2.0, c[2] * ppmVal);
+              var cr = Math.max(2.2, c[2] * ppmVal);
+              ctx.fillStyle = 'rgba(18,32,20,0.22)';
+              ctx.beginPath();
+              ctx.arc(cx + 0.9, cy + 1.1, cr, 0, 6.283);
+              ctx.fill();
+
+              ctx.fillStyle = isRisk ? '#C84020' : '#166534';
               ctx.beginPath();
               ctx.arc(cx, cy, cr, 0, 6.283);
               ctx.fill();
+
+              if (!isRisk && cr >= 2.2) {
+                ctx.fillStyle = 'rgba(187,247,208,0.68)';
+                ctx.beginPath();
+                ctx.arc(cx - cr * 0.28, cy - cr * 0.28, cr * 0.38, 0, 6.283);
+                ctx.fill();
+              }
             });
 
             var lblTitle = isCompact && idx === 1 ? 'Mondubim (BB)' : isCompact && idx === 2 ? 'Mondubim (OM)' : isCompact && idx === 3 ? 'Itaperi' : s.name;
@@ -334,6 +452,7 @@
             // Row 1: Cajazeiras centered
             var r1W = r1.w_m * ppmMob;
             drawPolyItem(r1, 0, (W - r1W) / 2, startY, ppmMob, true);
+            drawScaleBar(padX, Math.max(topY - 8, startY - 22), ppmMob);
 
             // Row 2: 3 polygons centered side by side
             var r2TotalPx = r2MetersW * ppmMob + gapMob * 2;
@@ -353,6 +472,7 @@
             var drawnW = totalMetersW * ppm + gapPx * 3;
             var curX = (W - drawnW) / 2;
             var midY = topY + usableH * 0.5;
+            drawScaleBar(padX, topY - 4, ppm);
 
             SHAPES.forEach(function (s, idx) {
               var sw = s.w_m * ppm;
@@ -388,9 +508,13 @@
           var legY = gy0 - 14;
           ctx.textBaseline = 'middle';
           ctx.font = '800 ' + (mob ? '11.5px' : '13.5px') + ' "Roboto Condensed", sans-serif';
-          var seg1 = '2,0 campos verdes (14.574 m²)';
-          var seg2 = '4,5 ocupados (31.625 m²)';
+          var seg1 = '2,0 campos de vegetação viva (14.574 m²)';
+          var seg2 = '4,5 já ocupados (31.625 m²)';
           var seg3 = 'Total: 6,5 campos';
+          if (mob) {
+            seg1 = '2,0 verdes (14.574 m²)';
+            seg2 = '4,5 ocupados (31.625 m²)';
+          }
           var w1 = ctx.measureText(seg1).width;
           var w2 = ctx.measureText(seg2).width;
           var w3 = ctx.measureText(seg3).width;
@@ -432,21 +556,8 @@
             var py = gy0 + r * (cellH + pGapY);
             ctx.save();
             ctx.globalAlpha = pitchSceneAlpha * slotVis;
-            drawCleanPitch(px, py, cellW, cellH, k < 2, totalSlots[k]);
-
-            // Label inside each pitch (scaled cleanly to cellW so it never touches borders)
-            var pFont = Math.min(mob ? 10.5 : 12, Math.max(8.5, cellW * 0.115));
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.font = '800 ' + pFont.toFixed(1) + 'px "Roboto Condensed", sans-serif';
-            ctx.fillStyle = k < 2 ? '#FFFFFF' : '#3B3A36';
-            if (k < 2) {
-              ctx.fillText('ÁREA VERDE #' + (k + 1), px + cellW / 2, py + cellH / 2);
-            } else if (k < 6) {
-              ctx.fillText('OCUPADA #' + (k - 1), px + cellW / 2, py + cellH / 2);
-            } else {
-              ctx.fillText('+0,5', px + (cellW * 0.5) / 2, py + cellH / 2);
-            }
+            var idxTag = k < 6 ? String(k + 1) : '+0,5';
+            drawCleanPitch(px, py, cellW, cellH, k < 2, totalSlots[k], idxTag);
             ctx.restore();
           }
           ctx.restore();
@@ -454,8 +565,6 @@
 
         // Update top-right scale pill, progress bar & bottom editorial caption
         if (elBar) elBar.style.width = (p * 100).toFixed(1) + '%';
-        var activeStage = p < 0.32 ? 0 : (p < 0.70 ? 1 : 2);
-        stepBtns.forEach(function (b, bi) { b.classList.toggle('on', bi === activeStage); });
         if (p < 0.32) {
           elMet.textContent = '46.199 m²';
           elMetS.textContent = 'Área total · 153 árvores';
