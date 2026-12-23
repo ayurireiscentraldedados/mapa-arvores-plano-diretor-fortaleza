@@ -64,14 +64,16 @@
       '.opdm-hint{width:auto!important;font-size:12px;font-weight:700;color:#2D2C29;background:rgba(255,255,255,0.88);padding:5px 10px;border-radius:2px;letter-spacing:0.01em;transition:opacity .25s ease;}',
 
       '@media (max-width:767px){',
-      '  .opdm-top{padding:68px 14px 0;flex-direction:column;gap:10px;}',
-      '  .opdm-h{font-size:23px;}.opdm-sub{font-size:13px;}',
-      '  .opdm-metrics{width:100%!important;justify-content:space-between;padding:8px 12px;}',
-      '  .opdm-m{text-align:left;padding-left:10px;}',
-      '  .opdm-m b{font-size:22px;}',
-      '  .opdm-bottom{padding:0 14px 14px;flex-direction:column;align-items:stretch;gap:8px;}',
-      '  .opdm-caption{max-width:100%;padding:10px 12px 9px;}',
-      '  .opdm-cap-t{font-size:14.5px;}.opdm-cap-p{font-size:13px;}',
+      '  .opdm-top{padding:66px 16px 0;flex-direction:column;align-items:center;text-align:center;gap:8px;}',
+      '  .opdm-h{font-size:22px;line-height:1.06;max-width:340px;margin:0 auto;}',
+      '  .opdm-sub{font-size:13px;max-width:330px;margin:4px auto 0;line-height:1.32;}',
+      '  .opdm-metrics{width:auto!important;justify-content:center;gap:22px;padding:2px 0 0;}',
+      '  .opdm-m{text-align:center;padding-left:22px;border-left:1px solid rgba(20,20,19,0.2);}',
+      '  .opdm-m:first-child{padding-left:0;border-left:0;}',
+      '  .opdm-m b{font-size:24px;}',
+      '  .opdm-bottom{padding:0 14px 14px;flex-direction:column;align-items:stretch;gap:6px;}',
+      '  .opdm-caption{max-width:100%;padding:10px 13px 9px;}',
+      '  .opdm-cap-t{font-size:15px;}.opdm-cap-p{font-size:13px;}',
       '  .opdm-hint{display:none;}',
       '}'
     ].join('');
@@ -150,141 +152,168 @@
       var elBar = wrap.querySelector('#opdmBar');
       var elHint = wrap.querySelector('#opdmHint');
 
-      // Pre-render realistic terrain floor, concrete texture & 6 aerial botanical canopy sprites (60 fps!)
-      function makeNoisePattern(base, w, h, seed, isConcrete) {
+      // Pre-render 5 unmistakable 3/4-elevation realistic botanical tree sprites (96x116, base at 48,104)
+      function makeBotanicalTreeSprite(seed, variant) {
         var c = document.createElement('canvas');
-        c.width = w; c.height = h;
+        c.width = 96; c.height = 116;
         var g = c.getContext('2d');
         var r = mulberry32(seed);
-        g.fillStyle = base;
-        g.fillRect(0, 0, w, h);
+        var bx = 48, by = 104;
 
-        if (!isConcrete) {
-          // Dappled moss & Fortaleza grass/soil variation
-          for (var m = 0; m < 26; m++) {
-            g.fillStyle = r() > 0.5 ? 'rgba(84,126,76,0.12)' : 'rgba(155,148,112,0.10)';
-            g.beginPath();
-            g.arc(r() * w, r() * h, 10 + r() * 24, 0, 6.283);
-            g.fill();
-          }
-          for (var s = 0; s < 520; s++) {
-            g.fillStyle = r() > 0.45 ? 'rgba(42,84,48,0.18)' : 'rgba(218,228,198,0.22)';
-            g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2);
-          }
-        } else {
-          // Mineral concrete aggregate & faint architectural slab joints
-          for (var p = 0; p < 18; p++) {
-            g.fillStyle = r() > 0.5 ? 'rgba(110,106,98,0.08)' : 'rgba(242,240,235,0.12)';
-            g.beginPath();
-            g.arc(r() * w, r() * h, 8 + r() * 20, 0, 6.283);
-            g.fill();
-          }
-          for (var a = 0; a < 620; a++) {
-            g.fillStyle = r() > 0.5 ? 'rgba(88,84,78,0.16)' : 'rgba(255,255,255,0.18)';
-            g.fillRect(r() * w, r() * h, 1.2, 1.2);
-          }
-          g.strokeStyle = 'rgba(92,88,80,0.18)';
-          g.lineWidth = 1;
-          g.beginPath();
-          g.moveTo(0, 0); g.lineTo(w, 0);
-          g.moveTo(0, 0); g.lineTo(0, h);
-          g.moveTo(w / 2, 0); g.lineTo(w / 2, h);
-          g.moveTo(0, h / 2); g.lineTo(w, h / 2);
-          g.stroke();
-        }
-        return ctx.createPattern(c, 'repeat');
-      }
-
-      function makeCrownSprite(seed) {
-        var c = document.createElement('canvas');
-        c.width = 64; c.height = 64;
-        var g = c.getContext('2d');
-        var r = mulberry32(seed);
-        var cx = 32, cy = 32;
-
-        // Soft directional ground shadow (bottom-right, matching sunlight from upper-left)
-        g.fillStyle = 'rgba(16,36,20,0.28)';
+        // Soft directional ground shadow
+        g.fillStyle = 'rgba(16,40,22,0.22)';
         g.beginPath();
-        g.ellipse(cx + 4.5, cy + 5.5, 20, 17, 0.25, 0, 6.283);
+        g.ellipse(bx + 4, by + 2, variant === 0 ? 25 : 21, 5.5, 0, 0, 6.283);
         g.fill();
 
-        // Deep irregular understory silhouette (16 overlapping scalloped puffs)
-        var baseAng = r() * 6.283;
-        g.fillStyle = '#0F3D22';
-        for (var k = 0; k < 14; k++) {
-          var ang = baseAng + (k / 14) * 6.283 + (r() - 0.5) * 0.28;
-          var dist = 7 + r() * 7;
-          var pr = 7 + r() * 4.5;
-          g.beginPath();
-          g.arc(cx + Math.cos(ang) * dist + 0.8, cy + Math.sin(ang) * dist + 1.2, pr, 0, 6.283);
-          g.fill();
+        // Tapered, slightly curved realistic trunk + flared root base
+        var lean = (r() - 0.5) * 5;
+        var topY = variant === 1 ? 56 : (variant === 2 ? 60 : 62);
+        var bw = variant === 0 ? 5.6 : 4.8;
+        var bark = g.createLinearGradient(bx - bw - 2, 0, bx + bw + 2, 0);
+        bark.addColorStop(0, '#7A583B');
+        bark.addColorStop(0.55, '#5A3E27');
+        bark.addColorStop(1, '#3B2616');
+        g.fillStyle = bark;
+        g.beginPath();
+        g.moveTo(bx - bw * 1.35, by + 1);
+        g.quadraticCurveTo(bx - bw * 0.72, by - 10, bx - bw * 0.58 + lean * 0.4, (by + topY) * 0.55);
+        g.quadraticCurveTo(bx - bw * 0.42 + lean, topY + 6, bx - bw * 0.34 + lean, topY);
+        g.lineTo(bx + bw * 0.34 + lean, topY);
+        g.quadraticCurveTo(bx + bw * 0.46 + lean, topY + 6, bx + bw * 0.62 + lean * 0.4, (by + topY) * 0.55);
+        g.quadraticCurveTo(bx + bw * 0.80, by - 10, bx + bw * 1.35, by + 1);
+        g.closePath();
+        g.fill();
+
+        // Visible Y-shaped main limbs rising into the canopy
+        var tx = bx + lean;
+        g.strokeStyle = '#4B321F';
+        g.lineCap = 'round';
+        g.lineWidth = 3.2;
+        g.beginPath();
+        g.moveTo(tx, topY + 6); g.lineTo(tx - 15, topY - 12);
+        g.moveTo(tx, topY + 5); g.lineTo(tx + 15, topY - 11);
+        g.moveTo(tx, topY + 2); g.lineTo(tx + lean * 0.3, topY - 22);
+        g.stroke();
+
+        // 3 distinct Brazilian urban tree silhouettes
+        var clusters;
+        if (variant === 0) {
+          // Wide lush shade crown (castanhola / mangueira style)
+          clusters = [
+            [tx - 21, topY - 8, 15], [tx + 20, topY - 9, 14.5],
+            [tx - 13, topY - 22, 16], [tx + 13, topY - 21, 15.5],
+            [tx, topY - 29, 17], [tx - 1, topY - 11, 16]
+          ];
+        } else if (variant === 1) {
+          // Tall organic rounded crown (ipê / cajueiro style)
+          clusters = [
+            [tx - 15, topY - 8, 13.5], [tx + 15, topY - 9, 13.5],
+            [tx - 11, topY - 25, 14.5], [tx + 11, topY - 24, 14],
+            [tx, topY - 37, 15.5], [tx, topY - 17, 15]
+          ];
+        } else {
+          // Layered double-tier native crown
+          clusters = [
+            [tx - 20, topY - 5, 13], [tx + 20, topY - 5, 13],
+            [tx, topY - 8, 14.5], [tx - 12, topY - 24, 13.5],
+            [tx + 12, topY - 23, 13.5], [tx, topY - 34, 14]
+          ];
         }
-        // Rich dark mid-canopy
-        var darkTones = ['#14532D', '#166033', '#195E36'];
-        for (var d = 0; d < 12; d++) {
-          var ang2 = r() * 6.283;
-          var dist2 = r() * 11;
-          g.fillStyle = darkTones[d % darkTones.length];
+
+        // Layer 1: Deep shaded underside
+        g.fillStyle = '#0E3B20';
+        clusters.forEach(function (cl) {
           g.beginPath();
-          g.arc(cx + Math.cos(ang2) * dist2, cy + Math.sin(ang2) * dist2, 6 + r() * 5, 0, 6.283);
+          g.arc(cl[0] + 1.5, cl[1] + 3.2, cl[2], 0, 6.283);
           g.fill();
-        }
-        // Mid-bright foliage clusters
-        var midTones = ['#1E6B38', '#2B7A43', '#388A4B'];
-        for (var m = 0; m < 10; m++) {
-          var ang3 = r() * 6.283;
-          var dist3 = r() * 9.5;
-          g.fillStyle = midTones[m % midTones.length];
+        });
+        // Layer 2: Rich dark forest body
+        g.fillStyle = '#14532D';
+        clusters.forEach(function (cl) {
           g.beginPath();
-          g.arc(cx + Math.cos(ang3) * dist3 - 1.5, cy + Math.sin(ang3) * dist3 - 1.8, 5 + r() * 4.5, 0, 6.283);
+          g.arc(cl[0], cl[1], cl[2] * 0.94, 0, 6.283);
           g.fill();
-        }
-        // Upper-left sunlit Fortaleza leaf highlights + bright flecks
-        for (var h = 0; h < 7; h++) {
-          g.fillStyle = h < 4 ? 'rgba(101,168,90,0.88)' : 'rgba(134,196,112,0.75)';
+        });
+        // Layer 3: Mid foliage tufts
+        g.fillStyle = '#1E753F';
+        clusters.forEach(function (cl) {
+          for (var p = 0; p < 2; p++) {
+            g.beginPath();
+            g.arc(cl[0] - 1.5 + (r() - 0.5) * 9, cl[1] - 2.2 + (r() - 0.5) * 8, cl[2] * (0.58 + r() * 0.16), 0, 6.283);
+            g.fill();
+          }
+        });
+        // Layer 4: Sunlit upper-left highlights
+        clusters.forEach(function (cl, idx) {
+          if (idx === 1 && variant !== 0) return;
+          g.fillStyle = '#4EA858';
           g.beginPath();
-          g.arc(cx - 2 - r() * 9, cy - 2.5 - r() * 9, 2.8 + r() * 3.8, 0, 6.283);
+          g.arc(cl[0] - cl[2] * 0.28, cl[1] - cl[2] * 0.30, cl[2] * 0.44, 0, 6.283);
           g.fill();
-        }
-        for (var f = 0; f < 16; f++) {
-          g.fillStyle = 'rgba(187,232,162,0.48)';
-          g.beginPath();
-          g.arc(cx - 10 + r() * 18, cy - 11 + r() * 18, 0.9 + r() * 1.1, 0, 6.283);
-          g.fill();
-        }
+          if (idx >= 2) {
+            g.fillStyle = 'rgba(123,196,110,0.75)';
+            g.beginPath();
+            g.arc(cl[0] - cl[2] * 0.36, cl[1] - cl[2] * 0.40, cl[2] * 0.26, 0, 6.283);
+            g.fill();
+          }
+        });
         return c;
       }
 
-      var grassPat = makeNoisePattern('#C5D6BE', 160, 160, 44101, false);
-      var concPat = makeNoisePattern('#CBC7BD', 160, 160, 88203, true);
-      var crownSprites = [
-        makeCrownSprite(101), makeCrownSprite(207), makeCrownSprite(313),
-        makeCrownSprite(419), makeCrownSprite(523), makeCrownSprite(631)
+      var treeSprites = [
+        makeBotanicalTreeSprite(101, 0),
+        makeBotanicalTreeSprite(211, 1),
+        makeBotanicalTreeSprite(307, 2),
+        makeBotanicalTreeSprite(409, 0),
+        makeBotanicalTreeSprite(521, 1)
       ];
 
-      // Build 153 trees with organic aerial distribution (no mechanical grid rows!)
+      // Build EXACTLY 153 trees using stratified 9×17 rows with organic jitter (even edge-to-edge balance!)
       var rand = mulberry32(202612);
+      var ROWS = 9, COLS = 17;
       var trees = [];
-      for (var i = 0; i < 153; i++) {
-        var isCaj = i < 106;
-        var baseX = 0.03 + rand() * 0.94;
-        var depth = rand();
-        var baseY = 0.54 + depth * 0.25;
-        var scale = 0.72 + depth * 0.44 + (rand() - 0.5) * 0.14;
-        var fallOrder = baseX * 0.86 + (1 - depth) * 0.14;
-        var rot = rand() * 6.283;
-        trees.push({
-          x: baseX, y: baseY, s: scale, isCaj: isCaj,
-          order: fallOrder, rot: rot, spr: i % crownSprites.length,
-          chipA: rand() * 6.283
-        });
+      for (var row = 0; row < ROWS; row++) {
+        for (var col = 0; col < COLS; col++) {
+          var xf = (col + 0.5) / COLS + (rand() - 0.5) * (0.72 / COLS);
+          xf = Math.max(0.03, Math.min(0.97, xf));
+          var yf = (row + 0.5) / ROWS + (rand() - 0.5) * (0.68 / ROWS);
+          yf = Math.max(0.02, Math.min(0.98, yf));
+          var depthSc = 0.76 + yf * 0.38 + (rand() - 0.5) * 0.08;
+          var fallOrder = xf * 0.88 + (1 - yf) * 0.12;
+          trees.push({
+            x: xf,
+            y: yf,
+            s: depthSc,
+            order: fallOrder,
+            dir: rand() > 0.5 ? 1 : -1,
+            spr: Math.floor(rand() * treeSprites.length),
+            isCaj: false,
+            sortKey: 0
+          });
+        }
+      }
+      // Mark exactly 106 trees as Cajazeiras (distributed naturally across the full grove, 47 left as bare stumps)
+      var idxs = trees.map(function (_, idx) { return idx; });
+      idxs.sort(function (a, b) {
+        var ka = Math.sin(a * 12.9898 + 78.233) * 43758.5453;
+        var kb = Math.sin(b * 12.9898 + 78.233) * 43758.5453;
+        return (ka - Math.floor(ka)) - (kb - Math.floor(kb));
+      });
+      for (var ci = 0; ci < 106; ci++) trees[idxs[ci]].isCaj = true;
+      // Sort back-to-front by Y so foreground canopies overlap background trunks naturally
+      trees.sort(function (a, b) { return a.y - b.y; });
+
+      // Deterministic non-repeating grass tufts across the meadow
+      var grassTufts = [];
+      for (var gt = 0; gt < 120; gt++) {
+        grassTufts.push({ xf: rand(), yf: rand(), h: 4 + rand() * 5.5, lean: (rand() - 0.5) * 5 });
       }
       // Subtle dust motes along the active clearing frontier
       var dustMotes = [];
-      for (var dm = 0; dm < 24; dm++) {
-        dustMotes.push({ yf: rand(), dx: (rand() - 0.5) * 24, r: 2 + rand() * 4.5, ph: rand() * 6.283 });
+      for (var dm = 0; dm < 22; dm++) {
+        dustMotes.push({ yf: rand(), dx: (rand() - 0.5) * 20, r: 2 + rand() * 4.2, ph: rand() * 6.283 });
       }
-      trees.sort(function (a, b) { return a.y - b.y; });
 
       var W = 1200, H = 680, dpr = 1, curP = 0;
 
@@ -300,75 +329,83 @@
       function lerp(a, b, t) { return a + (b - a) * t; }
       function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
 
-      function drawAerialStump(tx, ty, sc, chipA) {
-        var sr = 4.2 * sc;
-        // Faint shadow on raw concrete
-        ctx.fillStyle = 'rgba(42,38,34,0.22)';
+      function drawStump34(tx, ty, sc) {
+        var bw = 4.6 * sc;
+        var sh = 6.2 * sc;
+        // Soft ground shadow
+        ctx.fillStyle = 'rgba(38,34,30,0.22)';
         ctx.beginPath();
-        ctx.ellipse(tx + 1.4, ty + 1.6, sr * 1.15, sr * 0.92, 0, 0, 6.283);
+        ctx.ellipse(tx + 1.5 * sc, ty + 1.2 * sc, bw * 1.45, 2.2 * sc, 0, 0, 6.283);
         ctx.fill();
-        // Dark bark outer ring
-        ctx.fillStyle = '#4E3622';
+        // Dark tapered bark base
+        ctx.fillStyle = '#4B321F';
         ctx.beginPath();
-        ctx.arc(tx, ty, sr * 1.05, 0, 6.283);
+        ctx.moveTo(tx - bw * 1.25, ty + 1);
+        ctx.lineTo(tx - bw * 0.92, ty - sh);
+        ctx.lineTo(tx + bw * 0.92, ty - sh);
+        ctx.lineTo(tx + bw * 1.25, ty + 1);
+        ctx.closePath();
         ctx.fill();
-        // Pale sapwood face
+        // Pale oval cut wood face with subtle ring
         ctx.fillStyle = '#D9BC94';
         ctx.beginPath();
-        ctx.arc(tx, ty, sr * 0.80, 0, 6.283);
+        ctx.ellipse(tx, ty - sh, bw * 0.92, 2.4 * sc, 0, 0, 6.283);
         ctx.fill();
-        // Heartwood ring
-        ctx.fillStyle = '#A87B4F';
-        ctx.beginPath();
-        ctx.arc(tx, ty, sr * 0.44, 0, 6.283);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(78,54,34,0.45)';
-        ctx.lineWidth = 0.7;
-        ctx.beginPath();
-        ctx.arc(tx, ty, sr * 0.62, 0, 6.283);
+        ctx.strokeStyle = '#9E7349';
+        ctx.lineWidth = Math.max(0.7, 0.9 * sc);
         ctx.stroke();
-        // 2 tiny woodchips near cut stump
-        ctx.fillStyle = '#CFB086';
-        ctx.fillRect(tx + Math.cos(chipA) * (sr + 3), ty + Math.sin(chipA) * (sr + 3), 2.6 * sc, 1.3 * sc);
-        ctx.fillRect(tx + Math.cos(chipA + 2.1) * (sr + 4.5), ty + Math.sin(chipA + 2.1) * (sr + 4.5), 1.9 * sc, 1.2 * sc);
       }
 
-      function drawTree(tx, ty, sc, fallT, relightT, sprIdx, rot, chipA) {
+      function drawTree(tx, ty, sc, fallT, relightT, sprIdx, dir) {
         var activeFall = fallT * (1 - relightT);
 
-        // Realistic aerial stump appears once frontier hits
-        if (fallT > 0.12) {
-          drawAerialStump(tx, ty, sc, chipA);
+        // Unmistakable 3/4 cut stump left behind when a tree falls
+        if (fallT > 0.10) {
+          drawStump34(tx, ty, sc);
         }
 
-        // Brief ochre dust puff during the cut transition
-        if (activeFall > 0.12 && activeFall < 0.85) {
-          var puffA = Math.sin(((activeFall - 0.12) / 0.73) * Math.PI) * 0.34;
+        // Brief ochre dust puff during the felling transition
+        if (activeFall > 0.16 && activeFall < 0.84) {
+          var puffA = Math.sin(((activeFall - 0.16) / 0.68) * Math.PI) * 0.28;
           ctx.fillStyle = 'rgba(182,150,114,' + puffA.toFixed(3) + ')';
           ctx.beginPath();
-          ctx.arc(tx, ty, (14 + activeFall * 14) * sc, 0, 6.283);
+          ctx.arc(tx, ty - 6 * sc, (10 + activeFall * 12) * sc, 0, 6.283);
           ctx.fill();
         }
 
         var alpha = 1 - Math.min(1, activeFall * 1.18);
         if (alpha <= 0.03) return;
 
-        var sprSize = (46 * sc) * (relightT > 0 ? lerp(0.55, 1.0, relightT) : lerp(1.0, 0.58, activeFall));
+        var drawW = 46 * sc;
+        var drawH = 56 * sc;
+        var anchorX = drawW * 0.5;
+        var anchorY = drawH * (104 / 116);
+
         ctx.save();
         ctx.translate(tx, ty);
         ctx.globalAlpha = alpha;
 
-        // Warm sunlit gold halo ring when relit by Cajazeiras veto
-        if (relightT > 0.2) {
-          ctx.strokeStyle = 'rgba(217,119,6,' + (relightT * 0.72).toFixed(2) + ')';
-          ctx.lineWidth = 2.0;
+        // Warm golden halo behind Cajazeiras trees relit by veto
+        if (relightT > 0.15) {
+          var hg = ctx.createRadialGradient(0, -drawH * 0.48, 2, 0, -drawH * 0.48, drawW * 0.62);
+          hg.addColorStop(0, 'rgba(217,119,6,' + (relightT * 0.30).toFixed(2) + ')');
+          hg.addColorStop(1, 'rgba(217,119,6,0)');
+          ctx.fillStyle = hg;
           ctx.beginPath();
-          ctx.arc(0, 0, sprSize * 0.44, 0, 6.283);
+          ctx.arc(0, -drawH * 0.48, drawW * 0.62, 0, 6.283);
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(217,119,6,' + (relightT * 0.55).toFixed(2) + ')';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(0, -drawH * 0.50, drawW * 0.44, 0, 6.283);
           ctx.stroke();
         }
 
-        ctx.rotate(rot + activeFall * 0.35);
-        ctx.drawImage(crownSprites[sprIdx], -sprSize / 2, -sprSize / 2, sprSize, sprSize);
+        ctx.rotate(activeFall * dir * 1.42);
+        var popSc = relightT > 0 ? lerp(0.58, 1.0, relightT) : 1.0;
+        ctx.scale(popSc, popSc);
+        ctx.drawImage(treeSprites[sprIdx], -anchorX, -anchorY, drawW, drawH);
         ctx.restore();
       }
 
@@ -378,62 +415,91 @@
 
         if (elHint) elHint.style.opacity = String(Math.max(0, 1 - p * 14).toFixed(2));
 
-        // Phase 1 (0 -> 0.74): Concrete clearing sweeps across 153 aerial crowns
+        // Phase 1 (0 -> 0.74): Concrete clearing sweeps across 153 botanical trees
         var cutP = clamp01((p - 0.06) / 0.66);
-        // Phase 2 (0.78 -> 0.96): Mayor's veto restores the 106 Cajazeiras trees!
-        var vetoP = clamp01((p - 0.78) / 0.16);
+        // Phase 2 (0.78 -> 0.92): Mayor's veto restores the 106 Cajazeiras trees (exact 9.608 m² at p>=0.92!)
+        var vetoP = clamp01((p - 0.78) / 0.14);
 
-        // Soft upper atmosphere blending smoothly with article #FFFFFF top fade
+        // Smooth upper sky atmosphere (morning mist -> warm dry heat)
         var heat = cutP * (1 - vetoP * 0.45);
-        var bgR = Math.round(lerp(236, 239, heat));
-        var bgG = Math.round(lerp(243, 232, heat));
-        var bgB = Math.round(lerp(236, 222, heat));
-        ctx.fillStyle = 'rgb(' + bgR + ',' + bgG + ',' + bgB + ')';
+        var skyTop = 'rgb(' + Math.round(lerp(234, 249, heat)) + ',' + Math.round(lerp(242, 239, heat)) + ',' + Math.round(lerp(235, 224, heat)) + ')';
+        var skyBot = 'rgb(' + Math.round(lerp(246, 241, heat)) + ',' + Math.round(lerp(249, 222, heat)) + ',' + Math.round(lerp(246, 194, heat)) + ')';
+        var skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.55);
+        skyGrad.addColorStop(0, skyTop);
+        skyGrad.addColorStop(1, skyBot);
+        ctx.fillStyle = skyGrad;
         ctx.fillRect(0, 0, W, H);
-        sticky.style.backgroundColor = 'rgb(' + bgR + ',' + bgG + ',' + bgB + ')';
+        sticky.style.backgroundColor = skyTop;
 
-        // Ground plane with realistic moss/grass texture
+        // Live DOM bounds for exact spacing between header metrics and bottom caption
         var stR = canvas.getBoundingClientRect();
         var topEl = wrap.querySelector('.opdm-top');
         var botEl = wrap.querySelector('.opdm-bottom');
         var mob = W < 768;
-        var safeTop = (topEl ? (topEl.getBoundingClientRect().bottom - stR.top) : 180) + 14;
-        var safeBot = (botEl ? (botEl.getBoundingClientRect().top - stR.top) : (H - 120)) - 12;
-        var groundY = mob ? (safeTop + Math.min(28, Math.max(10, (safeBot - safeTop) * 0.06))) : Math.min(H * 0.36, safeTop + 20);
-        ctx.fillStyle = grassPat || '#C5D6BE';
+        var safeTop = (topEl ? (topEl.getBoundingClientRect().bottom - stR.top) : 180) + 12;
+        var safeBot = (botEl ? (botEl.getBoundingClientRect().top - stR.top) : (H - 120)) - 10;
+        var groundY = mob ? (safeTop + Math.min(26, Math.max(12, (safeBot - safeTop) * 0.06))) : Math.min(H * 0.38, safeTop + 26);
+
+        // Clean natural meadow gradient (ZERO repeating polka-dots!)
+        var meadowGrad = ctx.createLinearGradient(0, groundY, 0, H);
+        meadowGrad.addColorStop(0, '#CFE1CC');
+        meadowGrad.addColorStop(1, '#B6CEB4');
+        ctx.fillStyle = meadowGrad;
         ctx.fillRect(0, groundY, W, H - groundY);
 
-        // Subtle horizon edge fade into upper background
-        var hg = ctx.createLinearGradient(0, groundY, 0, groundY + 38);
-        hg.addColorStop(0, 'rgb(' + bgR + ',' + bgG + ',' + bgB + ')');
-        hg.addColorStop(1, 'rgba(' + bgR + ',' + bgG + ',' + bgB + ',0)');
-        ctx.fillStyle = hg;
-        ctx.fillRect(0, groundY, W, 38);
+        // Non-repeating deterministic fine grass tufts across the meadow
+        ctx.strokeStyle = 'rgba(56, 108, 62, 0.34)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        for (var gti = 0; gti < grassTufts.length; gti++) {
+          var gf = grassTufts[gti];
+          var gx = gf.xf * W;
+          var gy = groundY + gf.yf * (H - groundY);
+          if (gx < W * cutP) continue;
+          ctx.moveTo(gx, gy); ctx.lineTo(gx + gf.lean, gy - gf.h);
+          ctx.moveTo(gx, gy); ctx.lineTo(gx - gf.lean * 0.7, gy - gf.h * 0.75);
+        }
+        ctx.stroke();
 
-        // Advancing mineral concrete slab with scraped-earth frontier dust!
+        // Soft horizon blend line
+        ctx.strokeStyle = 'rgba(72, 104, 74, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(W, groundY); ctx.stroke();
+
+        // Advancing clean mineral concrete slab with scraped-earth frontier dust
         var concW = W * cutP;
         if (concW > 2) {
-          ctx.fillStyle = concPat || '#CBC7BD';
+          var concGrad = ctx.createLinearGradient(0, groundY, 0, H);
+          concGrad.addColorStop(0, '#D8D4CB');
+          concGrad.addColorStop(1, '#C7C2B7');
+          ctx.fillStyle = concGrad;
           ctx.fillRect(0, groundY, concW, H - groundY);
 
-          // Top edge fade on concrete too so no hard seam
-          ctx.fillStyle = hg;
-          ctx.fillRect(0, groundY, concW, 38);
+          // Subtle architectural concrete slab joints
+          ctx.strokeStyle = 'rgba(92, 88, 80, 0.16)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (var sx = 80; sx < concW; sx += 80) {
+            ctx.moveTo(sx, groundY); ctx.lineTo(sx, H);
+          }
+          for (var sy = groundY + 64; sy < H; sy += 64) {
+            ctx.moveTo(0, sy); ctx.lineTo(concW, sy);
+          }
+          ctx.stroke();
 
-          // Realistic scraped-earth / ochre dust band along the clearing edge
+          // Soft ochre dust clearing band along frontier
           if (cutP < 0.99) {
             var band = ctx.createLinearGradient(concW - 18, 0, concW + 14, 0);
             band.addColorStop(0, 'rgba(168,125,86,0)');
-            band.addColorStop(0.55, 'rgba(168,125,86,0.44)');
+            band.addColorStop(0.55, 'rgba(168,125,86,0.42)');
             band.addColorStop(1, 'rgba(168,125,86,0)');
             ctx.fillStyle = band;
             ctx.fillRect(concW - 18, groundY, 32, H - groundY);
 
-            // Subtle drifting dust motes along active frontier
             for (var d = 0; d < dustMotes.length; d++) {
               var m = dustMotes[d];
               var my = groundY + m.yf * (H - groundY);
-              var mx = concW + m.dx + Math.sin(cutP * 14 + m.ph) * 6;
+              var mx = concW + m.dx + Math.sin(cutP * 14 + m.ph) * 5;
               ctx.fillStyle = 'rgba(196,170,136,0.28)';
               ctx.beginPath();
               ctx.arc(mx, my, m.r, 0, 6.283);
@@ -442,34 +508,38 @@
           }
         }
 
-        // Draw all 153 realistic aerial trees
-        var padX = mob ? 22 : Math.max(48, (W - 1080) / 2);
+        // Draw all 153 unmistakable 3/4-elevation botanical trees, balanced edge-to-edge!
+        var padX = mob ? 16 : Math.max(40, (W - 1080) / 2);
         var spanX = W - padX * 2;
-        var minY = groundY + 34;
-        var maxY = Math.max(minY + 60, safeBot - 16);
+        var minY = groundY + (mob ? 34 : 38);
+        var maxY = Math.max(minY + 60, safeBot - (mob ? 12 : 16));
+        var scaleMult = mob ? 0.86 : 1.05;
         var standingCount = 0;
         for (var i = 0; i < trees.length; i++) {
           var tr = trees[i];
           var tx = padX + tr.x * spanX;
-          var ty = minY + ((tr.y - 0.54) / 0.25) * (maxY - minY);
+          var ty = minY + tr.y * (maxY - minY);
           var localFall = clamp01((cutP * 1.18 - tr.order) / 0.16);
           var relight = tr.isCaj ? vetoP : 0;
           if (localFall < 0.5 || relight > 0.5) standingCount++;
-          drawTree(tx, ty, tr.s * (mob ? 0.88 : 1.08), localFall, relight, tr.spr, tr.rot, tr.chipA);
+          drawTree(tx, ty, tr.s * scaleMult, localFall, relight, tr.spr, tr.dir);
         }
 
-        // Update live counters & editorial caption (exact 9.608 m² for Cajazeiras veto!)
+        // Update live counters & editorial caption (locks cleanly onto 106 trees & 9.608 m² at p>=0.92!)
         if (elBar) elBar.style.width = (p * 100).toFixed(1) + '%';
-        var greenArea = vetoP > 0.05
-          ? Math.round(lerp(Math.round((standingCount / 153) * 14574), 9608, vetoP))
-          : Math.round((standingCount / 153) * 14574);
+        var displayTrees = vetoP >= 0.99 ? 106 : standingCount;
+        var greenArea = vetoP >= 0.99
+          ? 9608
+          : (vetoP > 0.02
+            ? Math.round(lerp(Math.round((standingCount / 153) * 14574), 9608, vetoP))
+            : Math.round((standingCount / 153) * 14574));
         if (elTrees) {
-          elTrees.textContent = standingCount;
-          elTrees.className = standingCount < 110 ? 'warn' : '';
+          elTrees.textContent = displayTrees;
+          elTrees.className = displayTrees < 110 ? 'warn' : '';
         }
         if (elArea) {
           elArea.textContent = greenArea.toLocaleString('pt-BR') + ' m²';
-          elArea.className = standingCount < 110 ? 'warn' : '';
+          elArea.className = displayTrees < 110 ? 'warn' : '';
         }
 
         if (elCap) {
