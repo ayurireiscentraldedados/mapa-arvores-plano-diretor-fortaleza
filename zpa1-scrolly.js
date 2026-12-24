@@ -139,11 +139,11 @@
       target: 6, unit: 'árvores identificadas'
     },
     {
-      key: 'itaperi', cls: 'alt', num: '4 de 4',
+      key: 'itaperi', cls: 'alt', num: '4 de 4', singlePhase: true,
       hud: 'Itaperi/Passaré (Av. Silas Munguba)',
       h: 'Itaperi/Passaré: concreto sobre antiga mata ciliar',
       p1: 'Perto da avenida Silas Munguba, o terreno de <strong>2.010 m²</strong> já está concretado hoje, restando apenas <strong>6 árvores</strong> na borda.',
-      p2: 'No passado, o trecho integrava a mata às margens do <strong>rio Passaré</strong>, que faz parte da bacia do Cocó. Agora passa a ser zona comercial (<strong>ZCE 2</strong>).',
+      p2: 'Perto da avenida Silas Munguba, o terreno de <strong>2.010 m²</strong> já está concretado hoje, restando apenas <strong>6 árvores</strong> na borda.',
       zone: 'De ZPA 1 para ZCE 2', stat: '2.010 m² · 6 árvores',
       target: 6, unit: 'árvores identificadas'
     }
@@ -223,7 +223,7 @@
         hatches.forEach(function (el) { el.setAttribute('fill-opacity', hp.toFixed(3)); });
 
         if (phaseEl && pEl) {
-          if (p < 0.66) {
+          if (meta.singlePhase || p < 0.66) {
             phaseEl.textContent = 'O que existe hoje no terreno';
             pEl.innerHTML = meta.p1;
           } else {
