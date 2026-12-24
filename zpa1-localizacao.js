@@ -99,8 +99,8 @@
 
       /* SUBTLE BORDERLESS LEGEND + CREDIT LINE */
       '.opl-foot{width:100%!important;margin-top:9px;font-size:11.5px;font-weight:700;color:#6B6860;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 14px;}',
-      '.opl-leg-grp{width:auto!important;display:inline-flex;flex-wrap:wrap;gap:6px 12px;align-items:center;}',
-      '.opl-leg-i{width:auto!important;display:inline-flex;align-items:center;gap:5px;color:#45433E;}',
+      '.opl-leg-grp{width:auto!important;display:flex!important;flex-wrap:wrap;gap:6px 12px;align-items:center;}',
+      '.opl-leg-i{width:auto!important;display:inline-flex!important;align-items:center;gap:5px;color:#45433E;visibility:visible!important;opacity:1!important;}',
       '.opl-leg-dot{width:8px!important;height:8px!important;border-radius:50%;display:inline-block;}',
       '.opl-leg-line{width:14px!important;height:0;border-top:2px dashed #5C5B56;display:inline-block;}',
       '.opl-foot strong{color:#141413;}',
@@ -225,12 +225,12 @@
         + '  <div class="opl-pop" id="oplPop" role="dialog" aria-label="Detalhes do terreno"></div>'
         + '</div>'
         + '<div class="opl-foot">'
-        + '  <span class="opl-leg-grp">'
-        + '    <span class="opl-leg-i"><span class="opl-leg-dot" style="background:#15803D;"></span>Maior cobertura arbórea</span>'
-        + '    <span class="opl-leg-i"><span class="opl-leg-dot" style="background:#C84020;"></span>Trechos já ocupados</span>'
-        + '    <span class="opl-leg-i"><span class="opl-leg-line"></span>Limites municipais (IBGE)</span>'
-        + '  </span>'
-        + '  <span>Fonte: PLC nº 0035/2026 e IBGE · <strong>Mapa: Ayuri Reis</strong></span>'
+        + '  <div class="opl-leg-grp">'
+        + '    <div class="opl-leg-i"><i class="opl-leg-dot" style="background:#15803D;"></i>Maior cobertura arbórea</div>'
+        + '    <div class="opl-leg-i"><i class="opl-leg-dot" style="background:#C84020;"></i>Trechos já ocupados</div>'
+        + '    <div class="opl-leg-i"><i class="opl-leg-line"></i>Limites municipais (IBGE)</div>'
+        + '  </div>'
+        + '  <div class="opl-credit">Fonte: PLC nº 0035/2026 e IBGE · <strong>Mapa: Ayuri Reis</strong></div>'
         + '</div>';
 
       var stage = wrap.querySelector('#oplStage');
