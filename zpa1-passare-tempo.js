@@ -2,7 +2,7 @@
   if (window.__OPOVO_ZPA1_PASSARE_TEMPO) return;
   window.__OPOVO_ZPA1_PASSARE_TEMPO = true;
 
-  var DATA = {"w":1280,"h":630,"polyD":"M780.2,418.3L721.9,497.0L629.0,425.6L664.8,435.7L686.6,432.7L714.9,433.4L749.9,420.1L773.4,419.6Z","polyCx":715.1,"polyCy":435.3,"frames":[{"year":2003,"date":"28 de julho de 2003","shortDate":"jul. 2003","img":"img/passare_2003.jpg","tone":"green","title":"Mata contínua à margem do rio Passaré","body":"O recorte de 2.010 m² hoje retirado da ZPA 1 aparecia inteiramente coberto por vegetação ribeirinha, sem edificações no interior do perímetro."},{"year":2009,"date":"5 de outubro de 2009","shortDate":"out. 2009","img":"img/passare_2009.jpg","tone":"green","title":"Abertura de acesso e solo exposto junto à mata","body":"Seis anos depois, o entorno da faixa verde registra desbaste de vegetação e abertura de uma via de acesso encostada na borda do terreno."},{"year":2011,"date":"19 de julho de 2011","shortDate":"jul. 2011","img":"img/passare_2011.jpg","tone":"amber","title":"Primeira estrutura avança junto à avenida","body":"Uma nova edificação surge próxima à Av. Dr. Silas Munguba, aproximando a ocupação construída da faixa de proteção do rio Passaré."},{"year":2012,"date":"5 de dezembro de 2012","shortDate":"dez. 2012","img":"img/passare_2012.jpg","tone":"red","title":"Grande cobertura alcança o recorte de ZPA 1","body":"Em dezembro de 2012, uma estrutura de grande porte passa a ocupar a área antes arborizada e estende seu pátio sobre o trecho ribeirinho."},{"year":2013,"date":"27 de agosto de 2013","shortDate":"ago. 2013","img":"img/passare_2013.jpg","tone":"red","title":"Piso impermeabilizado se consolida à beira do rio","body":"No ano seguinte, o muro e o pátio ao redor aparecem concluídos, substituindo o trecho de vegetação a poucos metros do curso d'água."},{"year":2025,"date":"4 de outubro de 2025","shortDate":"out. 2025","img":"img/passare_2025.jpg","tone":"red","title":"Área construída amplia e terreno vizinho é terraplanado","body":"Doze anos depois, a cobertura aparece ampliada enquanto o lote ao lado, na margem norte do rio Passaré, passa por movimentação de terra."},{"year":2026,"date":"2 de agosto de 2026","shortDate":"ago. 2026","img":"img/passare_2026.jpg","tone":"red","title":"Reclassificação retira proteção da área já concretada","body":"Em dezembro de 2026, o PLC nº 0035/2026 alterou este recorte de 2.010 m² — hoje ocupado por concreto e com apenas 6 árvores nas bordas — de ZPA 1 para ZCE 2."}]};
+  var DATA = {"w":1280,"h":630,"fullZpaD":"M385.5,338.5L412.4,344.8L447.7,341.9L492.6,360.7L526.7,383.6L556.5,423.0L575.2,422.7L598.4,429.0L621.9,423.6L664.8,435.6L715.0,433.5L750.0,420.1L797.1,414.5L850.6,423.4L921.9,423.9L993.3,433.7L1050.1,484.9L1059.6,487.0L1104.7,604.1L1071.8,627.4L1027.6,629.9L980.0,616.2L965.4,596.1L939.7,597.6L916.9,607.1L913.4,629.0L919.1,670.6L907.2,702.6L914.3,765.2L904.5,813.0L904.6,861.1L873.4,861.3L876.7,943.4L872.4,948.2L855.0,946.8L845.7,940.8L845.3,912.2L813.7,910.3L808.8,853.7L809.1,799.4L817.4,624.0L800.2,593.9L797.1,562.5L783.3,557.3L749.9,578.8L730.0,584.4L706.5,581.0L679.3,562.6L617.5,601.1L572.5,612.9L539.3,603.7L499.0,604.3L463.1,595.1L436.0,566.4L426.8,561.8L383.0,559.0L349.1,562.3L331.7,558.4L308.1,541.3L271.0,530.7L257.1,519.9L250.4,508.1L211.0,513.2L137.2,508.6L93.6,485.0L73.8,465.5L43.4,417.8L28.5,414.4L4.0,424.7L-11.0,435.7L-80.9,457.0L-108.4,471.8L-208.1,494.9L-222.1,521.8L-222.3,549.1L-197.1,554.8L-227.5,585.3L-249.9,626.7L-303.3,686.3L-327.6,707.0L-347.2,700.9L-405.1,658.0L-423.5,653.2L-415.4,624.3L-371.1,599.5L-336.7,555.2L-324.6,521.8L-309.2,448.1L-276.2,375.0L-265.7,330.2L-328.9,299.7L-324.1,259.6L-290.7,107.6L-113.7,169.5L153.8,357.6L184.0,374.3L281.3,363.3L339.0,364.0L351.3,349.8L366.3,341.8L385.5,338.5Z","polyD":"M780.2,418.3L721.9,497.0L629.0,425.6L664.8,435.7L686.6,432.7L714.9,433.4L749.9,420.1L773.4,419.6Z","polyCx":715.1,"polyCy":435.3,"frames":[{"year":2003,"date":"28 de julho de 2003","shortDate":"jul. 2003","img":"img/passare_2003.jpg","tone":"green","title":"Mata contínua à margem do rio Passaré","body":"O recorte de 2.010 m² hoje retirado da ZPA 1 aparecia inteiramente coberto por vegetação ribeirinha, sem edificações no interior do perímetro."},{"year":2009,"date":"5 de outubro de 2009","shortDate":"out. 2009","img":"img/passare_2009.jpg","tone":"green","title":"Abertura de acesso e solo exposto junto à mata","body":"Seis anos depois, o entorno da faixa verde registra desbaste de vegetação e abertura de uma via de acesso encostada na borda do terreno."},{"year":2011,"date":"19 de julho de 2011","shortDate":"jul. 2011","img":"img/passare_2011.jpg","tone":"amber","title":"Primeira estrutura avança junto à avenida","body":"Uma nova edificação surge próxima à Av. Dr. Silas Munguba, aproximando a ocupação construída da faixa de proteção do rio Passaré."},{"year":2012,"date":"5 de dezembro de 2012","shortDate":"dez. 2012","img":"img/passare_2012.jpg","tone":"red","title":"Grande cobertura alcança o recorte de ZPA 1","body":"Em dezembro de 2012, uma estrutura de grande porte passa a ocupar a área antes arborizada e estende seu pátio sobre o trecho ribeirinho."},{"year":2013,"date":"27 de agosto de 2013","shortDate":"ago. 2013","img":"img/passare_2013.jpg","tone":"red","title":"Piso impermeabilizado se consolida à beira do rio","body":"No ano seguinte, o muro e o pátio ao redor aparecem concluídos, substituindo o trecho de vegetação a poucos metros do curso d'água."},{"year":2025,"date":"4 de outubro de 2025","shortDate":"out. 2025","img":"img/passare_2025.jpg","tone":"red","title":"Área construída amplia e terreno vizinho é terraplanado","body":"Doze anos depois, a cobertura aparece ampliada enquanto o lote ao lado, na margem norte do rio Passaré, passa por movimentação de terra."},{"year":2026,"date":"2 de agosto de 2026","shortDate":"ago. 2026","img":"img/passare_2026.jpg","tone":"red","title":"Reclassificação retira proteção da área já concretada","body":"Em dezembro de 2026, o PLC nº 0035/2026 alterou este recorte de 2.010 m² — hoje ocupado por concreto e com apenas 6 árvores nas bordas — de ZPA 1 para ZCE 2."}]};
   var REMOTE_BASE = "https://ayurireiscentraldedados.github.io/mapa-arvores-plano-diretor-fortaleza/";
   var IS_LOCAL = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   var ASSET_BASE = IS_LOCAL ? "./" : REMOTE_BASE;
@@ -164,13 +164,16 @@
         +          imgsSvg
         + '        <image id="optImgCompare03" href="' + ASSET_BASE + frames[0].img + '" x="0" y="0" width="' + DATA.w + '" height="' + DATA.h + '" preserveAspectRatio="none" clip-path="url(#optClip2003)" opacity="0"/>'
         + '        <g id="optOverlay">'
+        + '          <path id="optFullZpaFill" d="' + DATA.fullZpaD + '" fill="#22C55E" fill-opacity="0.16" stroke="none"/>'
+        + '          <path id="optFullZpaHalo" d="' + DATA.fullZpaD + '" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3.2" stroke-linejoin="round"/>'
+        + '          <path id="optFullZpaStroke" d="' + DATA.fullZpaD + '" fill="none" stroke="#4ADE80" stroke-width="1.7" stroke-dasharray="7,4" stroke-linejoin="round"/>'
         + '          <path id="optPolyFill" d="' + DATA.polyD + '" fill="#15803D" fill-opacity="0.22" stroke="none"/>'
         + '          <path id="optPolyHalo" d="' + DATA.polyD + '" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round"/>'
         + '          <path id="optPolyStroke" d="' + DATA.polyD + '" fill="none" stroke="#22C55E" stroke-width="2.4" stroke-linejoin="round"/>'
         + '          <line id="optCallLine" x1="' + DATA.polyCx + '" y1="' + (DATA.polyCy - 14) + '" x2="' + (tagX + 76) + '" y2="' + (tagY + 23) + '" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="3,2"/>'
         + '          <rect id="optPolyTagBg" class="opt-poly-tag-bg" x="' + tagX.toFixed(1) + '" y="' + tagY.toFixed(1) + '" width="152" height="23" rx="3"/>'
         + '          <text id="optPolyTagTxt" class="opt-poly-tag-txt" x="' + (tagX + 76).toFixed(1) + '" y="' + (tagY + 15.5).toFixed(1) + '" text-anchor="middle" font-size="12.5">Ex-ZPA 1 · 2.010 m²</text>'
-        + '          <text id="optRiverLbl" class="opt-map-sub" x="920" y="512" text-anchor="middle" font-size="14.5">Rio Passaré (bacia do Cocó)</text>'
+        + '          <text id="optRiverLbl" class="opt-map-sub" x="920" y="512" text-anchor="middle" font-size="14.5">Faixa da ZPA 1 · Rio Passaré (14,37 ha)</text>'
         + '          <text class="opt-map-lbl" x="935" y="210" text-anchor="middle" font-size="14" transform="rotate(38 935 210)">Av. Dr. Silas Munguba</text>'
         + '        </g>'
         + '      </svg>'
@@ -260,9 +263,9 @@
           }
           if (riverLbl) {
             riverLbl.setAttribute('x', DATA.polyCx.toFixed(1));
-            riverLbl.setAttribute('y', '512');
-            riverLbl.textContent = 'Rio Passaré';
-            riverLbl.setAttribute('font-size', '12.5');
+            riverLbl.setAttribute('y', '514');
+            riverLbl.textContent = 'Faixa da ZPA 1 · Rio Passaré';
+            riverLbl.setAttribute('font-size', '12');
           }
         } else {
           svg.setAttribute('viewBox', '0 0 ' + DATA.w + ' ' + DATA.h);
@@ -284,8 +287,8 @@
           if (riverLbl) {
             riverLbl.setAttribute('x', '920');
             riverLbl.setAttribute('y', '512');
-            riverLbl.textContent = 'Rio Passaré (bacia do Cocó)';
-            riverLbl.setAttribute('font-size', '14.5');
+            riverLbl.textContent = 'Faixa da ZPA 1 · Rio Passaré (14,37 ha)';
+            riverLbl.setAttribute('font-size', '14');
           }
         }
       }
