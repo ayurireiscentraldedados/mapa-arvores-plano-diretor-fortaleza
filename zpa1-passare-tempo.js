@@ -83,15 +83,15 @@
       /* FINALE INTERACTIVE 2003 x 2026 SPLIT CURTAIN */
       '.opt-split-line{position:absolute;top:0;bottom:0;left:50%;width:2px!important;background:#FFFFFF;z-index:7;box-shadow:0 0 14px rgba(0,0,0,0.65);opacity:0;pointer-events:none;transition:opacity .28s ease;}',
       '.opt-sticky.compare .opt-split-line{opacity:1;}',
-      '.opt-split-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px!important;height:42px!important;border-radius:50%;background:#FFFFFF;color:#141413;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,0.42);cursor:ew-resize;touch-action:none;pointer-events:auto;user-select:none;}',
-      '.opt-split-lbl{position:absolute;top:50%;transform:translateY(-50%);background:rgba(15,18,16,0.82);color:#FFFFFF;font-size:12px;font-weight:800;padding:4px 9px;border-radius:3px;white-space:nowrap;pointer-events:none;letter-spacing:0.04em;}',
+      '.opt-split-knob{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);width:42px!important;height:42px!important;border-radius:50%;background:#FFFFFF;color:#141413;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,0.42);cursor:ew-resize;touch-action:none;pointer-events:auto;user-select:none;}',
+      '.opt-split-lbl{position:absolute;top:40%;transform:translateY(-50%);background:rgba(15,18,16,0.82);color:#FFFFFF;font-size:12px;font-weight:800;padding:4px 9px;border-radius:3px;white-space:nowrap;pointer-events:none;letter-spacing:0.04em;}',
       '.opt-split-lbl.l{right:28px;}',
       '.opt-split-lbl.r{left:28px;}',
 
       /* SVG CARTOGRAPHIC OVERLAYS */
       '.opt-map-lbl{font-weight:800;fill:#FFFFFF;paint-order:stroke;stroke:rgba(10,14,12,0.82);stroke-width:4px;pointer-events:none;letter-spacing:0.04em;}',
       '.opt-map-sub{font-weight:700;font-style:italic;fill:#E0F2FE;paint-order:stroke;stroke:rgba(10,14,12,0.85);stroke-width:3.5px;pointer-events:none;}',
-      '.opt-poly-tag-bg{fill:rgba(15,18,16,0.84);}',
+      '.opt-poly-tag-bg{fill:rgba(15,18,16,0.86);}',
       '.opt-poly-tag-txt{font-weight:800;fill:#FFFFFF;}',
 
       /* BOTTOM PROGRESS FILAMENT (NO BUTTONS) */
@@ -100,16 +100,20 @@
 
       /* MOBILE (< 640px) */
       '@media (max-width:639px){',
-      '  .opt-hud{top:68px;left:14px;right:14px;flex-direction:column;gap:6px;}',
-      '  .opt-yr{font-size:44px;}',
-      '  .opt-date{font-size:13px;}',
+      '  .opt-hud{top:68px;left:14px;right:14px;flex-direction:column;gap:4px;}',
+      '  .opt-yr-row{flex-wrap:wrap;gap:4px 10px;}',
+      '  .opt-yr{font-size:42px;white-space:nowrap;}',
+      '  .opt-sticky.compare .opt-yr{font-size:34px;}',
+      '  .opt-date{font-size:12.5px;}',
       '  .opt-rail{width:100%!important;margin-top:6px;}',
       '  .opt-rail-ticks{font-size:10px;}',
       '  .opt-badge-loc{display:none;}',
-      '  .opt-card{left:14px;right:14px;bottom:16px;width:auto!important;padding:13px 14px 11px;}',
-      '  .opt-card-h{font-size:16.5px;}',
+      '  .opt-card{left:14px;right:14px;bottom:14px;width:auto!important;padding:12px 14px 10px;}',
+      '  .opt-card-h{font-size:16px;}',
       '  .opt-card-p{font-size:12.5px;line-height:1.34;}',
-      '  .opt-split-knob{width:38px!important;height:38px!important;font-size:12px;}',
+      '  .opt-split-knob{top:38%;width:38px!important;height:38px!important;font-size:12px;}',
+      '  .opt-split-lbl{top:38%;}',
+      '  .opt-map-lbl{display:none;}',
       '}'
     ].join('');
     document.head.appendChild(st);
@@ -145,8 +149,8 @@
         return '<span class="opt-tick' + (i === 0 ? ' on' : '') + '" data-ti="' + i + '">' + f.year + '</span>';
       }).join('');
 
-      var tagX = DATA.polyCx - 108;
-      var tagY = DATA.polyCy - 72;
+      var tagX = DATA.polyCx - 76;
+      var tagY = DATA.polyCy - 60;
 
       wrap.innerHTML = ''
         + '<div class="opt-fade-top"></div>'
@@ -163,10 +167,10 @@
         + '          <path id="optPolyFill" d="' + DATA.polyD + '" fill="#15803D" fill-opacity="0.22" stroke="none"/>'
         + '          <path id="optPolyHalo" d="' + DATA.polyD + '" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round"/>'
         + '          <path id="optPolyStroke" d="' + DATA.polyD + '" fill="none" stroke="#22C55E" stroke-width="2.4" stroke-linejoin="round"/>'
-        + '          <line id="optCallLine" x1="' + DATA.polyCx + '" y1="' + (DATA.polyCy - 20) + '" x2="' + (tagX + 108) + '" y2="' + (tagY + 24) + '" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="3,2"/>'
-        + '          <rect class="opt-poly-tag-bg" x="' + tagX.toFixed(1) + '" y="' + tagY.toFixed(1) + '" width="216" height="24" rx="3"/>'
-        + '          <text class="opt-poly-tag-txt" x="' + (tagX + 108).toFixed(1) + '" y="' + (tagY + 16).toFixed(1) + '" text-anchor="middle" font-size="13">Recorte retirado da ZPA 1 · 2.010 m²</text>'
-        + '          <text class="opt-map-sub" x="455" y="458" text-anchor="middle" font-size="15">Rio Passaré (bacia do Cocó)</text>'
+        + '          <line id="optCallLine" x1="' + DATA.polyCx + '" y1="' + (DATA.polyCy - 14) + '" x2="' + (tagX + 76) + '" y2="' + (tagY + 23) + '" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="3,2"/>'
+        + '          <rect id="optPolyTagBg" class="opt-poly-tag-bg" x="' + tagX.toFixed(1) + '" y="' + tagY.toFixed(1) + '" width="152" height="23" rx="3"/>'
+        + '          <text id="optPolyTagTxt" class="opt-poly-tag-txt" x="' + (tagX + 76).toFixed(1) + '" y="' + (tagY + 15.5).toFixed(1) + '" text-anchor="middle" font-size="12.5">Ex-ZPA 1 · 2.010 m²</text>'
+        + '          <text id="optRiverLbl" class="opt-map-sub" x="920" y="512" text-anchor="middle" font-size="14.5">Rio Passaré (bacia do Cocó)</text>'
         + '          <text class="opt-map-lbl" x="935" y="210" text-anchor="middle" font-size="14" transform="rotate(38 935 210)">Av. Dr. Silas Munguba</text>'
         + '        </g>'
         + '      </svg>'
@@ -232,10 +236,57 @@
 
       function applyResponsiveViewBox() {
         var mob = (window.innerWidth || 1000) < 640;
+        var riverLbl = wrap.querySelector('#optRiverLbl');
+        var tagBg = wrap.querySelector('#optPolyTagBg');
+        var tagTxt = wrap.querySelector('#optPolyTagTxt');
+        var callLine = wrap.querySelector('#optCallLine');
         if (mob) {
-          svg.setAttribute('viewBox', '340 40 620 590');
+          // Center cleanly around polygon centroid (~715, 435) with river + callout + polygon clearly above bottom card
+          svg.setAttribute('viewBox', '515 95 385 535');
+          if (tagBg && tagTxt && callLine) {
+            var mw = 138;
+            var mx = DATA.polyCx - mw / 2;
+            var my = DATA.polyCy - 60;
+            tagBg.setAttribute('x', mx.toFixed(1));
+            tagBg.setAttribute('y', my.toFixed(1));
+            tagBg.setAttribute('width', String(mw));
+            tagBg.setAttribute('height', '22');
+            tagTxt.setAttribute('x', DATA.polyCx.toFixed(1));
+            tagTxt.setAttribute('y', (my + 15).toFixed(1));
+            tagTxt.textContent = 'Ex-ZPA 1 · 2.010 m²';
+            tagTxt.setAttribute('font-size', '11.5');
+            callLine.setAttribute('x2', DATA.polyCx.toFixed(1));
+            callLine.setAttribute('y2', (my + 22).toFixed(1));
+          }
+          if (riverLbl) {
+            riverLbl.setAttribute('x', DATA.polyCx.toFixed(1));
+            riverLbl.setAttribute('y', '512');
+            riverLbl.textContent = 'Rio Passaré';
+            riverLbl.setAttribute('font-size', '12.5');
+          }
         } else {
           svg.setAttribute('viewBox', '0 0 ' + DATA.w + ' ' + DATA.h);
+          if (tagBg && tagTxt && callLine) {
+            var dw = 216;
+            var dx = DATA.polyCx - dw / 2;
+            var dy = DATA.polyCy - 68;
+            tagBg.setAttribute('x', dx.toFixed(1));
+            tagBg.setAttribute('y', dy.toFixed(1));
+            tagBg.setAttribute('width', String(dw));
+            tagBg.setAttribute('height', '24');
+            tagTxt.setAttribute('x', DATA.polyCx.toFixed(1));
+            tagTxt.setAttribute('y', (dy + 16).toFixed(1));
+            tagTxt.textContent = 'Recorte retirado da ZPA 1 · 2.010 m²';
+            tagTxt.setAttribute('font-size', '13');
+            callLine.setAttribute('x2', DATA.polyCx.toFixed(1));
+            callLine.setAttribute('y2', (dy + 24).toFixed(1));
+          }
+          if (riverLbl) {
+            riverLbl.setAttribute('x', '920');
+            riverLbl.setAttribute('y', '512');
+            riverLbl.textContent = 'Rio Passaré (bacia do Cocó)';
+            riverLbl.setAttribute('font-size', '14.5');
+          }
         }
       }
       applyResponsiveViewBox();
