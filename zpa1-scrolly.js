@@ -140,8 +140,8 @@
     },
     {
       key: 'itaperi', cls: 'alt', num: '4 de 4',
-      hud: 'Itaperi e Passaré (Av. Silas Munguba)',
-      h: 'Itaperi e Passaré: concreto sobre antiga mata ciliar',
+      hud: 'Itaperi/Passaré (Av. Silas Munguba)',
+      h: 'Itaperi/Passaré: concreto sobre antiga mata ciliar',
       p1: 'Perto da avenida Silas Munguba, o terreno de <strong>2.010 m²</strong> já está concretado hoje, restando apenas <strong>6 árvores</strong> na borda.',
       p2: 'No passado, o trecho integrava a mata às margens do <strong>rio Passaré</strong>, que faz parte da bacia do Cocó. Agora passa a ser zona comercial (<strong>ZCE 2</strong>).',
       zone: 'De ZPA 1 para ZCE 2', stat: '2.010 m² · 6 árvores',
