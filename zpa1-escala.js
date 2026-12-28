@@ -72,7 +72,7 @@
       '.ope-sticky{position:sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#FFFFFF;border-top:0;border-bottom:1px solid #E5E2D9;}',
       '.ope-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}',
 
-      '.ope-top{position:relative;z-index:3;width:100%!important;max-width:1080px;margin:0 auto;padding:74px 32px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;pointer-events:none;}',
+      '.ope-top{position:relative;z-index:3;width:100%!important;max-width:856px;margin:0 auto;padding:74px 0 0;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;pointer-events:none;}',
       '.ope-sub{font-family:"Noto Serif",Georgia,serif!important;font-size:clamp(16.5px,1.7vw,19px);color:#333333;margin-top:0;max-width:600px;line-height:1.45;}',
       '.ope-scale-pill{width:auto!important;text-align:right;font-size:13.5px;font-weight:700;color:#45433E;border-left:2px solid #141413;padding-left:12px;}',
       '.ope-scale-pill b{display:block;font-size:22px;font-weight:800;color:#141413;line-height:1.05;}',

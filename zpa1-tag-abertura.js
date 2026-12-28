@@ -77,8 +77,8 @@
 
       /* MOBILE (< 860px): FIXED TAG ON TOP + 2x2 SATELLITE MAPS (2 LEFT, 2 RIGHT) BELOW */
       '@media (max-width:859px){',
-      '  .opa-sticky{padding:66px 12px 16px;justify-content:flex-start;}',
-      '  .opa-stage{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:12px 10px;max-height:none;height:100%;align-items:center;}',
+      '  .opa-sticky{padding:66px 12px 16px;justify-content:center;}',
+      '  .opa-stage{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:16px 10px;max-height:none;height:auto;align-items:start;align-content:center;}',
       '  .opa-center{grid-column:1/3;grid-row:1;margin-bottom:2px;}',
       '  .opa-tag{border-radius:16px;padding:9px 12px;gap:10px;}',
       '  .opa-emblem{width:38px!important;height:38px!important;}',
