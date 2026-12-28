@@ -24,7 +24,7 @@
     if (!document.getElementById('opl-fnt')) {
       var lk = document.createElement('link');
       lk.id = 'opl-fnt'; lk.rel = 'stylesheet';
-      lk.href = 'https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700;800&display=swap';
+      lk.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Roboto+Condensed:wght@400;600;700;800&display=swap';
       document.head.appendChild(lk);
     }
     if (document.getElementById('opl-css')) return;
@@ -32,16 +32,15 @@
     st.id = 'opl-css';
     st.textContent = [
       /* BORDERLESS, INLINE WITH ARTICLE TEXT COLUMN, PINNED SCROLL TOUR */
-      '.opl-root{position:relative;width:100%!important;max-width:100%!important;margin:30px 0;background:transparent;color:#141413;font-family:"Roboto Condensed",Arial,sans-serif;box-sizing:border-box;border:0;padding:0;}',
+      '.opl-root{position:relative;width:100%!important;max-width:100%!important;margin:6px 0 30px;background:transparent;color:#141413;font-family:"Roboto Condensed",Arial,sans-serif;box-sizing:border-box;border:0;padding:0;}',
       '.opl-root *{box-sizing:border-box;font-family:"Roboto Condensed",Arial,sans-serif;}',
       '[data-opovo-zpa1-localizacao] div{width:auto;}',
 
       '.opl-track{position:relative;width:100%!important;height:430vh;}',
-      '.opl-sticky{position:sticky;top:76px;width:100%!important;padding:4px 0 8px;background:#FFFFFF;}',
+      '.opl-sticky{position:sticky;top:76px;width:100%!important;padding:2px 0 8px;background:#FFFFFF;}',
 
       '.opl-head{width:100%!important;margin-bottom:8px;}',
-      '.opl-h{font-size:clamp(21px,2.5vw,26px);font-weight:800;line-height:1.06;color:#141413;margin:0 0 4px;}',
-      '.opl-sub{font-size:14px;color:#45433E;line-height:1.34;margin:0 0 8px;}',
+      '.opl-sub{font-family:"Noto Serif",Georgia,serif!important;font-size:17.5px;color:#333333;line-height:1.48;margin:0 0 10px;}',
 
       /* BORDERLESS QUICK-SELECT CHIPS */
       '.opl-chips{width:100%!important;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:9px;}',
@@ -79,7 +78,7 @@
       '.opl-stage.has-pop .opl-attr{opacity:0;}',
 
       /* LEAN FLOATING POPUP DIRECTLY OVER THE MAP */
-      '.opl-pop{position:absolute;top:14px;right:14px;width:320px!important;max-width:calc(100% - 28px);max-height:calc(100% - 28px);z-index:8;background:rgba(255,255,255,0.98);border:0;border-left:5px solid #15803D;border-radius:8px;box-shadow:0 16px 40px rgba(15,23,42,0.24);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateX(16px);pointer-events:none;transition:opacity .24s ease,transform .26s cubic-bezier(.22,.61,.36,1);}',
+      '.opl-pop{position:absolute;top:14px;right:14px;width:348px!important;max-width:calc(100% - 28px);max-height:calc(100% - 28px);z-index:8;background:rgba(255,255,255,0.98);border:0;border-left:5px solid #15803D;border-radius:8px;box-shadow:0 16px 40px rgba(15,23,42,0.24);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateX(16px);pointer-events:none;transition:opacity .24s ease,transform .26s cubic-bezier(.22,.61,.36,1);}',
       '.opl-pop.low{border-left-color:#C84020;}',
       '.opl-stage.has-pop .opl-pop{opacity:1;transform:translateX(0);pointer-events:auto;}',
 
@@ -93,10 +92,10 @@
       '.opl-veto{width:auto!important;background:#FEF3C7;color:#92400E;font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px;white-space:nowrap;}',
 
       '.opl-pop-body{width:100%!important;padding:13px 15px 12px;display:flex;flex-direction:column;overflow-y:auto;}',
-      '.opl-pop-title{font-size:19px;font-weight:800;line-height:1.08;color:#141413;}',
-      '.opl-pop-sub{font-size:12px;font-weight:700;color:#6B6860;margin-top:3px;}',
-      '.opl-pop-addr{width:100%!important;margin-top:8px;font-size:14px;line-height:1.38;color:#2D2C29;}',
-      '.opl-pop-addr strong{color:#141413;font-weight:800;}',
+      '.opl-pop-title{font-size:20px;font-weight:800;line-height:1.08;color:#141413;}',
+      '.opl-pop-sub{font-size:12.5px;font-weight:700;color:#6B6860;margin-top:3px;}',
+      '.opl-pop-addr{width:100%!important;margin-top:8px;font-family:"Noto Serif",Georgia,serif!important;font-size:15.5px;line-height:1.45;color:#333333;}',
+      '.opl-pop-addr strong{font-family:"Noto Serif",Georgia,serif!important;color:#141413;font-weight:700;}',
       '.opl-pop-cue{margin-top:7px;font-size:11.5px;font-weight:700;color:#15803D;}',
       '.opl-pop.low .opl-pop-cue{color:#C84020;}',
 
@@ -132,10 +131,9 @@
 
       /* MOBILE (< 640px): PINNED SCROLL TOUR INSIDE VIEWPORT */
       '@media (max-width:639px){',
-      '  .opl-root{margin:24px 0;}',
+      '  .opl-root{margin:6px 0 24px;}',
       '  .opl-sticky{top:58px;padding:4px 0 6px;}',
-      '  .opl-h{font-size:20px;}',
-      '  .opl-sub{font-size:12.5px;margin-bottom:6px;}',
+      '  .opl-sub{font-size:14.5px;line-height:1.4;margin-bottom:7px;}',
       '  .opl-chips{gap:4px;margin-bottom:7px;}',
       '  .opl-chip{font-size:11.5px;padding:4px 9px;}',
       '  .opl-stage{height:min(450px,calc(100dvh - 230px));min-height:360px;border-radius:8px;}',
@@ -148,8 +146,8 @@
       '  .opl-stage.has-pop .opl-pop{transform:translateY(0);}',
       '  .opl-pop-sat{height:90px;}',
       '  .opl-pop-body{padding:9px 11px 9px;}',
-      '  .opl-pop-title{font-size:15.5px;}',
-      '  .opl-pop-addr{font-size:12px;margin-top:4px;}',
+      '  .opl-pop-title{font-size:16.5px;}',
+      '  .opl-pop-addr{font-size:13.5px;margin-top:4px;line-height:1.38;}',
       '  .opl-pop-foot{margin-top:7px;padding-top:6px;}',
       '}'
     ].join('');
@@ -248,7 +246,6 @@
         + '<div class="opl-track" id="oplTrack">'
         + '  <div class="opl-sticky">'
         + '    <div class="opl-head">'
-        + '      <h2 class="opl-h">Onde ficam os quatro terrenos na Grande Fortaleza</h2>'
         + '      <p class="opl-sub">Os trechos retirados da ZPA 1 pelo PLC nº 0035/2026 se concentram no arco sul-sudoeste da Capital. Role a página ou clique em um bairro para aproximar no mapa.</p>'
         + '    </div>'
         + '    <div class="opl-chips">' + chipsHtml + '</div>'

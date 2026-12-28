@@ -24,7 +24,7 @@
     if (!document.getElementById('opa-fnt')) {
       var lk = document.createElement('link');
       lk.id = 'opa-fnt'; lk.rel = 'stylesheet';
-      lk.href = 'https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700;800&display=swap';
+      lk.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Roboto+Condensed:wght@400;600;700;800&display=swap';
       document.head.appendChild(lk);
     }
     if (document.getElementById('opa-css')) return;
@@ -44,11 +44,11 @@
 
       /* CENTRAL INTERACTIVE REPORT CAPSULE TAG */
       '.opa-center{grid-column:2;grid-row:1/3;width:100%!important;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:4;}',
-      '.opa-tag{width:100%!important;display:flex;align-items:center;gap:14px;background:#F4F3EE;border-radius:999px;padding:10px 18px 10px 11px;text-align:left;box-shadow:0 8px 26px rgba(20,20,19,0.07);}',
+      '.opa-tag{width:100%!important;display:flex;align-items:center;gap:14px;background:#F4F3EE;border-radius:999px;padding:12px 20px 12px 13px;text-align:left;box-shadow:0 8px 26px rgba(20,20,19,0.07);}',
       '.opa-emblem{width:48px!important;height:48px!important;flex-shrink:0;display:flex;align-items:center;justify-content:center;}',
       '.opa-emblem svg{width:48px;height:48px;display:block;}',
-      '.opa-tag-txt{width:auto!important;flex:1 1 auto;min-width:0;font-size:15px;line-height:1.3;color:#2D2C29;}',
-      '.opa-tag-txt strong{color:#141413;font-weight:800;}',
+      '.opa-tag-txt{width:auto!important;flex:1 1 auto;min-width:0;font-family:"Noto Serif",Georgia,serif!important;font-size:16.5px;line-height:1.42;color:#333333;}',
+      '.opa-tag-txt strong{font-family:"Noto Serif",Georgia,serif!important;color:#141413;font-weight:700;}',
       '.opa-cue{margin-top:14px;width:auto!important;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:#45433E;letter-spacing:0.02em;}',
       '.opa-cue-arr{display:inline-flex;width:24px!important;height:24px!important;border-radius:50%;background:#F4F3EE;color:#15803D;align-items:center;justify-content:center;font-size:13px;animation:opaBob 1.9s ease-in-out infinite;}',
       '@keyframes opaBob{0%,100%{transform:translateY(0);}50%{transform:translateY(3px);}}',
@@ -83,7 +83,7 @@
       '  .opa-tag{border-radius:16px;padding:9px 12px;gap:10px;}',
       '  .opa-emblem{width:38px!important;height:38px!important;}',
       '  .opa-emblem svg{width:38px;height:38px;}',
-      '  .opa-tag-txt{font-size:13px;line-height:1.26;}',
+      '  .opa-tag-txt{font-size:14px;line-height:1.34;}',
       '  .opa-cue{margin-top:7px;font-size:11.5px;}',
       '  .opa-prog-wrap{margin-top:6px;width:140px!important;}',
       '  .opa-item.slot-tl{grid-column:1;grid-row:2;}',

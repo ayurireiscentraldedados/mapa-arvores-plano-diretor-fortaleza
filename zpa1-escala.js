@@ -58,36 +58,35 @@
     if (!document.getElementById('ope-fnt')) {
       var lk = document.createElement('link');
       lk.id = 'ope-fnt'; lk.rel = 'stylesheet';
-      lk.href = 'https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700;800&display=swap';
+      lk.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Roboto+Condensed:wght@400;600;700;800&display=swap';
       document.head.appendChild(lk);
     }
     if (document.getElementById('ope-css')) return;
     var st = document.createElement('style');
     st.id = 'ope-css';
     st.textContent = [
-      '.ope-root{position:relative;width:100%;margin:24px 0;background:#FFFFFF;color:#141413;font-family:"Roboto Condensed",Arial,sans-serif;box-sizing:border-box;overflow-x:clip;}',
+      '.ope-root{position:relative;width:100%;margin:4px 0 24px;background:#FFFFFF;color:#141413;font-family:"Roboto Condensed",Arial,sans-serif;box-sizing:border-box;overflow-x:clip;}',
       '.ope-root *{box-sizing:border-box;font-family:"Roboto Condensed",Arial,sans-serif;}',
       '[data-opovo-zpa1-escala] div{width:auto;}',
       '.ope-track{position:relative;width:100%;height:260vh;min-height:1620px;background:#FFFFFF;}',
-      '.ope-sticky{position:sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#FFFFFF;border-top:1px solid #E5E2D9;border-bottom:1px solid #E5E2D9;}',
+      '.ope-sticky{position:sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#FFFFFF;border-top:0;border-bottom:1px solid #E5E2D9;}',
       '.ope-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}',
 
-      '.ope-top{position:relative;z-index:3;width:100%!important;max-width:1080px;margin:0 auto;padding:84px 32px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;pointer-events:none;}',
-      '.ope-h{font-size:clamp(24px,3vw,36px);font-weight:800;line-height:1.04;color:#141413;max-width:560px;}',
-      '.ope-sub{font-size:clamp(14px,1.4vw,15.5px);color:#5C5B56;margin-top:4px;max-width:520px;line-height:1.36;}',
-      '.ope-scale-pill{width:auto!important;text-align:right;font-size:13px;font-weight:700;color:#45433E;border-left:2px solid #141413;padding-left:12px;}',
-      '.ope-scale-pill b{display:block;font-size:20px;font-weight:800;color:#141413;line-height:1.05;}',
+      '.ope-top{position:relative;z-index:3;width:100%!important;max-width:1080px;margin:0 auto;padding:74px 32px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;pointer-events:none;}',
+      '.ope-sub{font-family:"Noto Serif",Georgia,serif!important;font-size:clamp(16.5px,1.7vw,19px);color:#333333;margin-top:0;max-width:600px;line-height:1.45;}',
+      '.ope-scale-pill{width:auto!important;text-align:right;font-size:13.5px;font-weight:700;color:#45433E;border-left:2px solid #141413;padding-left:12px;}',
+      '.ope-scale-pill b{display:block;font-size:22px;font-weight:800;color:#141413;line-height:1.05;}',
 
       '.ope-bot{position:relative;z-index:3;width:100%!important;max-width:1080px;margin:0 auto;padding:0 32px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none;}',
-      '.ope-cap{width:auto!important;max-width:580px;background:rgba(255,255,255,0.98);border-left:5px solid #141413;padding:13px 18px 11px;box-shadow:0 10px 28px rgba(20,20,19,0.08);pointer-events:none;}',
+      '.ope-cap{width:auto!important;max-width:620px;background:rgba(255,255,255,0.98);border-left:5px solid #141413;padding:14px 20px 12px;box-shadow:0 10px 28px rgba(20,20,19,0.08);pointer-events:none;}',
       '.ope-cap.green{border-left-color:#15803D;}',
       '.ope-cap.warn{border-left-color:#C84020;}',
-      '.ope-cap-step{font-size:11.5px;font-weight:800;color:#6B6860;margin-bottom:3px;letter-spacing:0.02em;}',
+      '.ope-cap-step{font-size:12px;font-weight:800;color:#6B6860;margin-bottom:3px;letter-spacing:0.02em;}',
       '.ope-cap.green .ope-cap-step{color:#15803D;}',
       '.ope-cap.warn .ope-cap-step{color:#C84020;}',
-      '.ope-cap-t{font-size:18.5px;font-weight:800;color:#141413;line-height:1.12;margin-bottom:4px;}',
-      '.ope-cap-p{font-size:15.5px;color:#2D2C29;line-height:1.40;}',
-      '.ope-cap-p strong{color:#141413;font-weight:800;}',
+      '.ope-cap-t{font-size:20px;font-weight:800;color:#141413;line-height:1.12;margin-bottom:5px;}',
+      '.ope-cap-p{font-family:"Noto Serif",Georgia,serif!important;font-size:17.5px;color:#333333;line-height:1.46;}',
+      '.ope-cap-p strong{font-family:"Noto Serif",Georgia,serif!important;color:#141413;font-weight:700;}',
       '.ope-bar{width:100%!important;height:3px;background:#E5E2D9;border-radius:2px;overflow:hidden;margin-top:10px;}',
       '.ope-bar-f{height:100%;width:100%;background:#141413;transform-origin:left center;transform:scaleX(0);will-change:transform;}',
       '.ope-cap.green .ope-bar-f{background:#15803D;}',
@@ -100,8 +99,8 @@
       '  .ope-scale-pill b{font-size:16px;}',
       '  .ope-bot{padding:0 14px 14px;flex-direction:column;align-items:stretch;gap:6px;}',
       '  .ope-cap{max-width:100%;padding:10px 13px 9px;}',
-      '  .ope-cap-t{font-size:16.5px;}',
-      '  .ope-cap-p{font-size:13.8px;}',
+      '  .ope-cap-t{font-size:17.5px;}',
+      '  .ope-cap-p{font-size:15px;line-height:1.4;}',
       '  .ope-credit{text-align:left;font-size:10.5px;}',
       '}'
     ].join('');
@@ -138,7 +137,6 @@
         + '    <canvas class="ope-canvas"></canvas>'
         + '    <div class="ope-top">'
         + '      <div>'
-        + '        <div class="ope-h">Os quatro terrenos lado a lado, na mesma escala real</div>'
         + '        <div class="ope-sub">Contorno geográfico exato de cada área de ZPA 1 e posição real das 153 copas identificadas por satélite.</div>'
         + '      </div>'
         + '      <div class="ope-scale-pill"><b id="opeMetric">46.199 m²</b><span id="opeMetricSub">Área total dos 4 recortes</span></div>'
