@@ -2,7 +2,10 @@
   if (window.__OPOVO_ZPA1_ABERTURA) return;
   window.__OPOVO_ZPA1_ABERTURA = true;
 
-  var AREAS = [{"num":"01","slot":"tl","satKey":"cajazeiras","nome":"Cajazeiras","sub":"24.169 m² · 106 árvores · ZPA 1 → ZOQ 2","color":"#15803D","fill":"#DCFCE7","veto":true,"paths":["M28.0,53.8L35.8,50.5L48.9,48.8L90.7,51.5L110.4,51.6L121.3,52.8L136.8,50.3L166.4,49.4L177.4,50.3L181.8,55.4L185.3,55.6L192.4,53.4L193.8,53.0L195.3,52.6L199.1,52.0L200.7,52.0L202.6,52.0L204.7,52.3L204.5,55.2L211.6,53.6L213.3,54.2L214.7,54.6L219.3,56.4L219.5,56.4L228.3,56.5L232.2,57.1L233.3,57.3L235.2,57.9L236.0,58.1L238.6,59.3L241.1,60.6L247.1,64.3L249.8,64.9L255.1,67.0L259.5,70.7L262.5,75.6L264.0,81.2L263.6,86.9L261.5,92.3L257.9,96.6L253.1,99.8L247.5,101.2L241.8,100.9L236.8,99.7L235.3,99.3L233.2,98.5L232.3,98.1L230.0,96.9L224.0,93.4L218.4,93.2L215.3,93.0L213.2,92.8L211.4,92.5L208.1,91.5L202.3,89.3L201.5,89.1L196.0,90.9L194.6,91.3L192.2,91.9L189.1,92.4L186.3,92.5L183.6,92.5L172.2,91.5L170.5,91.3L156.2,88.7L154.5,89.5L151.7,90.3L150.8,90.4L147.4,90.8L145.9,90.8L140.5,90.0L135.4,88.5L134.3,88.4L130.3,89.2L122.1,89.7L107.9,88.4L88.9,88.4L71.1,85.8L56.4,85.0L46.4,86.3L44.6,86.8L39.6,88.6L29.9,91.9L20.2,96.6L16.0,98.5Z"],"dots":[[27.8,56.5],[168.6,51.8],[97.6,55.9],[210.6,64.7],[151.7,68.1],[203.9,60.0],[77.2,80.3],[240.4,97.3],[40.0,87.1],[246.5,89.8],[102.3,71.5],[148.4,82.3],[177.4,56.5],[156.4,53.2],[89.4,70.1],[167.3,70.9],[65.8,77.6],[127.4,75.6],[184.9,60.0],[258.7,91.9],[142.3,79.0],[233.0,77.6],[133.5,62.7],[147.6,62.0],[98.9,74.9],[170.0,83.1],[206.5,79.0],[193.0,67.4],[226.9,85.1],[114.5,79.6],[136.8,65.4],[81.3,74.2],[161.9,57.9],[42.0,73.5],[29.9,91.9],[119.9,72.2],[37.3,75.6],[243.8,80.3],[158.5,79.6],[50.1,78.3],[84.7,85.8],[56.9,68.8],[209.3,54.5],[195.1,54.5],[41.4,68.8],[123.3,86.4],[233.6,88.4],[240.4,87.1],[178.8,72.2],[139.5,86.4],[195.1,60.6],[114.5,88.4],[128.0,70.9],[27.8,63.4],[245.2,76.2],[155.8,55.2],[191.0,81.0],[138.8,74.2],[187.6,74.2],[63.0,83.7],[194.3,84.4],[17.7,95.3],[189.0,65.4],[155.1,60.0],[101.6,83.1],[192.3,88.4],[96.9,79.0],[151.7,51.8],[223.5,90.5],[217.4,85.8],[177.4,51.2],[140.9,60.0],[80.7,87.1],[25.1,70.1],[118.6,80.3],[231.6,72.2],[205.9,71.5],[255.3,69.5],[56.9,85.1],[176.8,78.3],[155.8,82.3],[200.4,81.7],[158.5,73.5],[210.0,83.1],[167.3,64.0],[132.7,66.1],[93.5,85.8],[147.0,55.2],[31.2,54.5],[199.1,85.8],[177.4,83.7],[111.1,68.8],[67.1,85.1],[88.7,81.7],[262.1,86.4],[171.4,56.5],[251.9,84.4],[191.0,56.5],[241.8,91.9],[131.4,83.1],[151.7,86.4],[152.4,55.2],[129.4,81.0],[26.5,91.2],[155.1,74.9],[81.3,55.9]]},{"num":"02","slot":"tr","satKey":"mondubim_bb","nome":"Mondubim (Benjamim Brasil)","sub":"8.875 m² · 35 árvores · ZPA 1 → ZCE 2","color":"#15803D","fill":"#DCFCE7","veto":false,"paths":["M172.6,52.0L112.3,134.0L92.8,119.6L104.3,90.4L107.7,91.8L107.9,91.5L109.3,89.3L110.8,87.5L112.2,85.6L116.7,80.9L117.1,80.5L117.5,80.0L119.8,76.1L121.6,73.4L122.3,72.6L124.1,70.5L124.2,70.4L124.7,69.8L125.0,69.3L127.4,65.5L127.4,65.5L130.3,60.9L130.3,60.8L130.5,60.3L131.6,57.9L132.6,55.8L133.1,54.9L134.0,52.3L134.4,51.3L135.1,50.0L135.4,49.3L136.8,47.2L138.5,44.8L139.1,43.9L140.3,42.5L141.1,41.5L141.9,40.7L143.2,39.3L143.4,39.0L144.5,37.1L145.0,36.5L147.9,33.2L148.0,33.1L148.3,32.4L148.5,32.1L149.7,29.6L151.1,25.8L155.0,21.0L160.1,17.6L166.0,16.0L172.2,16.3L178.0,18.5L182.8,22.3L186.1,27.5L187.2,31.7Z"],"dots":[[142.1,75.4],[159.6,27.2],[169.7,22.1],[107.8,122.1],[110.0,110.4],[156.6,35.3],[115.9,125.1],[152.3,75.4],[132.6,87.8],[144.3,51.3],[177.8,26.5],[118.8,106.8],[113.7,90.0],[130.4,102.4],[99.1,111.2],[126.1,100.2],[177.8,42.6],[173.4,44.0],[140.6,87.1],[130.4,97.3],[104.2,104.6],[129.7,76.1],[113.7,119.2],[97.6,117.0],[110.0,96.6],[123.1,112.6],[171.2,48.4],[134.8,96.6],[150.8,76.9],[130.4,105.3],[121.0,98.8],[115.1,83.4],[112.9,104.6],[121.0,82.7],[126.8,90.7]]},{"num":"03","slot":"bl","satKey":"mondubim_om","nome":"Mondubim (Osmani Machado)","sub":"11.145 m² · 6 árvores · ZPA 1 → ZUS 2","color":"#C84020","fill":"#FEE2E2","veto":false,"paths":["M187.3,16.0L188.5,16.4L188.0,17.9L212.0,25.9L210.0,31.6L219.2,35.4L214.5,49.5L195.6,52.7L185.7,83.7L189.6,85.0L187.2,92.9L176.8,113.6L178.7,116.2L178.5,122.6L176.6,125.2L160.6,121.2L158.4,124.6L155.8,126.9L148.7,134.0L60.8,103.0L61.0,102.9L61.0,102.9L62.3,101.6L62.5,101.4L63.8,100.2L64.0,100.0L66.1,98.6L66.5,98.4L68.8,97.2L69.0,97.1L70.9,96.2L71.2,96.1L73.4,95.5L73.8,95.4L75.6,95.0L76.1,94.9L77.0,94.8L77.7,94.8L78.4,94.7L79.3,94.6L80.3,94.5L80.8,94.5L82.3,94.5L83.0,94.5L84.6,94.7L85.0,94.7L86.5,94.9L86.9,95.0L87.9,95.2L89.2,95.4L89.2,95.4L90.6,95.7L90.7,95.7L91.5,95.9L91.6,96.0L92.7,96.2L92.9,96.2L94.4,96.7L94.6,96.7L96.5,97.2L96.7,97.3L97.8,97.5L97.9,97.6L99.3,97.9L99.4,97.9L100.1,98.1L100.1,98.1L102.0,98.6L102.2,98.6L104.0,99.2L104.3,99.2L105.5,99.6L106.0,99.8L107.2,100.1L107.9,100.4L109.0,100.8L109.5,101.0L109.8,101.1L110.7,99.7L115.9,90.9L128.1,80.3L130.8,76.9L133.3,75.2L139.0,72.6L143.2,70.3L147.2,67.8L151.3,65.1L154.9,62.5L158.8,60.2L162.3,56.7L165.3,53.1L168.7,49.9L172.0,46.7L175.3,43.5L176.3,41.2L177.2,39.1L179.2,35.1L181.4,31.0L183.4,26.7L185.4,22.4L186.8,18.0Z"],"dots":[[171.4,73.6],[175.6,67.8],[173.9,77.0],[149.1,97.7],[153.2,101.0],[149.1,93.5]]},{"num":"04","slot":"br","satKey":"itaperi","nome":"Itaperi/Passaré","sub":"2.010 m² · 6 árvores · ZPA 1 → ZCE 2","color":"#C84020","fill":"#FEE2E2","veto":false,"paths":["M253.4,16.0L166.0,134.0L26.6,27.0L80.4,42.0L113.0,37.7L155.5,38.7L208.0,18.8L243.2,18.1Z"],"dots":[[185.1,91.1],[238.7,24.7],[223.3,45.1],[210.6,63.0],[203.0,73.2],[195.3,83.4]]}];
+  var AREAS = [{"num":"01","slot":"tl","satKey":"cajazeiras","nome":"Cajazeiras","sub":"24.169 m² · ZPA 1 → ZOQ 2","color":"#22C55E","fill":"#15803D","veto":true,"satImg":"img/zpa1_cajazeiras.jpg","satW":1400,"satH":840,"satVB":"615.3 244.6 561.4 350.9","paths":["M741.8,390.8L752.6,386.3L770.6,383.9L828.2,387.7L855.3,387.8L870.2,389.5L891.6,386.0L932.4,384.8L947.5,386.0L953.6,393.0L958.4,393.3L968.2,390.2L970.0,389.7L972.1,389.1L977.3,388.4L979.5,388.4L982.2,388.4L985.1,388.7L984.8,392.8L994.6,390.6L996.9,391.4L998.8,391.9L1005.1,394.4L1005.4,394.4L1017.6,394.6L1022.9,395.3L1024.5,395.7L1027.0,396.4L1028.1,396.8L1031.8,398.4L1035.2,400.2L1043.4,405.3L1047.2,406.1L1054.5,409.0L1060.5,414.1L1064.7,420.8L1066.7,428.5L1066.2,436.4L1063.3,443.8L1058.3,449.8L1051.7,454.1L1044.0,456.1L1036.1,455.6L1029.3,454.0L1027.2,453.5L1024.3,452.4L1023.0,451.8L1019.9,450.2L1011.7,445.3L1003.9,445.1L999.6,444.8L996.8,444.5L994.3,444.1L989.8,442.7L981.8,439.7L980.7,439.4L973.1,441.9L971.1,442.5L967.9,443.2L963.6,443.9L959.8,444.1L956.0,444.1L940.3,442.7L938.0,442.4L918.3,438.9L915.9,439.9L912.1,441.0L910.9,441.2L906.2,441.7L904.1,441.7L896.7,440.7L889.7,438.6L888.2,438.4L882.7,439.6L871.3,440.2L851.8,438.4L825.7,438.4L801.2,434.8L780.9,433.8L767.2,435.5L764.7,436.3L757.8,438.7L744.4,443.3L731.1,449.8L725.3,452.3Z"]},{"num":"02","slot":"tr","satKey":"mondubim_bb","nome":"Mondubim (Benjamim Brasil)","sub":"8.875 m² · ZPA 1 → ZCE 2","color":"#22C55E","fill":"#15803D","veto":false,"satImg":"img/zpa1_mondubim_bb.jpg","satW":1400,"satH":840,"satVB":"516.8 183.0 758.4 474.0","paths":["M979.4,361.1L825.1,571.0L775.1,534.1L804.6,459.5L813.3,463.1L813.9,462.3L817.4,456.5L821.2,451.9L824.9,447.2L836.4,435.0L837.4,434.1L838.3,432.8L844.3,422.7L848.9,416.0L850.6,413.9L855.3,408.5L855.5,408.1L856.8,406.8L857.7,405.3L863.7,395.8L863.8,395.6L871.1,384.0L871.3,383.7L871.7,382.5L874.5,376.2L877.1,370.8L878.4,368.5L880.6,361.8L881.7,359.4L883.4,356.0L884.3,354.1L887.7,348.9L892.2,342.6L893.7,340.5L896.7,336.8L898.7,334.3L900.8,332.1L904.1,328.7L904.7,327.8L907.5,323.1L908.8,321.4L916.2,312.9L916.4,312.7L917.2,311.0L917.7,310.1L920.9,303.7L924.4,294.2L934.3,281.8L947.5,273.1L962.6,269.0L978.5,269.7L993.2,275.3L1005.5,285.2L1014.1,298.5L1016.9,309.1Z"]},{"num":"03","slot":"bl","satKey":"mondubim_om","nome":"Mondubim (Osmani Machado)","sub":"11.145 m² · ZPA 1 → ZUS 2","color":"#F97316","fill":"#C84020","veto":false,"satImg":"img/zpa1_mondubim_om.jpg","satW":1400,"satH":840,"satVB":"545.4 200.9 701.1 438.2","paths":["M1002.6,286.9L1005.4,287.8L1004.3,291.2L1058.4,309.3L1053.9,322.2L1074.6,330.6L1064.1,362.4L1021.5,369.6L999.1,439.7L1007.8,442.5L1002.4,460.4L979.1,507.0L983.2,512.9L982.9,527.3L978.6,533.3L942.4,524.3L937.4,531.8L931.6,537.0L915.6,553.1L717.4,483.2L717.8,482.9L717.8,482.9L720.8,479.9L721.1,479.5L724.1,476.9L724.5,476.5L729.3,473.2L730.1,472.8L735.3,470.0L735.9,469.8L740.2,467.9L740.9,467.7L745.8,466.2L746.7,466.1L750.8,465.1L751.9,464.9L753.8,464.7L755.4,464.6L757.1,464.4L759.0,464.2L761.4,464.0L762.5,464.0L765.9,464.0L767.4,464.0L771.1,464.4L772.0,464.4L775.4,464.9L776.3,465.1L778.4,465.5L781.4,466.1L781.5,466.1L784.5,466.8L784.7,466.8L786.6,467.2L786.8,467.4L789.4,467.9L789.7,467.9L793.1,468.9L793.5,468.9L797.9,470.0L798.3,470.2L800.9,470.7L801.1,470.9L804.1,471.7L804.5,471.7L806.0,472.0L806.1,472.2L810.2,473.2L810.8,473.3L814.7,474.5L815.5,474.6L818.1,475.6L819.2,476.0L822.0,476.7L823.5,477.3L826.1,478.2L827.2,478.6L827.8,478.9L829.8,475.8L841.6,455.8L869.2,431.9L875.3,424.2L880.9,420.5L893.8,414.5L903.3,409.4L912.2,403.8L921.5,397.7L929.7,391.9L938.5,386.5L946.3,378.8L953.0,370.6L960.7,363.3L968.1,356.2L975.6,348.9L978.0,343.7L979.9,339.0L984.5,330.0L989.4,320.7L993.9,311.0L998.5,301.3L1001.5,291.4Z"]},{"num":"04","slot":"br","satKey":"itaperi","nome":"Itaperi/Passaré","sub":"2.010 m² · ZPA 1 → ZCE 2","color":"#F97316","fill":"#C84020","veto":false,"satImg":"img/zpa1_itaperi.jpg","satW":1400,"satH":840,"satVB":"620.1 247.6 551.8 344.9","paths":["M1061.9,333.7L934.0,506.3L730.1,349.8L808.8,371.8L856.5,365.4L918.7,366.9L995.5,337.8L1047.0,336.7Z"]}];
+  var REMOTE_BASE = "https://ayurireiscentraldedados.github.io/mapa-arvores-plano-diretor-fortaleza/";
+  var IS_LOCAL = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  var ASSET_BASE = IS_LOCAL ? "./" : REMOTE_BASE;
 
   function unlockStickyAncestors(el) {
     var cur = el ? el.parentElement : null;
@@ -32,81 +35,85 @@
       '.opa-root *{box-sizing:border-box;font-family:"Roboto Condensed",Arial,sans-serif;}',
       '[data-opovo-zpa1-abertura] div{width:auto;}',
 
-      /* FULL-BLEED PINNED STICKY STAGE (NO CONTENT BELOW UNTIL ALL 4 OUTLINES REVEAL!) */
+      /* FULL-BLEED PINNED STICKY STAGE (NO CONTENT BELOW UNTIL ALL 4 MAPS REVEAL) */
       '.opa-track{position:relative;width:100%!important;height:300vh;}',
-      '.opa-sticky{position:sticky;top:0;width:100%!important;height:100vh;height:100dvh;overflow:hidden;background:#FFFFFF;background-image:linear-gradient(rgba(20,20,19,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,19,0.035) 1px,transparent 1px);background-size:36px 36px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:82px 28px 34px;}',
+      '.opa-sticky{position:sticky;top:0;width:100%!important;height:100vh;height:100dvh;overflow:hidden;background:#FFFFFF;background-image:linear-gradient(rgba(20,20,19,0.032) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,19,0.032) 1px,transparent 1px);background-size:36px 36px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:82px 28px 28px;}',
 
-      /* INNER STAGE: 2 OUTLINES LEFT + CENTRAL FIXED TAG + 2 OUTLINES RIGHT (DESKTOP) */
-      '.opa-stage{position:relative;width:100%!important;max-width:1180px;height:100%;max-height:580px;display:grid;grid-template-columns:1fr minmax(300px,440px) 1fr;grid-template-rows:1fr 1fr;gap:20px 28px;align-items:center;}',
+      /* 2 MAPS LEFT + CENTRAL FIXED TAG + 2 MAPS RIGHT (DESKTOP) */
+      '.opa-stage{position:relative;width:100%!important;max-width:1200px;height:100%;max-height:590px;display:grid;grid-template-columns:1fr minmax(290px,420px) 1fr;grid-template-rows:1fr 1fr;gap:18px 26px;align-items:center;}',
 
       /* CENTRAL INTERACTIVE REPORT CAPSULE TAG */
       '.opa-center{grid-column:2;grid-row:1/3;width:100%!important;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:4;}',
-      '.opa-tag{width:100%!important;display:flex;align-items:center;gap:14px;background:#F4F3EE;border-radius:999px;padding:10px 18px 10px 11px;text-align:left;box-shadow:0 8px 26px rgba(20,20,19,0.06);}',
+      '.opa-tag{width:100%!important;display:flex;align-items:center;gap:14px;background:#F4F3EE;border-radius:999px;padding:10px 18px 10px 11px;text-align:left;box-shadow:0 8px 26px rgba(20,20,19,0.07);}',
       '.opa-emblem{width:48px!important;height:48px!important;flex-shrink:0;display:flex;align-items:center;justify-content:center;}',
       '.opa-emblem svg{width:48px;height:48px;display:block;}',
       '.opa-tag-txt{width:auto!important;flex:1 1 auto;min-width:0;font-size:15px;line-height:1.3;color:#2D2C29;}',
       '.opa-tag-txt strong{color:#141413;font-weight:800;}',
-      '.opa-cue{margin-top:14px;width:auto!important;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:#5C5B56;letter-spacing:0.03em;transition:opacity .25s;}',
+      '.opa-cue{margin-top:14px;width:auto!important;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:#45433E;letter-spacing:0.02em;}',
       '.opa-cue-arr{display:inline-flex;width:24px!important;height:24px!important;border-radius:50%;background:#F4F3EE;color:#15803D;align-items:center;justify-content:center;font-size:13px;animation:opaBob 1.9s ease-in-out infinite;}',
       '@keyframes opaBob{0%,100%{transform:translateY(0);}50%{transform:translateY(3px);}}',
       '@media (prefers-reduced-motion:reduce){.opa-cue-arr{animation:none;}}',
 
-      '.opa-prog-wrap{width:180px!important;height:3px;background:#E8E6DE;border-radius:2px;margin-top:12px;overflow:hidden;}',
-      '.opa-prog-bar{height:100%;width:0%;background:#15803D;transition:background .2s;}',
+      /* GPU-ONLY TRANSFORM SCALEX PROGRESS RAIL */
+      '.opa-prog-wrap{width:180px!important;height:3px;background:#E8E6DE;border-radius:2px;margin-top:11px;overflow:hidden;}',
+      '.opa-prog-bar{height:100%;width:100%;background:#15803D;transform-origin:left center;transform:scaleX(0);will-change:transform;}',
 
-      /* 4 PURE VECTOR OUTLINE ITEMS (2 LEFT, 2 RIGHT) */
+      /* 4 SATELLITE MAP ITEMS (OUTLINE ONLY — NO TREE COUNTING!) */
       '.opa-item{width:100%!important;display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;will-change:transform,opacity;}',
       '.opa-item.slot-tl{grid-column:1;grid-row:1;}',
       '.opa-item.slot-tr{grid-column:3;grid-row:1;}',
       '.opa-item.slot-bl{grid-column:1;grid-row:2;}',
       '.opa-item.slot-br{grid-column:3;grid-row:2;}',
 
-      '.opa-svg-box{width:100%!important;max-width:280px;aspect-ratio:280/150;}',
-      '.opa-svg-box svg{width:100%;height:100%;display:block;overflow:visible;}',
-      '.opa-meta{width:100%!important;margin-top:4px;}',
+      '.opa-map-box{position:relative;width:100%!important;max-width:320px;aspect-ratio:16/10;border-radius:7px;overflow:hidden;background:#0B0F0C;box-shadow:0 10px 24px rgba(15,23,42,0.14);}',
+      '.opa-map-box svg{width:100%;height:100%;display:block;will-change:transform;}',
+      '.opa-veto{position:absolute;top:7px;right:7px;z-index:2;width:auto!important;background:#FEF3C7;color:#92400E;font-size:10px;font-weight:800;padding:2px 6px;border-radius:3px;}',
+
+      '.opa-meta{width:100%!important;margin-top:7px;}',
       '.opa-title{font-size:15.5px;font-weight:800;color:#141413;line-height:1.12;}',
       '.opa-num{color:#15803D;margin-right:5px;font-variant-numeric:tabular-nums;}',
       '.opa-item.low .opa-num{color:#C84020;}',
       '.opa-sub{font-size:12px;font-weight:700;color:#5C5B56;margin-top:2px;font-variant-numeric:tabular-nums;}',
-      '.opa-veto{display:inline-block;margin-top:4px;background:#FEF3C7;color:#92400E;font-size:10px;font-weight:800;padding:1px 6px;border-radius:3px;}',
 
-      /* MOBILE (< 860px): FIXED TAG ON TOP + 2x2 VECTOR OUTLINES (2 LEFT, 2 RIGHT) BELOW */
+      /* MOBILE (< 860px): FIXED TAG ON TOP + 2x2 SATELLITE MAPS (2 LEFT, 2 RIGHT) BELOW */
       '@media (max-width:859px){',
-      '  .opa-sticky{padding:68px 14px 20px;justify-content:flex-start;}',
-      '  .opa-stage{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:14px 12px;max-height:none;height:100%;align-items:center;}',
-      '  .opa-center{grid-column:1/3;grid-row:1;margin-bottom:4px;}',
-      '  .opa-tag{border-radius:18px;padding:9px 12px;gap:10px;}',
+      '  .opa-sticky{padding:66px 12px 16px;justify-content:flex-start;}',
+      '  .opa-stage{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:12px 10px;max-height:none;height:100%;align-items:center;}',
+      '  .opa-center{grid-column:1/3;grid-row:1;margin-bottom:2px;}',
+      '  .opa-tag{border-radius:16px;padding:9px 12px;gap:10px;}',
       '  .opa-emblem{width:38px!important;height:38px!important;}',
       '  .opa-emblem svg{width:38px;height:38px;}',
       '  .opa-tag-txt{font-size:13px;line-height:1.26;}',
-      '  .opa-cue{margin-top:8px;font-size:11.5px;}',
-      '  .opa-prog-wrap{margin-top:7px;width:140px!important;}',
+      '  .opa-cue{margin-top:7px;font-size:11.5px;}',
+      '  .opa-prog-wrap{margin-top:6px;width:140px!important;}',
       '  .opa-item.slot-tl{grid-column:1;grid-row:2;}',
       '  .opa-item.slot-tr{grid-column:2;grid-row:2;}',
       '  .opa-item.slot-bl{grid-column:1;grid-row:3;}',
       '  .opa-item.slot-br{grid-column:2;grid-row:3;}',
-      '  .opa-svg-box{max-width:170px;}',
-      '  .opa-title{font-size:13px;}',
+      '  .opa-map-box{max-width:100%;border-radius:6px;}',
+      '  .opa-title{font-size:12.5px;}',
       '  .opa-sub{font-size:10.5px;}',
       '}'
     ].join('');
     document.head.appendChild(st);
   }
 
-  function buildOutlineSVG(a) {
+  function buildMapSVG(a) {
     var paths = a.paths.map(function (d) {
       return '<path class="opa-fill" d="' + d + '" fill="' + a.fill + '" fill-opacity="0" stroke="none"/>'
-        + '<path class="opa-stroke" d="' + d + '" fill="none" stroke="#141413" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+        + '<path class="opa-halo" d="' + d + '" fill="none" stroke="#FFFFFF" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round"/>'
+        + '<path class="opa-stroke" d="' + d + '" fill="none" stroke="' + a.color + '" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>';
     }).join('');
-    var dots = a.dots.map(function (pt) {
-      return '<circle class="opa-dot" cx="' + pt[0] + '" cy="' + pt[1] + '" r="3.4" fill="' + a.color + '" opacity="0"/>';
-    }).join('');
-    return '<svg viewBox="0 0 280 150" role="img" aria-label="Contorno geográfico de ' + a.nome + '">'
-      + paths + '<g>' + dots + '</g></svg>';
+    return '<svg class="opa-svg" viewBox="' + a.satVB + '" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa com contorno da área de ' + a.nome + '">'
+      + '<image href="' + ASSET_BASE + a.satImg + '" x="0" y="0" width="' + a.satW + '" height="' + a.satH + '" preserveAspectRatio="none"/>'
+      + paths + '</svg>';
   }
 
   function boot() {
     injectCSS();
+    // Preload satellite map frames so reveal has zero decode flicker
+    AREAS.forEach(function (a) { var im = new Image(); im.decoding = 'async'; im.src = ASSET_BASE + a.satImg; });
+
     document.querySelectorAll('[data-opovo-zpa1-abertura]').forEach(function (wrap) {
       wrap.classList.add('opa-root');
       var par = wrap.parentElement;
@@ -135,14 +142,13 @@
         + '</svg>';
 
       var itemsHtml = AREAS.map(function (a, i) {
-        var lowCls = a.color === '#C84020' ? ' low' : '';
+        var lowCls = a.fill === '#C84020' ? ' low' : '';
         var vetoHtml = a.veto ? '<span class="opa-veto">Veto anunciado</span>' : '';
         return '<div class="opa-item slot-' + a.slot + lowCls + '" data-idx="' + i + '">'
-          + '  <div class="opa-svg-box">' + buildOutlineSVG(a) + '</div>'
+          + '  <div class="opa-map-box">' + buildMapSVG(a) + vetoHtml + '</div>'
           + '  <div class="opa-meta">'
           + '    <div class="opa-title"><span class="opa-num">' + a.num + '</span>' + a.nome + '</div>'
           + '    <div class="opa-sub">' + a.sub + '</div>'
-          +      vetoHtml
           + '  </div>'
           + '</div>';
       }).join('');
@@ -170,19 +176,18 @@
       var items = Array.prototype.slice.call(wrap.querySelectorAll('.opa-item'));
 
       var state = items.map(function (el, idx) {
-        var strokes = Array.prototype.slice.call(el.querySelectorAll('.opa-stroke'));
+        var strokes = Array.prototype.slice.call(el.querySelectorAll('.opa-halo, .opa-stroke'));
         var fills = Array.prototype.slice.call(el.querySelectorAll('.opa-fill'));
-        var dots = Array.prototype.slice.call(el.querySelectorAll('.opa-dot'));
+        var svgEl = el.querySelector('.opa-svg');
         strokes.forEach(function (st) {
-          var len = st.getTotalLength ? st.getTotalLength() : 900;
+          var len = st.getTotalLength ? st.getTotalLength() : 1600;
           st.style.strokeDasharray = len;
           st.style.strokeDashoffset = len;
           st.dataset.len = len;
         });
-        return { el: el, idx: idx, isLeft: (idx === 0 || idx === 2), strokes: strokes, fills: fills, dots: dots };
+        return { el: el, svg: svgEl, idx: idx, isLeft: (idx === 0 || idx === 2), strokes: strokes, fills: fills };
       });
 
-      // Strict one-by-one scroll windows: 0.08..0.28, 0.30..0.50, 0.52..0.72, 0.74..0.94
       var WINDOWS = [
         [0.06, 0.27],
         [0.29, 0.50],
@@ -192,7 +197,7 @@
 
       function render(p) {
         p = Math.max(0, Math.min(1, p));
-        if (progBar) progBar.style.width = (p * 100).toFixed(1) + '%';
+        if (progBar) progBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
 
         var revealed = 0;
         state.forEach(function (stObj, i) {
@@ -200,23 +205,20 @@
           var t = Math.max(0, Math.min(1, (p - w0) / (w1 - w0)));
           if (t >= 0.45) revealed++;
           var e = 1 - Math.pow(1 - t, 3);
-          var sx = (stObj.isLeft ? -22 : 22) * (1 - e);
+          var sx = (stObj.isLeft ? -20 : 20) * (1 - e);
           stObj.el.style.opacity = e.toFixed(3);
           stObj.el.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + (12 * (1 - e)).toFixed(1) + 'px,0)';
+          if (stObj.svg) stObj.svg.style.transform = 'scale(' + (1.06 - 0.06 * e).toFixed(4) + ')';
 
-          var drawT = Math.max(0, Math.min(1, t / 0.72));
+          // Outline draws smoothly over satellite map (NO tree dots!)
+          var drawT = Math.max(0, Math.min(1, (t - 0.14) / 0.76));
           stObj.strokes.forEach(function (ln) {
-            var len = parseFloat(ln.dataset.len) || 900;
+            var len = parseFloat(ln.dataset.len) || 1600;
             ln.style.strokeDashoffset = (len * (1 - drawT)).toFixed(1);
           });
           stObj.fills.forEach(function (fl) {
-            fl.setAttribute('fill-opacity', (0.85 * drawT).toFixed(3));
+            fl.setAttribute('fill-opacity', (0.22 * drawT).toFixed(3));
           });
-          var dotT = Math.max(0, Math.min(1, (t - 0.35) / 0.60));
-          var lit = Math.round(dotT * stObj.dots.length);
-          for (var d = 0; d < stObj.dots.length; d++) {
-            stObj.dots[d].setAttribute('opacity', d < lit ? '1' : '0');
-          }
         });
 
         if (cueTxt) {

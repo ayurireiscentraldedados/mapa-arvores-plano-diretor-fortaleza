@@ -44,6 +44,7 @@
       '.opt-sticky{position:sticky;top:0;width:100%!important;height:100vh;height:100dvh;overflow:hidden;background:#0B0F0C;}',
 
       /* CINEMATIC SATELLITE CAMERA CONTAINER */
+      '.opt-media-wrap{position:absolute;inset:0;width:100%!important;height:100%!important;overflow:hidden;background:#0B0F0C;}',
       '.opt-cam{position:absolute;inset:0;width:100%!important;height:100%!important;transform-origin:56% 64%;will-change:transform;}',
       '.opt-svg{position:absolute;inset:0;width:100%;height:100%;display:block;}',
 
@@ -61,32 +62,33 @@
       /* ARCHITECTURAL 23-YEAR SCRUB RULER */
       '.opt-rail{width:min(360px,62vw)!important;margin-top:10px;}',
       '.opt-rail-bar{position:relative;width:100%!important;height:3px;background:rgba(255,255,255,0.28);border-radius:2px;overflow:hidden;}',
-      '.opt-rail-fill{position:absolute;top:0;left:0;bottom:0;width:0%;background:#FFFFFF;border-radius:2px;transition:background .25s;}',
+      '.opt-rail-fill{position:absolute;inset:0;width:100%;background:#FFFFFF;border-radius:2px;transform-origin:left center;transform:scaleX(0);will-change:transform;transition:background .25s;}',
       '.opt-rail-ticks{width:100%!important;display:flex;justify-content:space-between;margin-top:5px;font-size:11px;font-weight:700;color:rgba(255,255,255,0.62);font-variant-numeric:tabular-nums;text-shadow:0 1px 4px rgba(0,0,0,0.8);}',
       '.opt-tick.on{color:#FFFFFF;font-weight:800;}',
 
       '.opt-badge-loc{width:auto!important;background:rgba(15,18,16,0.76);color:#FFFFFF;font-size:12px;font-weight:700;padding:5px 10px;border-radius:3px;text-align:right;line-height:1.25;}',
       '.opt-badge-loc span{display:block;font-size:10.5px;color:rgba(255,255,255,0.74);font-weight:600;}',
 
-      /* SOLID HIGH-CONTRAST EDITORIAL CARD (MATCHING VIS 2 DNA) */
-      '.opt-card{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(22px,4vh,42px);z-index:9;width:min(410px,calc(100% - 36px))!important;background:#FFFFFF;color:#141413;padding:16px 18px 14px;border-left:4px solid #15803D;box-shadow:0 14px 36px rgba(0,0,0,0.34);transition:border-color .25s;}',
+      /* SOLID HIGH-CONTRAST EDITORIAL CARD (PRIMARY NARRATIVE) */
+      '.opt-card{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(22px,4vh,42px);z-index:9;width:min(435px,calc(100% - 36px))!important;background:#FFFFFF;color:#141413;padding:18px 20px 15px;border-left:5px solid #15803D;box-shadow:0 16px 40px rgba(0,0,0,0.38);transition:border-color .25s;}',
       '.opt-card.amber{border-left-color:#D97706;}',
       '.opt-card.red{border-left-color:#C84020;}',
-      '.opt-card-meta{width:100%!important;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:800;color:#15803D;margin-bottom:4px;font-variant-numeric:tabular-nums;}',
+      '.opt-card-meta{width:100%!important;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:#15803D;margin-bottom:5px;font-variant-numeric:tabular-nums;}',
       '.opt-card.amber .opt-card-meta{color:#B45309;}',
       '.opt-card.red .opt-card-meta{color:#C84020;}',
-      '.opt-card-step{color:#6B6860;font-weight:700;}',
-      '.opt-card-h{font-size:clamp(17px,2vw,20px);font-weight:800;line-height:1.12;color:#141413;margin:0 0 6px;}',
-      '.opt-card-p{font-size:13.5px;line-height:1.38;color:#33322E;margin:0;}',
-      '.opt-card-src{margin-top:8px;padding-top:7px;border-top:1px solid #ECEAE2;font-size:10.5px;font-weight:700;color:#6B6860;display:flex;justify-content:space-between;gap:8px;}',
+      '.opt-card-step{color:#5C5B56;font-weight:700;}',
+      '.opt-card-h{font-size:clamp(18px,2.1vw,22px);font-weight:800;line-height:1.10;color:#141413;margin:0 0 7px;}',
+      '.opt-card-p{font-size:14.5px;line-height:1.40;color:#2D2C29;margin:0;}',
+      '.opt-card-src{margin-top:9px;padding-top:7px;border-top:1px solid #ECEAE2;font-size:11px;font-weight:700;color:#5C5B56;display:flex;justify-content:space-between;gap:8px;}',
 
       /* FINALE INTERACTIVE 2003 x 2026 SPLIT CURTAIN */
       '.opt-split-line{position:absolute;top:0;bottom:0;left:50%;width:2px!important;background:#FFFFFF;z-index:7;box-shadow:0 0 14px rgba(0,0,0,0.65);opacity:0;pointer-events:none;transition:opacity .28s ease;}',
       '.opt-sticky.compare .opt-split-line{opacity:1;}',
-      '.opt-split-knob{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);width:42px!important;height:42px!important;border-radius:50%;background:#FFFFFF;color:#141413;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,0.42);cursor:ew-resize;touch-action:none;pointer-events:auto;user-select:none;}',
-      '.opt-split-lbl{position:absolute;top:40%;transform:translateY(-50%);background:rgba(15,18,16,0.82);color:#FFFFFF;font-size:12px;font-weight:800;padding:4px 9px;border-radius:3px;white-space:nowrap;pointer-events:none;letter-spacing:0.04em;}',
-      '.opt-split-lbl.l{right:28px;}',
-      '.opt-split-lbl.r{left:28px;}',
+      '.opt-split-knob{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);width:44px!important;height:44px!important;border-radius:50%;background:#FFFFFF;color:#141413;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,0.42);cursor:ew-resize;touch-action:none;pointer-events:auto;user-select:none;}',
+      '.opt-split-knob:focus-visible{outline:3px solid #FACC15;outline-offset:3px;}',
+      '.opt-split-lbl{position:absolute;top:42%;transform:translateY(-50%);background:rgba(15,18,16,0.84);color:#FFFFFF;font-size:12px;font-weight:800;padding:4px 9px;border-radius:3px;white-space:nowrap;pointer-events:none;letter-spacing:0.04em;}',
+      '.opt-split-lbl.l{right:30px;}',
+      '.opt-split-lbl.r{left:30px;}',
 
       /* SVG CARTOGRAPHIC OVERLAYS */
       '.opt-map-lbl{font-weight:800;fill:#FFFFFF;paint-order:stroke;stroke:rgba(10,14,12,0.82);stroke-width:4px;pointer-events:none;letter-spacing:0.04em;}',
@@ -94,25 +96,32 @@
       '.opt-poly-tag-bg{fill:rgba(15,18,16,0.86);}',
       '.opt-poly-tag-txt{font-weight:800;fill:#FFFFFF;}',
 
-      /* BOTTOM PROGRESS FILAMENT (NO BUTTONS) */
+      /* BOTTOM PROGRESS FILAMENT (GPU-ONLY SCALEX) */
       '.opt-prog{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,0.16);z-index:11;pointer-events:none;}',
-      '.opt-prog-bar{height:100%;width:0%;background:#FFFFFF;}',
+      '.opt-prog-bar{height:100%;width:100%;background:#FFFFFF;transform-origin:left center;transform:scaleX(0);will-change:transform;}',
 
-      /* MOBILE (< 640px) */
+      /* MOBILE (< 640px): 3-BAND PORTRAIT LAYOUT SO FULL CONSTRUCTION SITE IS VISIBLE! */
       '@media (max-width:639px){',
-      '  .opt-hud{top:68px;left:14px;right:14px;flex-direction:column;gap:4px;}',
+      '  .opt-fade-top,.opt-fade-bot{display:none;}',
+      '  .opt-sticky{display:flex;flex-direction:column;padding-top:58px;}',
+      '  .opt-hud{position:relative;top:auto;left:auto;right:auto;flex-shrink:0;width:100%!important;padding:9px 14px 8px;background:#0B0F0C;flex-direction:column;gap:3px;z-index:8;}',
+      '  .opt-kicker{font-size:10.5px;}',
       '  .opt-yr-row{flex-wrap:wrap;gap:4px 10px;}',
-      '  .opt-yr{font-size:42px;white-space:nowrap;}',
-      '  .opt-sticky.compare .opt-yr{font-size:34px;}',
-      '  .opt-date{font-size:12.5px;}',
-      '  .opt-rail{width:100%!important;margin-top:6px;}',
-      '  .opt-rail-ticks{font-size:10px;}',
+      '  .opt-yr{font-size:34px;white-space:nowrap;}',
+      '  .opt-sticky.compare .opt-yr{font-size:30px;}',
+      '  .opt-date{font-size:12px;}',
+      '  .opt-rail{width:100%!important;margin-top:5px;}',
+      '  .opt-rail-ticks{font-size:10px;margin-top:4px;}',
       '  .opt-badge-loc{display:none;}',
-      '  .opt-card{left:14px;right:14px;bottom:14px;width:auto!important;padding:12px 14px 10px;}',
-      '  .opt-card-h{font-size:16px;}',
-      '  .opt-card-p{font-size:12.5px;line-height:1.34;}',
-      '  .opt-split-knob{top:38%;width:38px!important;height:38px!important;font-size:12px;}',
-      '  .opt-split-lbl{top:38%;}',
+      '  .opt-media-wrap{position:relative;inset:auto;flex:1 1 auto;min-height:270px;width:100%!important;height:auto!important;}',
+      '  .opt-vig{background:linear-gradient(180deg,rgba(8,12,10,0.22) 0%,rgba(8,12,10,0) 22%,rgba(8,12,10,0) 78%,rgba(8,12,10,0.28) 100%);}',
+      '  .opt-card{position:relative;left:auto;right:auto;bottom:auto;flex-shrink:0;width:100%!important;max-width:none;padding:12px 14px 12px;border-left:5px solid #15803D;box-shadow:none;}',
+      '  .opt-card-meta{font-size:11.5px;margin-bottom:3px;}',
+      '  .opt-card-h{font-size:17px;margin:0 0 4px;}',
+      '  .opt-card-p{font-size:13.5px;line-height:1.34;}',
+      '  .opt-card-src{margin-top:7px;padding-top:6px;font-size:10px;}',
+      '  .opt-split-knob{top:50%;width:40px!important;height:40px!important;font-size:12px;}',
+      '  .opt-split-lbl{top:50%;}',
       '  .opt-map-lbl{display:none;}',
       '}'
     ].join('');
@@ -121,6 +130,9 @@
 
   function boot() {
     injectCSS();
+    // Preload all 7 historical frames so crossfading 2003->2026 has zero flicker
+    DATA.frames.forEach(function (f) { var im = new Image(); im.decoding = 'async'; im.src = ASSET_BASE + f.img; });
+
     document.querySelectorAll('[data-opovo-zpa1-passare-tempo]').forEach(function (wrap) {
       wrap.classList.add('opt-root');
       var par = wrap.parentElement;
@@ -156,29 +168,6 @@
         + '<div class="opt-fade-top"></div>'
         + '<div class="opt-track" id="optTrack">'
         + '  <div class="opt-sticky" id="optSticky">'
-        + '    <div class="opt-cam" id="optCam">'
-        + '      <svg class="opt-svg" id="optSvg" viewBox="0 0 ' + DATA.w + ' ' + DATA.h + '" preserveAspectRatio="xMidYMid slice">'
-        + '        <defs>'
-        + '          <clipPath id="optClip2003"><rect id="optClipRect" x="0" y="0" width="0" height="' + DATA.h + '"/></clipPath>'
-        + '        </defs>'
-        +          imgsSvg
-        + '        <image id="optImgCompare03" href="' + ASSET_BASE + frames[0].img + '" x="0" y="0" width="' + DATA.w + '" height="' + DATA.h + '" preserveAspectRatio="none" clip-path="url(#optClip2003)" opacity="0"/>'
-        + '        <g id="optOverlay">'
-        + '          <path id="optFullZpaFill" d="' + DATA.fullZpaD + '" fill="#22C55E" fill-opacity="0.16" stroke="none"/>'
-        + '          <path id="optFullZpaHalo" d="' + DATA.fullZpaD + '" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3.2" stroke-linejoin="round"/>'
-        + '          <path id="optFullZpaStroke" d="' + DATA.fullZpaD + '" fill="none" stroke="#4ADE80" stroke-width="1.7" stroke-dasharray="7,4" stroke-linejoin="round"/>'
-        + '          <path id="optPolyFill" d="' + DATA.polyD + '" fill="#15803D" fill-opacity="0.22" stroke="none"/>'
-        + '          <path id="optPolyHalo" d="' + DATA.polyD + '" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round"/>'
-        + '          <path id="optPolyStroke" d="' + DATA.polyD + '" fill="none" stroke="#22C55E" stroke-width="2.4" stroke-linejoin="round"/>'
-        + '          <line id="optCallLine" x1="' + DATA.polyCx + '" y1="' + (DATA.polyCy - 14) + '" x2="' + (tagX + 76) + '" y2="' + (tagY + 23) + '" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="3,2"/>'
-        + '          <rect id="optPolyTagBg" class="opt-poly-tag-bg" x="' + tagX.toFixed(1) + '" y="' + tagY.toFixed(1) + '" width="152" height="23" rx="3"/>'
-        + '          <text id="optPolyTagTxt" class="opt-poly-tag-txt" x="' + (tagX + 76).toFixed(1) + '" y="' + (tagY + 15.5).toFixed(1) + '" text-anchor="middle" font-size="12.5">Ex-ZPA 1 · 2.010 m²</text>'
-        + '          <text id="optRiverLbl" class="opt-map-sub" x="920" y="512" text-anchor="middle" font-size="14.5">Faixa da ZPA 1 · Rio Passaré (14,37 ha)</text>'
-        + '          <text class="opt-map-lbl" x="935" y="210" text-anchor="middle" font-size="14" transform="rotate(38 935 210)">Av. Dr. Silas Munguba</text>'
-        + '        </g>'
-        + '      </svg>'
-        + '    </div>'
-        + '    <div class="opt-vig"></div>'
         + '    <div class="opt-hud">'
         + '      <div class="opt-yr-blk">'
         + '        <div class="opt-kicker">ITAPERI/PASSARÉ · 23 ANOS EM IMAGENS DE SATÉLITE</div>'
@@ -193,13 +182,38 @@
         + '      </div>'
         + '      <div class="opt-badge-loc">Av. Dr. Silas Munguba, alt. 4820<span>Poligonal de ZPA 1 · PLC nº 0035/2026</span></div>'
         + '    </div>'
-        + '    <div class="opt-split-line" id="optSplitLine">'
-        + '      <div class="opt-split-knob" id="optSplitKnob" role="slider" aria-label="Comparar 2003 e 2026" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50" tabindex="0">◀ ▶</div>'
-        + '      <div class="opt-split-lbl l">2003</div>'
-        + '      <div class="opt-split-lbl r">2026</div>'
+        + '    <div class="opt-media-wrap" id="optMediaWrap">'
+        + '      <div class="opt-cam" id="optCam">'
+        + '        <svg class="opt-svg" id="optSvg" viewBox="0 0 ' + DATA.w + ' ' + DATA.h + '" preserveAspectRatio="xMidYMid slice">'
+        + '          <defs>'
+        + '            <clipPath id="optClip2003"><rect id="optClipRect" x="0" y="0" width="0" height="' + DATA.h + '"/></clipPath>'
+        + '          </defs>'
+        +            imgsSvg
+        + '          <image id="optImgCompare03" href="' + ASSET_BASE + frames[0].img + '" x="0" y="0" width="' + DATA.w + '" height="' + DATA.h + '" preserveAspectRatio="none" clip-path="url(#optClip2003)" opacity="0"/>'
+        + '          <g id="optOverlay">'
+        + '            <path id="optFullZpaFill" d="' + DATA.fullZpaD + '" fill="#22C55E" fill-opacity="0.16" stroke="none"/>'
+        + '            <path id="optFullZpaHalo" d="' + DATA.fullZpaD + '" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3.2" stroke-linejoin="round"/>'
+        + '            <path id="optFullZpaStroke" d="' + DATA.fullZpaD + '" fill="none" stroke="#4ADE80" stroke-width="1.7" stroke-dasharray="7,4" stroke-linejoin="round"/>'
+        + '            <path id="optPolyFill" d="' + DATA.polyD + '" fill="#15803D" fill-opacity="0.22" stroke="none"/>'
+        + '            <path id="optPolyHalo" d="' + DATA.polyD + '" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round"/>'
+        + '            <path id="optPolyStroke" d="' + DATA.polyD + '" fill="none" stroke="#22C55E" stroke-width="2.4" stroke-linejoin="round"/>'
+        + '            <line id="optCallLine" x1="' + DATA.polyCx + '" y1="' + (DATA.polyCy - 14) + '" x2="' + (tagX + 76) + '" y2="' + (tagY + 23) + '" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="3,2"/>'
+        + '            <rect id="optPolyTagBg" class="opt-poly-tag-bg" x="' + tagX.toFixed(1) + '" y="' + tagY.toFixed(1) + '" width="152" height="23" rx="3"/>'
+        + '            <text id="optPolyTagTxt" class="opt-poly-tag-txt" x="' + (tagX + 76).toFixed(1) + '" y="' + (tagY + 15.5).toFixed(1) + '" text-anchor="middle" font-size="12.5">Ex-ZPA 1 · 2.010 m²</text>'
+        + '            <text id="optRiverLbl" class="opt-map-sub" x="920" y="512" text-anchor="middle" font-size="14.5">Faixa da ZPA 1 · Rio Passaré (14,37 ha)</text>'
+        + '            <text class="opt-map-lbl" x="935" y="210" text-anchor="middle" font-size="14" transform="rotate(38 935 210)">Av. Dr. Silas Munguba</text>'
+        + '          </g>'
+        + '        </svg>'
+        + '      </div>'
+        + '      <div class="opt-vig"></div>'
+        + '      <div class="opt-split-line" id="optSplitLine">'
+        + '        <div class="opt-split-knob" id="optSplitKnob" role="slider" aria-label="Comparar 2003 e 2026" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50" tabindex="0">◀ ▶</div>'
+        + '        <div class="opt-split-lbl l">2003</div>'
+        + '        <div class="opt-split-lbl r">2026</div>'
+        + '      </div>'
         + '    </div>'
         + '    <div class="opt-card" id="optCard">'
-        + '      <div class="opt-card-meta"><span id="optCardTag">28 de julho de 2003</span><span class="opt-card-step" id="optCardStep">1 de 7</span></div>'
+        + '      <div class="opt-card-meta"><span id="optCardTag">28 de julho de 2003</span><span class="opt-card-step" id="optCardStep">1 de 7 · Continue rolando ↓</span></div>'
         + '      <h3 class="opt-card-h" id="optCardH"></h3>'
         + '      <p class="opt-card-p" id="optCardP"></p>'
         + '      <div class="opt-card-src"><span>Imagens históricas: Google Earth (2003–2026)</span><span>Central de Dados O POVO+</span></div>'
@@ -211,6 +225,7 @@
 
       var track = wrap.querySelector('#optTrack');
       var sticky = wrap.querySelector('#optSticky');
+      var mediaWrap = wrap.querySelector('#optMediaWrap');
       var cam = wrap.querySelector('#optCam');
       var svg = wrap.querySelector('#optSvg');
       var imgEls = wrap.querySelectorAll('.opt-frame');
@@ -244,28 +259,28 @@
         var tagTxt = wrap.querySelector('#optPolyTagTxt');
         var callLine = wrap.querySelector('#optCallLine');
         if (mob) {
-          // Center cleanly around polygon centroid (~715, 435) with river + callout + polygon clearly above bottom card
-          svg.setAttribute('viewBox', '515 95 385 535');
+          // Wide mobile viewBox showing ENTIRE warehouse construction (2003->2026) + Passaré River + ZPA 1 corridor + 2.010 m² cutout!
+          svg.setAttribute('viewBox', '380 0 560 630');
           if (tagBg && tagTxt && callLine) {
-            var mw = 138;
+            var mw = 178;
             var mx = DATA.polyCx - mw / 2;
-            var my = DATA.polyCy - 60;
+            var my = DATA.polyCy - 66;
             tagBg.setAttribute('x', mx.toFixed(1));
             tagBg.setAttribute('y', my.toFixed(1));
             tagBg.setAttribute('width', String(mw));
-            tagBg.setAttribute('height', '22');
+            tagBg.setAttribute('height', '26');
             tagTxt.setAttribute('x', DATA.polyCx.toFixed(1));
-            tagTxt.setAttribute('y', (my + 15).toFixed(1));
+            tagTxt.setAttribute('y', (my + 17.5).toFixed(1));
             tagTxt.textContent = 'Ex-ZPA 1 · 2.010 m²';
-            tagTxt.setAttribute('font-size', '11.5');
+            tagTxt.setAttribute('font-size', '15');
             callLine.setAttribute('x2', DATA.polyCx.toFixed(1));
-            callLine.setAttribute('y2', (my + 22).toFixed(1));
+            callLine.setAttribute('y2', (my + 26).toFixed(1));
           }
           if (riverLbl) {
-            riverLbl.setAttribute('x', DATA.polyCx.toFixed(1));
-            riverLbl.setAttribute('y', '514');
-            riverLbl.textContent = 'Faixa da ZPA 1 · Rio Passaré';
-            riverLbl.setAttribute('font-size', '12');
+            riverLbl.setAttribute('x', '670');
+            riverLbl.setAttribute('y', '532');
+            riverLbl.textContent = 'Faixa da ZPA 1 · Rio Passaré (14,37 ha)';
+            riverLbl.setAttribute('font-size', '15.5');
           }
         } else {
           svg.setAttribute('viewBox', '0 0 ' + DATA.w + ' ' + DATA.h);
@@ -305,7 +320,7 @@
         splitKnob.setAttribute('aria-valuenow', String(Math.round(curSplitPct)));
         var vb = svg.getAttribute('viewBox').split(' ').map(Number);
         var sr = svg.getBoundingClientRect();
-        var stageR = sticky.getBoundingClientRect();
+        var stageR = (mediaWrap || sticky).getBoundingClientRect();
         var screenX = stageR.left + (curSplitPct / 100) * stageR.width;
         var scaleX = sr.width / vb[2];
         var scaleY = sr.height / vb[3];
@@ -318,7 +333,7 @@
       }
 
       function onDragMove(clientX) {
-        var r = sticky.getBoundingClientRect();
+        var r = (mediaWrap || sticky).getBoundingClientRect();
         if (!r.width) return;
         var pct = ((clientX - r.left) / r.width) * 100;
         userSplitPct = Math.max(8, Math.min(92, pct));
@@ -336,15 +351,17 @@
       });
       window.addEventListener('pointerup', function () { dragging = false; });
       splitKnob.addEventListener('keydown', function (ev) {
-        if (ev.key === 'ArrowLeft') { userSplitPct = (userSplitPct === null ? curSplitPct : userSplitPct) - 5; setSplitPosition(userSplitPct); }
-        if (ev.key === 'ArrowRight') { userSplitPct = (userSplitPct === null ? curSplitPct : userSplitPct) + 5; setSplitPosition(userSplitPct); }
+        if (ev.key === 'ArrowLeft') { ev.preventDefault(); userSplitPct = (userSplitPct === null ? curSplitPct : userSplitPct) - 5; setSplitPosition(userSplitPct); }
+        else if (ev.key === 'ArrowRight') { ev.preventDefault(); userSplitPct = (userSplitPct === null ? curSplitPct : userSplitPct) + 5; setSplitPosition(userSplitPct); }
+        else if (ev.key === 'Home') { ev.preventDefault(); userSplitPct = 8; setSplitPosition(userSplitPct); }
+        else if (ev.key === 'End') { ev.preventDefault(); userSplitPct = 92; setSplitPosition(userSplitPct); }
       });
 
       var N = frames.length;
 
       function renderProgress(p) {
         p = Math.max(0, Math.min(1, p));
-        progBar.style.width = (p * 100).toFixed(2) + '%';
+        progBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
 
         var inCompare = p >= 0.82;
         var evoP = Math.min(1, p / 0.82);
@@ -355,7 +372,9 @@
         polyStroke.style.strokeDashoffset = dashOff.toFixed(1);
         polyFill.setAttribute('fill-opacity', (0.20 * drawT).toFixed(3));
 
-        var camScale = inCompare ? 1.08 : (1.00 + evoP * 0.08);
+        var isMobCam = (window.innerWidth || 1000) < 640;
+        var maxZoom = isMobCam ? 0.03 : 0.08;
+        var camScale = inCompare ? (1.00 + maxZoom) : (1.00 + evoP * maxZoom);
         cam.style.transform = 'scale(' + camScale.toFixed(4) + ')';
 
         var fPos = evoP * (N - 1);
@@ -384,7 +403,7 @@
         var fillCol = isRed ? '#C84020' : (isAmber ? '#D97706' : '#15803D');
         polyStroke.setAttribute('stroke', strokeCol);
         polyFill.setAttribute('fill', fillCol);
-        railFill.style.width = (evoP * 100).toFixed(1) + '%';
+        railFill.style.transform = 'scaleX(' + evoP.toFixed(4) + ')';
         railFill.style.background = isRed ? '#F97316' : '#4ADE80';
 
         tickEls.forEach(function (t, ti) {
@@ -418,7 +437,7 @@
             dateEl.textContent = f.date;
             cardEl.className = 'opt-card' + (f.tone === 'red' ? ' red' : (f.tone === 'amber' ? ' amber' : ''));
             cardTag.textContent = f.date;
-            cardStep.textContent = (activeIdx + 1) + ' de ' + N;
+            cardStep.textContent = (activeIdx + 1) + ' de ' + N + ' · Continue rolando ↓';
             cardH.textContent = f.title;
             cardP.textContent = f.body;
           }

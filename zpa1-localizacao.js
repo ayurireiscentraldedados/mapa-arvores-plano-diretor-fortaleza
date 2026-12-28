@@ -47,6 +47,7 @@
       '.opl-chips{width:100%!important;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:9px;}',
       '.opl-chip{width:auto!important;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:#F2F1EC;color:#2D2C29;font-size:12.5px;font-weight:700;padding:5px 11px;cursor:pointer;line-height:1.1;transition:background .16s,color .16s;}',
       '.opl-chip:hover{background:#E6E4DC;color:#141413;}',
+      '.opl-chip:focus-visible,.opl-back-btn:focus-visible,.opl-pop-close:focus-visible,.opl-nbtn:focus-visible,.opl-gmaps:focus-visible,.opl-pin:focus-visible{outline:3px solid #141413;outline-offset:2px;}',
       '.opl-chip-dot{width:8px!important;height:8px!important;border-radius:50%;flex-shrink:0;}',
       '.opl-chip.on{background:#15803D;color:#FFFFFF;}',
       '.opl-chip.low.on{background:#C84020;color:#FFFFFF;}',
@@ -78,24 +79,26 @@
       '.opl-stage.has-pop .opl-attr{opacity:0;}',
 
       /* LEAN FLOATING POPUP DIRECTLY OVER THE MAP */
-      '.opl-pop{position:absolute;top:14px;right:14px;width:305px!important;max-width:calc(100% - 28px);max-height:calc(100% - 28px);z-index:8;background:rgba(255,255,255,0.98);border:0;border-left:4px solid #15803D;border-radius:8px;box-shadow:0 14px 36px rgba(15,23,42,0.22);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateX(16px);pointer-events:none;transition:opacity .24s ease,transform .26s cubic-bezier(.22,.61,.36,1);}',
+      '.opl-pop{position:absolute;top:14px;right:14px;width:320px!important;max-width:calc(100% - 28px);max-height:calc(100% - 28px);z-index:8;background:rgba(255,255,255,0.98);border:0;border-left:5px solid #15803D;border-radius:8px;box-shadow:0 16px 40px rgba(15,23,42,0.24);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateX(16px);pointer-events:none;transition:opacity .24s ease,transform .26s cubic-bezier(.22,.61,.36,1);}',
       '.opl-pop.low{border-left-color:#C84020;}',
       '.opl-stage.has-pop .opl-pop{opacity:1;transform:translateX(0);pointer-events:auto;}',
 
       '.opl-pop-sat{position:relative;width:100%!important;height:142px;flex-shrink:0;background:#0B0F0C;overflow:hidden;}',
       '.opl-pop-sat svg{width:100%;height:100%;display:block;}',
       '.opl-pop-sat-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.26) 0%,rgba(0,0,0,0) 42%,rgba(0,0,0,0.62) 100%);pointer-events:none;}',
-      '.opl-pop-close{position:absolute;top:8px;right:8px;z-index:3;width:28px!important;height:28px!important;border:0;border-radius:50%;background:rgba(20,20,19,0.72);color:#FFFFFF;font-size:17px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;}',
+      '.opl-pop-close{position:absolute;top:8px;right:8px;z-index:3;width:30px!important;height:30px!important;border:0;border-radius:50%;background:rgba(20,20,19,0.72);color:#FFFFFF;font-size:17px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;}',
       '.opl-pop-close:hover{background:#141413;}',
       '.opl-pop-badges{position:absolute;bottom:8px;left:10px;right:10px;z-index:2;width:auto!important;display:flex;align-items:center;justify-content:space-between;gap:6px;pointer-events:none;}',
-      '.opl-pop-ztag{width:auto!important;background:rgba(20,20,19,0.84);color:#FFFFFF;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:4px;letter-spacing:0.03em;}',
-      '.opl-veto{width:auto!important;background:#FEF3C7;color:#92400E;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:4px;white-space:nowrap;}',
+      '.opl-pop-ztag{width:auto!important;background:rgba(20,20,19,0.84);color:#FFFFFF;font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px;letter-spacing:0.03em;}',
+      '.opl-veto{width:auto!important;background:#FEF3C7;color:#92400E;font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px;white-space:nowrap;}',
 
-      '.opl-pop-body{width:100%!important;padding:12px 14px 11px;display:flex;flex-direction:column;overflow-y:auto;}',
-      '.opl-pop-title{font-size:18px;font-weight:800;line-height:1.08;color:#141413;}',
-      '.opl-pop-sub{font-size:11.5px;font-weight:700;color:#6B6860;margin-top:2px;}',
-      '.opl-pop-addr{width:100%!important;margin-top:8px;font-size:13.5px;line-height:1.38;color:#2D2C29;}',
+      '.opl-pop-body{width:100%!important;padding:13px 15px 12px;display:flex;flex-direction:column;overflow-y:auto;}',
+      '.opl-pop-title{font-size:19px;font-weight:800;line-height:1.08;color:#141413;}',
+      '.opl-pop-sub{font-size:12px;font-weight:700;color:#6B6860;margin-top:3px;}',
+      '.opl-pop-addr{width:100%!important;margin-top:8px;font-size:14px;line-height:1.38;color:#2D2C29;}',
       '.opl-pop-addr strong{color:#141413;font-weight:800;}',
+      '.opl-pop-cue{margin-top:7px;font-size:11.5px;font-weight:700;color:#15803D;}',
+      '.opl-pop.low .opl-pop-cue{color:#C84020;}',
 
       '.opl-pop-foot{width:100%!important;margin-top:10px;padding-top:8px;border-top:1px solid #EFECE4;display:flex;align-items:center;justify-content:space-between;gap:8px;}',
       '.opl-pop-nav{width:auto!important;display:inline-flex;align-items:center;gap:4px;}',
@@ -117,9 +120,9 @@
       '.opl-callout-bg{fill:rgba(255,255,255,0.96);filter:drop-shadow(0 2px 4px rgba(15,23,42,0.18));}',
       '.opl-callout-txt{font-weight:800;fill:#141413;}',
 
-      /* SUBTLE PROGRESS BAR + BORDERLESS LEGEND */
-      '.opl-prog{width:100%!important;height:2px;background:#ECEAE2;margin-top:8px;overflow:hidden;}',
-      '.opl-prog-bar{height:100%;width:0%;background:#15803D;transition:width .12s linear,background .2s;}',
+      /* SUBTLE PROGRESS BAR (GPU-ONLY SCALEX) + BORDERLESS LEGEND */
+      '.opl-prog{width:100%!important;height:3px;background:#ECEAE2;margin-top:8px;overflow:hidden;border-radius:2px;}',
+      '.opl-prog-bar{height:100%;width:100%;background:#15803D;transform-origin:left center;transform:scaleX(0);will-change:transform;transition:background .2s;}',
       '.opl-foot{width:100%!important;margin-top:7px;font-size:11.5px;font-weight:700;color:#6B6860;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 14px;}',
       '.opl-leg-grp{width:auto!important;display:flex!important;flex-wrap:wrap;gap:6px 12px;align-items:center;}',
       '.opl-leg-i{width:auto!important;display:inline-flex!important;align-items:center;gap:5px;color:#45433E;visibility:visible!important;opacity:1!important;}',
@@ -184,6 +187,11 @@
 
   function boot() {
     injectCSS();
+    // Preload all 4 z=16 street zoom maps + 4 satellite cutouts so transitions are instant
+    DATA.sites.forEach(function (s) {
+      var im1 = new Image(); im1.decoding = 'async'; im1.src = ASSET_BASE + s.zoomImg;
+      var im2 = new Image(); im2.decoding = 'async'; im2.src = ASSET_BASE + s.satImg;
+    });
     document.querySelectorAll('[data-opovo-zpa1-localizacao]').forEach(function (wrap) {
       wrap.classList.add('opl-root');
       var par = wrap.parentElement;
@@ -452,6 +460,7 @@
           + '  <div class="opl-pop-title">' + s.nome + '</div>'
           + '  <div class="opl-pop-sub">' + s.sub + '</div>'
           + '  <div class="opl-pop-addr"><strong>Endereço:</strong> ' + s.endereco + ' · CEP ' + s.cep + '<br><strong>Referência:</strong> ' + s.referencia + '</div>'
+          + (s.num < 4 ? '  <div class="opl-pop-cue">Continue rolando para ver o próximo terreno ↓</div>' : '  <div class="opl-pop-cue">Fim do roteiro dos 4 terrenos</div>')
           + '  <div class="opl-pop-foot">'
           + '    <div class="opl-pop-nav">'
           + '      <button type="button" class="opl-nbtn" id="oplPrev" aria-label="Área anterior">‹</button>'
@@ -509,6 +518,12 @@
         });
       });
 
+      window.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && activeNum !== null) {
+          scrollToStage(0);
+        }
+      });
+
       var rafPending = false;
       function updateFromScroll() {
         rafPending = false;
@@ -517,7 +532,7 @@
         var span = Math.max(1, r.height - vh);
         var p = Math.max(0, Math.min(1, -r.top / span));
         if (progBar) {
-          progBar.style.width = (p * 100).toFixed(1) + '%';
+          progBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
           progBar.style.background = (p >= 0.58) ? '#C84020' : '#15803D';
         }
         // 5-stage scroll tour: 0..0.15 RMF -> 0.15..0.36 Cajazeiras -> 0.36..0.58 Benjamim -> 0.58..0.79 Osmani -> 0.79..1.00 Itaperi

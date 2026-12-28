@@ -79,14 +79,19 @@
       '.ope-scale-pill b{display:block;font-size:20px;font-weight:800;color:#141413;line-height:1.05;}',
 
       '.ope-bot{position:relative;z-index:3;width:100%!important;max-width:1080px;margin:0 auto;padding:0 32px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none;}',
-      '.ope-cap{width:auto!important;max-width:540px;background:rgba(255,255,255,0.96);border-left:4px solid #141413;padding:10px 15px 9px;pointer-events:none;}',
+      '.ope-cap{width:auto!important;max-width:580px;background:rgba(255,255,255,0.98);border-left:5px solid #141413;padding:13px 18px 11px;box-shadow:0 10px 28px rgba(20,20,19,0.08);pointer-events:none;}',
       '.ope-cap.green{border-left-color:#15803D;}',
       '.ope-cap.warn{border-left-color:#C84020;}',
-      '.ope-cap-t{font-size:16.5px;font-weight:800;color:#141413;line-height:1.14;margin-bottom:3px;}',
-      '.ope-cap-p{font-size:14.5px;color:#2D2C29;line-height:1.38;}',
+      '.ope-cap-step{font-size:11.5px;font-weight:800;color:#6B6860;margin-bottom:3px;letter-spacing:0.02em;}',
+      '.ope-cap.green .ope-cap-step{color:#15803D;}',
+      '.ope-cap.warn .ope-cap-step{color:#C84020;}',
+      '.ope-cap-t{font-size:18.5px;font-weight:800;color:#141413;line-height:1.12;margin-bottom:4px;}',
+      '.ope-cap-p{font-size:15.5px;color:#2D2C29;line-height:1.40;}',
       '.ope-cap-p strong{color:#141413;font-weight:800;}',
-      '.ope-bar{width:100%!important;height:2px;background:#E5E2D9;border-radius:1px;overflow:hidden;margin-top:9px;}',
-      '.ope-bar-f{height:100%;width:0%;background:#141413;}',
+      '.ope-bar{width:100%!important;height:3px;background:#E5E2D9;border-radius:2px;overflow:hidden;margin-top:10px;}',
+      '.ope-bar-f{height:100%;width:100%;background:#141413;transform-origin:left center;transform:scaleX(0);will-change:transform;}',
+      '.ope-cap.green .ope-bar-f{background:#15803D;}',
+      '.ope-cap.warn .ope-bar-f{background:#C84020;}',
       '.ope-credit{width:auto!important;font-size:11.5px;font-weight:700;color:#6B6860;text-align:right;}',
 
       '@media (max-width:767px){',
@@ -94,7 +99,9 @@
       '  .ope-scale-pill{text-align:left;border-left:2px solid #141413;padding-left:8px;font-size:11.5px;}',
       '  .ope-scale-pill b{font-size:16px;}',
       '  .ope-bot{padding:0 14px 14px;flex-direction:column;align-items:stretch;gap:6px;}',
-      '  .ope-cap{max-width:100%;padding:9px 12px;}',
+      '  .ope-cap{max-width:100%;padding:10px 13px 9px;}',
+      '  .ope-cap-t{font-size:16.5px;}',
+      '  .ope-cap-p{font-size:13.8px;}',
       '  .ope-credit{text-align:left;font-size:10.5px;}',
       '}'
     ].join('');
@@ -138,6 +145,7 @@
         + '    </div>'
         + '    <div class="ope-bot">'
         + '      <div class="ope-cap" id="opeCap">'
+        + '        <div class="ope-cap-step" id="opeCapStep">Etapa 1 de 3 · Continue rolando ↓</div>'
         + '        <div class="ope-cap-t" id="opeCapT">Tamanho real comparado</div>'
         + '        <div class="ope-cap-p" id="opeCapP">Cajazeiras sozinha ocupa mais da metade de toda a área (<strong>24.169 m²</strong>) e reúne <strong>106 das 153 árvores</strong>.</div>'
         + '        <div class="ope-bar"><div class="ope-bar-f" id="opeBar"></div></div>'
@@ -150,6 +158,7 @@
       var cv = wrap.querySelector('.ope-canvas');
       var ctx = cv.getContext('2d');
       var elCap = wrap.querySelector('#opeCap');
+      var elCapStep = wrap.querySelector('#opeCapStep');
       var elCapT = wrap.querySelector('#opeCapT');
       var elCapP = wrap.querySelector('#opeCapP');
       var elMet = wrap.querySelector('#opeMetric');
@@ -594,24 +603,27 @@
           ctx.restore();
         }
 
-        // Update top-right scale pill, progress bar & bottom editorial caption
-        if (elBar) elBar.style.width = (p * 100).toFixed(1) + '%';
+        // Update top-right scale pill, GPU progress bar & bottom editorial caption
+        if (elBar) elBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
         if (p < 0.32) {
           elMet.textContent = '46.199 m²';
           elMetS.textContent = 'Área total · 153 árvores';
           elCap.className = 'ope-cap';
+          if (elCapStep) elCapStep.textContent = 'Etapa 1 de 3 · Continue rolando ↓';
           elCapT.textContent = 'A diferença física entre os quatro terrenos';
           elCapP.innerHTML = 'Na mesma escala, <strong>Cajazeiras (24.169 m²)</strong> é doze vezes maior que o trecho do <strong>Itaperi/Passaré (2.010 m²)</strong> e concentra quase 70% de todas as árvores.';
         } else if (p < 0.70) {
           elMet.textContent = '6,5 campos';
           elMetS.textContent = '2,0 campos verdes + 4,5 ocupados';
           elCap.className = 'ope-cap green';
+          if (elCapStep) elCapStep.textContent = 'Etapa 2 de 3 · Continue rolando ↓';
           elCapT.textContent = 'Equivalente a 6,5 campos de futebol oficiais';
           elCapP.innerHTML = 'Cada campo oficial tem <strong>7.140 m²</strong> (105m × 68m). Os quatro terrenos de ZPA 1 somam <strong>6,5 campos</strong>, sendo <strong>2,0 campos inteiros</strong> cobertos por vegetação viva.';
         } else {
           elMet.textContent = '47 árvores';
           elMetS.textContent = 'Seguem sem ZPA 1 após o veto';
           elCap.className = 'ope-cap warn';
+          if (elCapStep) elCapStep.textContent = 'Etapa 3 de 3 · Fim do comparativo';
           elCapT.textContent = 'O que o veto protege e o que continua sem ZPA 1';
           elCapP.innerHTML = 'Com o veto anunciado em <strong>Cajazeiras (106 árvores)</strong>, os outros três recortes somam <strong>22.030 m²</strong> e <strong>47 árvores</strong> fora da proteção ambiental.';
         }
