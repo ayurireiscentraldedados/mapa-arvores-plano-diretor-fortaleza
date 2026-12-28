@@ -7,6 +7,19 @@
   var IS_LOCAL = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   var ASSET_BASE = IS_LOCAL ? "./" : REMOTE_BASE;
 
+  function unlockStickyAncestors(el) {
+    var cur = el ? el.parentElement : null;
+    while (cur && cur !== document.body && cur !== document.documentElement) {
+      var cs = window.getComputedStyle(cur);
+      if (cs.overflow === 'hidden' || cs.overflowY === 'hidden' || cs.overflowY === 'auto' || cs.overflowY === 'scroll') {
+        cur.style.setProperty('overflow', 'visible', 'important');
+      } else if (cs.overflowX === 'hidden') {
+        cur.style.setProperty('overflow-x', 'clip', 'important');
+      }
+      cur = cur.parentElement;
+    }
+  }
+
   function injectCSS() {
     if (!document.getElementById('opl-fnt')) {
       var lk = document.createElement('link');
@@ -18,29 +31,32 @@
     var st = document.createElement('style');
     st.id = 'opl-css';
     st.textContent = [
-      /* BORDERLESS, INLINE WITH ARTICLE TEXT COLUMN */
+      /* BORDERLESS, INLINE WITH ARTICLE TEXT COLUMN, PINNED SCROLL TOUR */
       '.opl-root{position:relative;width:100%!important;max-width:100%!important;margin:30px 0;background:transparent;color:#141413;font-family:"Roboto Condensed",Arial,sans-serif;box-sizing:border-box;border:0;padding:0;}',
       '.opl-root *{box-sizing:border-box;font-family:"Roboto Condensed",Arial,sans-serif;}',
       '[data-opovo-zpa1-localizacao] div{width:auto;}',
 
-      '.opl-head{width:100%!important;margin-bottom:12px;}',
-      '.opl-h{font-size:clamp(22px,2.8vw,28px);font-weight:800;line-height:1.06;color:#141413;margin:0 0 5px;}',
-      '.opl-sub{font-size:14.5px;color:#45433E;line-height:1.38;margin:0 0 10px;}',
+      '.opl-track{position:relative;width:100%!important;height:430vh;}',
+      '.opl-sticky{position:sticky;top:76px;width:100%!important;padding:4px 0 8px;background:#FFFFFF;}',
+
+      '.opl-head{width:100%!important;margin-bottom:8px;}',
+      '.opl-h{font-size:clamp(21px,2.5vw,26px);font-weight:800;line-height:1.06;color:#141413;margin:0 0 4px;}',
+      '.opl-sub{font-size:14px;color:#45433E;line-height:1.34;margin:0 0 8px;}',
 
       /* BORDERLESS QUICK-SELECT CHIPS */
-      '.opl-chips{width:100%!important;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;}',
-      '.opl-chip{width:auto!important;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:#F2F1EC;color:#2D2C29;font-size:13px;font-weight:700;padding:6px 12px;cursor:pointer;line-height:1.1;transition:background .16s,color .16s;}',
+      '.opl-chips{width:100%!important;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:9px;}',
+      '.opl-chip{width:auto!important;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:#F2F1EC;color:#2D2C29;font-size:12.5px;font-weight:700;padding:5px 11px;cursor:pointer;line-height:1.1;transition:background .16s,color .16s;}',
       '.opl-chip:hover{background:#E6E4DC;color:#141413;}',
       '.opl-chip-dot{width:8px!important;height:8px!important;border-radius:50%;flex-shrink:0;}',
       '.opl-chip.on{background:#15803D;color:#FFFFFF;}',
       '.opl-chip.low.on{background:#C84020;color:#FFFFFF;}',
       '.opl-chip.on .opl-chip-dot{background:#FFFFFF!important;}',
 
-      /* BORDERLESS CARTOGRAPHIC STAGE */
-      '.opl-stage{position:relative;width:100%!important;aspect-ratio:1400/880;background:#E5EAEF;border:0;border-radius:8px;overflow:hidden;}',
+      /* BORDERLESS CARTOGRAPHIC STAGE (FITS CLEANLY INSIDE VIEWPORT BELOW NAVBAR) */
+      '.opl-stage{position:relative;width:100%!important;height:min(520px,calc(100dvh - 235px));min-height:360px;background:#E5EAEF;border:0;border-radius:8px;overflow:hidden;}',
       '.opl-svg{width:100%;height:100%;display:block;}',
 
-      /* CRISP REAL Z=15 STREET-LEVEL ZOOM LAYER */
+      /* CRISP REAL Z=16 STREET-LEVEL ZOOM LAYER */
       '.opl-zlayer{position:absolute;inset:0;z-index:3;opacity:0;transform:scale(0.96);pointer-events:none;transition:opacity .32s ease,transform .36s cubic-bezier(.22,.61,.36,1);background:#E5EAEF;}',
       '.opl-stage.has-pop .opl-zlayer{opacity:1;transform:scale(1);pointer-events:auto;}',
       '.opl-zlayer svg{width:100%;height:100%;display:block;}',
@@ -50,6 +66,9 @@
       '.opl-stage.has-pop .opl-back-btn{opacity:1;transform:translateY(0);pointer-events:auto;}',
       '.opl-back-btn:hover{background:#FFFFFF;}',
 
+      '.opl-scroll-cue{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:6;width:auto!important;background:rgba(20,20,19,0.84);color:#FFFFFF;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;pointer-events:none;white-space:nowrap;transition:opacity .22s;}',
+      '.opl-stage.has-pop .opl-scroll-cue{opacity:0;}',
+
       '.opl-scale-box{position:absolute;bottom:12px;left:12px;z-index:5;width:auto!important;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.92);backdrop-filter:blur(6px);border:0;border-radius:6px;padding:4px 9px;box-shadow:0 2px 8px rgba(15,23,42,0.12);pointer-events:none;transition:opacity .2s;}',
       '.opl-north{width:auto!important;font-size:10.5px;font-weight:800;color:#141413;line-height:1;padding-right:6px;border-right:1px solid rgba(20,20,19,0.16);}',
       '.opl-scale-wrap{width:auto!important;display:flex;flex-direction:column;gap:2px;}',
@@ -58,11 +77,12 @@
       '.opl-attr{position:absolute;bottom:12px;right:12px;z-index:4;width:auto!important;background:rgba(255,255,255,0.88);border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;color:#5C5B56;pointer-events:none;transition:opacity .2s;}',
       '.opl-stage.has-pop .opl-attr{opacity:0;}',
 
-      /* LEAN FLOATING POPUP DIRECTLY OVER THE MAP (COMPACT AUTO-HEIGHT ON DESKTOP) */
-      '.opl-pop{position:absolute;top:14px;right:14px;width:300px!important;max-width:calc(100% - 28px);max-height:calc(100% - 28px);z-index:8;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:0;border-radius:10px;box-shadow:0 14px 36px rgba(15,23,42,0.22);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateX(16px);pointer-events:none;transition:opacity .24s ease,transform .26s cubic-bezier(.22,.61,.36,1);}',
+      /* LEAN FLOATING POPUP DIRECTLY OVER THE MAP */
+      '.opl-pop{position:absolute;top:14px;right:14px;width:305px!important;max-width:calc(100% - 28px);max-height:calc(100% - 28px);z-index:8;background:rgba(255,255,255,0.98);border:0;border-left:4px solid #15803D;border-radius:8px;box-shadow:0 14px 36px rgba(15,23,42,0.22);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateX(16px);pointer-events:none;transition:opacity .24s ease,transform .26s cubic-bezier(.22,.61,.36,1);}',
+      '.opl-pop.low{border-left-color:#C84020;}',
       '.opl-stage.has-pop .opl-pop{opacity:1;transform:translateX(0);pointer-events:auto;}',
 
-      '.opl-pop-sat{position:relative;width:100%!important;height:146px;flex-shrink:0;background:#0B0F0C;overflow:hidden;}',
+      '.opl-pop-sat{position:relative;width:100%!important;height:142px;flex-shrink:0;background:#0B0F0C;overflow:hidden;}',
       '.opl-pop-sat svg{width:100%;height:100%;display:block;}',
       '.opl-pop-sat-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.26) 0%,rgba(0,0,0,0) 42%,rgba(0,0,0,0.62) 100%);pointer-events:none;}',
       '.opl-pop-close{position:absolute;top:8px;right:8px;z-index:3;width:28px!important;height:28px!important;border:0;border-radius:50%;background:rgba(20,20,19,0.72);color:#FFFFFF;font-size:17px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;}',
@@ -71,13 +91,13 @@
       '.opl-pop-ztag{width:auto!important;background:rgba(20,20,19,0.84);color:#FFFFFF;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:4px;letter-spacing:0.03em;}',
       '.opl-veto{width:auto!important;background:#FEF3C7;color:#92400E;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:4px;white-space:nowrap;}',
 
-      '.opl-pop-body{width:100%!important;padding:12px 14px 12px;display:flex;flex-direction:column;overflow-y:auto;}',
-      '.opl-pop-title{font-size:17.5px;font-weight:800;line-height:1.08;color:#141413;}',
+      '.opl-pop-body{width:100%!important;padding:12px 14px 11px;display:flex;flex-direction:column;overflow-y:auto;}',
+      '.opl-pop-title{font-size:18px;font-weight:800;line-height:1.08;color:#141413;}',
       '.opl-pop-sub{font-size:11.5px;font-weight:700;color:#6B6860;margin-top:2px;}',
-      '.opl-pop-addr{width:100%!important;margin-top:8px;font-size:13px;line-height:1.38;color:#2D2C29;}',
+      '.opl-pop-addr{width:100%!important;margin-top:8px;font-size:13.5px;line-height:1.38;color:#2D2C29;}',
       '.opl-pop-addr strong{color:#141413;font-weight:800;}',
 
-      '.opl-pop-foot{width:100%!important;margin-top:11px;padding-top:9px;border-top:1px solid #EFECE4;display:flex;align-items:center;justify-content:space-between;gap:8px;}',
+      '.opl-pop-foot{width:100%!important;margin-top:10px;padding-top:8px;border-top:1px solid #EFECE4;display:flex;align-items:center;justify-content:space-between;gap:8px;}',
       '.opl-pop-nav{width:auto!important;display:inline-flex;align-items:center;gap:4px;}',
       '.opl-nbtn{width:26px!important;height:26px!important;border:0;border-radius:50%;background:#F2F1EC;color:#141413;font-size:15px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;}',
       '.opl-nbtn:hover{background:#E2E0D8;}',
@@ -97,33 +117,37 @@
       '.opl-callout-bg{fill:rgba(255,255,255,0.96);filter:drop-shadow(0 2px 4px rgba(15,23,42,0.18));}',
       '.opl-callout-txt{font-weight:800;fill:#141413;}',
 
-      /* SUBTLE BORDERLESS LEGEND + CREDIT LINE */
-      '.opl-foot{width:100%!important;margin-top:9px;font-size:11.5px;font-weight:700;color:#6B6860;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 14px;}',
+      /* SUBTLE PROGRESS BAR + BORDERLESS LEGEND */
+      '.opl-prog{width:100%!important;height:2px;background:#ECEAE2;margin-top:8px;overflow:hidden;}',
+      '.opl-prog-bar{height:100%;width:0%;background:#15803D;transition:width .12s linear,background .2s;}',
+      '.opl-foot{width:100%!important;margin-top:7px;font-size:11.5px;font-weight:700;color:#6B6860;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 14px;}',
       '.opl-leg-grp{width:auto!important;display:flex!important;flex-wrap:wrap;gap:6px 12px;align-items:center;}',
       '.opl-leg-i{width:auto!important;display:inline-flex!important;align-items:center;gap:5px;color:#45433E;visibility:visible!important;opacity:1!important;}',
       '.opl-leg-dot{width:8px!important;height:8px!important;border-radius:50%;display:inline-block;}',
       '.opl-leg-line{width:14px!important;height:0;border-top:2px dashed #5C5B56;display:inline-block;}',
       '.opl-foot strong{color:#141413;}',
 
-      /* MOBILE (< 640px): LEAN FLOATING BOTTOM-SHEET POPUP INSIDE MAP STAGE */
+      /* MOBILE (< 640px): PINNED SCROLL TOUR INSIDE VIEWPORT */
       '@media (max-width:639px){',
       '  .opl-root{margin:24px 0;}',
-      '  .opl-h{font-size:22px;}',
-      '  .opl-sub{font-size:13.5px;margin-bottom:9px;}',
-      '  .opl-chips{gap:5px;margin-bottom:9px;}',
-      '  .opl-chip{font-size:12px;padding:5px 10px;}',
-      '  .opl-stage{aspect-ratio:auto;height:440px;border-radius:8px;}',
+      '  .opl-sticky{top:58px;padding:4px 0 6px;}',
+      '  .opl-h{font-size:20px;}',
+      '  .opl-sub{font-size:12.5px;margin-bottom:6px;}',
+      '  .opl-chips{gap:4px;margin-bottom:7px;}',
+      '  .opl-chip{font-size:11.5px;padding:4px 9px;}',
+      '  .opl-stage{height:min(450px,calc(100dvh - 230px));min-height:360px;border-radius:8px;}',
       '  .opl-back-btn{top:10px;left:10px;font-size:11.5px;padding:5px 10px;}',
+      '  .opl-scroll-cue{bottom:36px;font-size:11px;padding:4px 10px;}',
       '  .opl-scale-box{bottom:10px;left:10px;padding:3px 7px;gap:6px;}',
       '  .opl-stage.has-pop .opl-scale-box{opacity:0;}',
       '  .opl-attr{bottom:10px;right:10px;font-size:9px;padding:2px 6px;}',
-      '  .opl-pop{top:auto;left:10px;right:10px;bottom:10px;width:auto!important;max-width:none;max-height:none;border-radius:10px;transform:translateY(20px);}',
+      '  .opl-pop{top:auto;left:10px;right:10px;bottom:10px;width:auto!important;max-width:none;max-height:none;border-radius:8px;transform:translateY(20px);}',
       '  .opl-stage.has-pop .opl-pop{transform:translateY(0);}',
-      '  .opl-pop-sat{height:94px;}',
-      '  .opl-pop-body{padding:10px 12px 10px;}',
-      '  .opl-pop-title{font-size:16px;}',
-      '  .opl-pop-addr{font-size:12.5px;margin-top:5px;}',
-      '  .opl-pop-foot{margin-top:8px;padding-top:7px;}',
+      '  .opl-pop-sat{height:90px;}',
+      '  .opl-pop-body{padding:9px 11px 9px;}',
+      '  .opl-pop-title{font-size:15.5px;}',
+      '  .opl-pop-addr{font-size:12px;margin-top:4px;}',
+      '  .opl-pop-foot{margin-top:7px;padding-top:6px;}',
       '}'
     ].join('');
     document.head.appendChild(st);
@@ -210,38 +234,48 @@
           + '</button>';
       }).join('');
 
+      unlockStickyAncestors(wrap);
+
       wrap.innerHTML = ''
-        + '<div class="opl-head">'
-        + '  <h2 class="opl-h">Onde ficam os quatro terrenos na Grande Fortaleza</h2>'
-        + '  <p class="opl-sub">Os trechos retirados da ZPA 1 pelo PLC nº 0035/2026 se concentram no arco sul-sudoeste da Capital. Clique em um ponto no mapa ou em um bairro abaixo para aproximar e ver o endereço.</p>'
-        + '</div>'
-        + '<div class="opl-chips">' + chipsHtml + '</div>'
-        + '<div class="opl-stage" id="oplStage">'
-        + '  <button type="button" class="opl-back-btn" id="oplBackBtn">← Grande Fortaleza</button>'
-        + '  <svg class="opl-svg" viewBox="0 0 ' + DATA.w + ' ' + DATA.h + '" preserveAspectRatio="xMidYMid slice">'
-        + '    <image href="' + ASSET_BASE + DATA.basemap + '" x="0" y="0" width="' + DATA.w + '" height="' + DATA.h + '"/>'
-        + '    <path d="' + DATA.fortalezaMaskD + '" fill="rgba(20,24,22,0.13)" fill-rule="evenodd" pointer-events="none"/>'
-        + '    <path d="' + DATA.neighborsD + '" fill="none" stroke="#6B6860" stroke-width="1.35" stroke-dasharray="6,4" pointer-events="none"/>'
-        + '    <path d="' + DATA.fortalezaD + '" fill="none" stroke="#141413" stroke-width="2.5" stroke-linejoin="round" pointer-events="none"/>'
+        + '<div class="opl-track" id="oplTrack">'
+        + '  <div class="opl-sticky">'
+        + '    <div class="opl-head">'
+        + '      <h2 class="opl-h">Onde ficam os quatro terrenos na Grande Fortaleza</h2>'
+        + '      <p class="opl-sub">Os trechos retirados da ZPA 1 pelo PLC nº 0035/2026 se concentram no arco sul-sudoeste da Capital. Role a página ou clique em um bairro para aproximar no mapa.</p>'
+        + '    </div>'
+        + '    <div class="opl-chips">' + chipsHtml + '</div>'
+        + '    <div class="opl-stage" id="oplStage">'
+        + '      <button type="button" class="opl-back-btn" id="oplBackBtn">← Grande Fortaleza</button>'
+        + '      <div class="opl-scroll-cue">Role para percorrer os 4 terrenos ↓</div>'
+        + '      <svg class="opl-svg" viewBox="0 0 ' + DATA.w + ' ' + DATA.h + '" preserveAspectRatio="xMidYMid slice">'
+        + '        <image href="' + ASSET_BASE + DATA.basemap + '" x="0" y="0" width="' + DATA.w + '" height="' + DATA.h + '"/>'
+        + '        <path d="' + DATA.fortalezaMaskD + '" fill="rgba(20,24,22,0.13)" fill-rule="evenodd" pointer-events="none"/>'
+        + '        <path d="' + DATA.neighborsD + '" fill="none" stroke="#6B6860" stroke-width="1.35" stroke-dasharray="6,4" pointer-events="none"/>'
+        + '        <path d="' + DATA.fortalezaD + '" fill="none" stroke="#141413" stroke-width="2.5" stroke-linejoin="round" pointer-events="none"/>'
         + muniText + lmSvg + polySvg + pinsSvg
-        + '  </svg>'
-        + '  <div class="opl-zlayer" id="oplZLayer"></div>'
-        + '  <div class="opl-scale-box">'
-        + '    <span class="opl-north">N ↑</span>'
-        + '    <span class="opl-scale-wrap"><span class="opl-scale-lbl" id="oplScaleLbl">4 km</span><span class="opl-scale-bar" id="oplScaleBar" style="width:52px;"></span></span>'
+        + '      </svg>'
+        + '      <div class="opl-zlayer" id="oplZLayer"></div>'
+        + '      <div class="opl-scale-box">'
+        + '        <span class="opl-north">N ↑</span>'
+        + '        <span class="opl-scale-wrap"><span class="opl-scale-lbl" id="oplScaleLbl">4 km</span><span class="opl-scale-bar" id="oplScaleBar" style="width:52px;"></span></span>'
+        + '      </div>'
+        + '      <div class="opl-attr">IBGE · © Google</div>'
+        + '      <div class="opl-pop" id="oplPop" role="dialog" aria-label="Detalhes do terreno"></div>'
+        + '    </div>'
+        + '    <div class="opl-prog"><div class="opl-prog-bar" id="oplProgBar"></div></div>'
+        + '    <div class="opl-foot">'
+        + '      <div class="opl-leg-grp">'
+        + '        <div class="opl-leg-i"><i class="opl-leg-dot" style="background:#15803D;"></i>Maior cobertura arbórea</div>'
+        + '        <div class="opl-leg-i"><i class="opl-leg-dot" style="background:#C84020;"></i>Trechos já ocupados</div>'
+        + '        <div class="opl-leg-i"><i class="opl-leg-line"></i>Limites municipais (IBGE)</div>'
+        + '      </div>'
+        + '      <div class="opl-credit">Fonte: PLC nº 0035/2026 e IBGE · <strong>Mapa: Ayuri Reis</strong></div>'
+        + '    </div>'
         + '  </div>'
-        + '  <div class="opl-attr">IBGE · © Google</div>'
-        + '  <div class="opl-pop" id="oplPop" role="dialog" aria-label="Detalhes do terreno"></div>'
-        + '</div>'
-        + '<div class="opl-foot">'
-        + '  <div class="opl-leg-grp">'
-        + '    <div class="opl-leg-i"><i class="opl-leg-dot" style="background:#15803D;"></i>Maior cobertura arbórea</div>'
-        + '    <div class="opl-leg-i"><i class="opl-leg-dot" style="background:#C84020;"></i>Trechos já ocupados</div>'
-        + '    <div class="opl-leg-i"><i class="opl-leg-line"></i>Limites municipais (IBGE)</div>'
-        + '  </div>'
-        + '  <div class="opl-credit">Fonte: PLC nº 0035/2026 e IBGE · <strong>Mapa: Ayuri Reis</strong></div>'
         + '</div>';
 
+      var track = wrap.querySelector('#oplTrack');
+      var progBar = wrap.querySelector('#oplProgBar');
       var stage = wrap.querySelector('#oplStage');
       var svg = wrap.querySelector('.opl-svg');
       var zLayer = wrap.querySelector('#oplZLayer');
@@ -389,6 +423,17 @@
         });
       }
 
+      function scrollToStage(stageIdx) {
+        // stageIdx: 0 = Grande Fortaleza, 1..4 = Sites 1..4
+        var rect = track.getBoundingClientRect();
+        var vh = window.innerHeight || 700;
+        var span = Math.max(1, rect.height - vh);
+        var targets = [0.02, 0.25, 0.47, 0.69, 0.90];
+        var frac = targets[Math.max(0, Math.min(4, stageIdx))];
+        var targetTop = window.pageYOffset + rect.top + frac * span;
+        window.scrollTo({ top: targetTop, behavior: reduced ? 'auto' : 'smooth' });
+      }
+
       function renderPopup(s) {
         var isLow = s.color === '#C84020';
         popEl.className = 'opl-pop' + (isLow ? ' low' : '');
@@ -397,7 +442,7 @@
           + '<div class="opl-pop-sat">'
           +   buildSatMiniSVG(s)
           + '  <div class="opl-pop-sat-grad"></div>'
-          + '  <button type="button" class="opl-pop-close" id="oplPopClose" aria-label="Fechar detalhes">×</button>'
+          + '  <button type="button" class="opl-pop-close" id="oplPopClose" aria-label="Voltar para Grande Fortaleza">×</button>'
           + '  <div class="opl-pop-badges">'
           + '    <span class="opl-pop-ztag">' + s.de + ' → ' + s.para + '</span>'
           +      vetoHtml
@@ -420,13 +465,15 @@
         var closeBtn = popEl.querySelector('#oplPopClose');
         var prevBtn = popEl.querySelector('#oplPrev');
         var nextBtn = popEl.querySelector('#oplNext');
-        if (closeBtn) closeBtn.addEventListener('click', closePopup);
-        if (prevBtn) prevBtn.addEventListener('click', function () { openSite(activeNum === 1 ? 4 : activeNum - 1); });
-        if (nextBtn) nextBtn.addEventListener('click', function () { openSite(activeNum === 4 ? 1 : activeNum + 1); });
+        if (closeBtn) closeBtn.addEventListener('click', function () { scrollToStage(0); });
+        if (prevBtn) prevBtn.addEventListener('click', function () { scrollToStage(activeNum === 1 ? 0 : activeNum - 1); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { scrollToStage(activeNum === 4 ? 1 : activeNum + 1); });
       }
 
       function openSite(num) {
-        activeNum = parseInt(num, 10) || 1;
+        var nextNum = parseInt(num, 10) || 1;
+        if (activeNum === nextNum && stage.classList.contains('has-pop')) return;
+        activeNum = nextNum;
         var s = getSiteObj(activeNum);
         zLayer.innerHTML = buildStreetZoomSVG(s, isMobView());
         renderPopup(s);
@@ -437,6 +484,7 @@
       }
 
       function closePopup() {
+        if (activeNum === null && !stage.classList.contains('has-pop')) return;
         activeNum = null;
         stage.classList.remove('has-pop');
         syncControls();
@@ -444,30 +492,52 @@
         updateScaleAndPins(curVB);
       }
 
-      if (backBtn) backBtn.addEventListener('click', closePopup);
+      if (backBtn) backBtn.addEventListener('click', function () { scrollToStage(0); });
       chips.forEach(function (c) {
         c.addEventListener('click', function () {
           var num = parseInt(c.getAttribute('data-chip'), 10);
-          if (activeNum === num && stage.classList.contains('has-pop')) closePopup();
-          else openSite(num);
+          scrollToStage(num);
         });
       });
       pins.forEach(function (p) {
         p.addEventListener('click', function (ev) {
           ev.stopPropagation();
-          openSite(p.getAttribute('data-num'));
+          scrollToStage(parseInt(p.getAttribute('data-num'), 10));
         });
         p.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openSite(p.getAttribute('data-num')); }
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); scrollToStage(parseInt(p.getAttribute('data-num'), 10)); }
         });
       });
-      zLayer.addEventListener('click', function () {
-        if (stage.classList.contains('has-pop')) closePopup();
-      });
 
+      var rafPending = false;
+      function updateFromScroll() {
+        rafPending = false;
+        var r = track.getBoundingClientRect();
+        var vh = window.innerHeight || 700;
+        var span = Math.max(1, r.height - vh);
+        var p = Math.max(0, Math.min(1, -r.top / span));
+        if (progBar) {
+          progBar.style.width = (p * 100).toFixed(1) + '%';
+          progBar.style.background = (p >= 0.58) ? '#C84020' : '#15803D';
+        }
+        // 5-stage scroll tour: 0..0.15 RMF -> 0.15..0.36 Cajazeiras -> 0.36..0.58 Benjamim -> 0.58..0.79 Osmani -> 0.79..1.00 Itaperi
+        if (p < 0.15) closePopup();
+        else if (p < 0.36) openSite(1);
+        else if (p < 0.58) openSite(2);
+        else if (p < 0.79) openSite(3);
+        else openSite(4);
+      }
+      function scheduleScroll() {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(updateFromScroll);
+      }
+
+      window.addEventListener('scroll', scheduleScroll, { passive: true });
       syncControls();
       updateScaleAndPins(curVB);
-      setTimeout(function () { updateScaleAndPins(curVB); }, 350);
+      updateFromScroll();
+      setTimeout(function () { updateScaleAndPins(curVB); updateFromScroll(); }, 350);
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(function () { updateScaleAndPins(curVB); });
       }
