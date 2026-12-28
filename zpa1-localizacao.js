@@ -295,7 +295,7 @@
         if (scaleLbl) scaleLbl.textContent = kmTarget + ' km';
         if (scaleBar) scaleBar.style.width = Math.round(pxBarRmf) + 'px';
 
-        var mobBoost = isMobView() ? 1.32 : 0.94;
+        var mobBoost = isMobView() ? 1.85 : 1.42;
         var k = (vb[2] / DATA.w) * mobBoost;
 
         DATA.sites.forEach(function (s) {
@@ -308,32 +308,32 @@
           var call = g.querySelector('.opl-callout');
           var tx = s.x + s.offRmf[0];
           var ty = s.y + s.offRmf[1];
-          var rDot = Math.max(5.5, 12.2 * k);
+          var rDot = Math.max(7.5, 13.8 * k);
 
-          if (dot) { dot.setAttribute('r', rDot.toFixed(1)); dot.setAttribute('stroke-width', (2.2 * k).toFixed(2)); }
+          if (dot) { dot.setAttribute('r', rDot.toFixed(1)); dot.setAttribute('stroke-width', (2.5 * k).toFixed(2)); }
           if (ring) { ring.setAttribute('r', (rDot * 1.18).toFixed(1)); }
           if (numT) {
-            numT.style.fontSize = (12.2 * k).toFixed(2) + 'px';
-            numT.setAttribute('font-size', (12.2 * k).toFixed(2));
-            numT.setAttribute('y', (s.y + 4.2 * k).toFixed(1));
+            numT.style.fontSize = (13.8 * k).toFixed(2) + 'px';
+            numT.setAttribute('font-size', (13.8 * k).toFixed(2));
+            numT.setAttribute('y', (s.y + 4.8 * k).toFixed(1));
           }
           if (lead) {
             lead.setAttribute('x2', tx.toFixed(1));
             lead.setAttribute('y2', ty.toFixed(1));
-            lead.setAttribute('stroke-width', (1.3 * k).toFixed(2));
+            lead.setAttribute('stroke-width', (1.5 * k).toFixed(2));
           }
           if (call) {
             var label = s.code + ' ' + s.curto;
-            var fs = 12.8 * k;
-            var bh = 20.5 * k;
+            var fs = 14.2 * k;
+            var bh = 23.0 * k;
             var rc = call.querySelector('rect');
             var tt = call.querySelector('text');
             if (tt) {
               tt.style.fontSize = fs.toFixed(2) + 'px';
               tt.setAttribute('font-size', fs.toFixed(2));
             }
-            var estW = label.length * 7.6 * k + 12 * k;
-            try { if (tt && tt.getComputedTextLength) estW = tt.getComputedTextLength() + 12 * k; } catch (e) {}
+            var estW = label.length * 8.0 * k + 14 * k;
+            try { if (tt && tt.getComputedTextLength) estW = tt.getComputedTextLength() + 14 * k; } catch (e) {}
             var rx = s.anchorRmf === 'end' ? (tx - estW) : (s.anchorRmf === 'middle' ? (tx - estW / 2) : tx);
             if (rc) {
               rc.setAttribute('x', rx.toFixed(1));
